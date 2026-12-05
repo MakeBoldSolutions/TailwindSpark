@@ -47,7 +47,7 @@ jobs:
         run: npm run build:deploy
         env:
           NODE_ENV: production
-          VITE_BASE_URL: /TailwindSpark/
+          VITE_BASE_URL: /
           VITE_CDN_OPTIMIZATION: true
 
       - name: Setup Pages
@@ -169,5 +169,5 @@ jobs:
         if: ${{ success() && steps.deployment.outcome == 'success' }}
         run: |
           echo "::notice title=Deployment Status::Deployment completed with CDN optimization"
-          echo "::notice title=Website URL::https://makeboldsolutions.github.io/TailwindSpark/"
+          echo "::notice title=Website URL::https://tailwind.makeboldspark.com/"
           echo "::notice title=Cache Strategy::Static assets cached for 1 year, HTML cached for 1 hour"
