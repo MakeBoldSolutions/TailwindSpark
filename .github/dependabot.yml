@@ -26,17 +26,24 @@ updates:
           - 'turbo*'
       typescript:
         patterns:
-          - '@typescript-eslint/*'
           - 'typescript*'
+      oxlint:
+        patterns:
+          - 'oxlint*'
       dev-dependencies:
         dependency-type: 'development'
         exclude-patterns:
           - '@tailwindcss/*'
           - '@turbo/*'
-          - '@typescript-eslint/*'
+          - 'oxlint*'
 
   # Monitor GitHub Actions updates
   - package-ecosystem: 'github-actions'
     directory: '/.github/workflows'
     schedule:
       interval: 'monthly'
+    # One PR per month for all action bumps instead of one PR per action
+    groups:
+      github-actions:
+        patterns:
+          - '*'
