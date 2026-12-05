@@ -11,7 +11,6 @@
   "main": "index.js",
   "types": "index.d.ts",
   "files": [
-    "tailwind.config.js",
     "index.js",
     "index.d.ts",
     "tokens"
@@ -22,7 +21,6 @@
     "type-check": "echo 'Design tokens type-checked'"
   },
   "devDependencies": {
-    "tailwindcss": "^4.3.3",
-    "typescript": "^7.0.2"
+    "tailwindcss": "^4.3.5"
   }
 }

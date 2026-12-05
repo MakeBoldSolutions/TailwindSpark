@@ -2,6 +2,8 @@
 layer: architecture
 title: Theme Platform
 source_of_truth:
+  - apps/demo-app/src/index.css
+  - apps/demo-app/vite.config.ts
   - packages/design-tokens/theme.css
   - packages/design-tokens/tokens/theme-contract.ts
   - packages/design-tokens/tokens/index.ts
@@ -29,6 +31,15 @@ Harvested from the completed `001-multi-theme-platform` feature (shipped 2026-04
 **TokenContract** — the semantic token categories every theme must provide: color, typography, spacing, radius, elevation, motion, layout, and component tokens. Missing categories fall back to baseline; themes must never bind components directly to raw palette values.
 
 **ThemeableSurface** — a reusable UI area that consumes the shared contract: `surfaceId`, `surfaceType`, `requiredRecipes`, `accessibilityExpectations`. Each depends on one `TokenContract`; multiple components can share a `surfaceType`.
+
+## CSS pipeline (Tailwind v4, CSS-first)
+
+- **No `tailwind.config.js`.** All tokens live in `packages/design-tokens/theme.css` under `@theme`. Every `--color-*`, `--radius-*`, etc. token there generates its utilities (e.g. `--color-muted` → `text-muted`, `bg-muted`, `placeholder-muted`). To add a semantic utility, add a token to `@theme`; do not hand-write utility classes.
+- **Build integration**: the demo app uses the `@tailwindcss/vite` plugin (no PostCSS config, no Autoprefixer; Tailwind handles vendor prefixing).
+- **Entry stylesheet** `apps/demo-app/src/index.css` imports `theme.css`, then `tailwindcss`, then:
+  - `@source '../../../packages/ui-components/src'` registers the shared components, which live outside the app directory and would otherwise not be scanned for class names.
+  - `@custom-variant dark (&:where(.dark, .dark *))` makes `dark:` utilities follow the `.dark` class on `<html>`, not the OS `prefers-color-scheme`.
+- **Formatting**: `.prettierrc` sets `tailwindStylesheet` to the entry stylesheet so `prettier-plugin-tailwindcss` sorts classes using the project theme.
 
 ## Contract
 

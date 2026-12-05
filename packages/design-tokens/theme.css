@@ -82,10 +82,13 @@
   --color-brand-fg: #ffffff;
   --color-surface: #ffffff;
   --color-surface-alt: var(--color-secondary-50);
+  --color-surface-hover: #eef6ff;
   --color-surface-inverse: var(--color-secondary-900);
   --color-text: var(--color-secondary-900);
   --color-text-inverse: var(--color-secondary-100);
   --color-text-muted: var(--color-secondary-600);
+  --color-muted: var(--color-text-muted);
+  --color-destructive: var(--color-error-600);
   --color-border: var(--color-secondary-200);
   --color-border-strong: var(--color-secondary-400);
   --color-focus-ring: var(--color-primary-500);
@@ -417,59 +420,6 @@ html[data-theme='brutalist'][data-theme-mode='dark'] {
 
 .dark {
   color-scheme: dark;
-}
-
-/* Explicitly define utilities that aren't being auto-generated */
-@layer utilities {
-  /* Status color utilities */
-  .bg-success-600 {
-    background-color: var(--color-success-600);
-  }
-  .hover\:bg-success-700:hover {
-    background-color: var(--color-success-700);
-  }
-  .focus\:ring-success-500:focus {
-    --tw-ring-color: var(--color-success-500);
-  }
-
-  /* Warning utilities */
-  .bg-warning-600 {
-    background-color: var(--color-warning-600);
-  }
-  .hover\:bg-warning-700:hover {
-    background-color: var(--color-warning-700);
-  }
-  .focus\:ring-warning-500:focus {
-    --tw-ring-color: var(--color-warning-500);
-  }
-
-  /* Error utilities */
-  .bg-error-600 {
-    background-color: var(--color-error-600);
-  }
-  .hover\:bg-error-700:hover {
-    background-color: var(--color-error-700);
-  }
-  .focus\:ring-error-500:focus {
-    --tw-ring-color: var(--color-error-500);
-  }
-
-  /* Semantic text utilities - ensure these are available */
-  .text-text {
-    color: var(--color-text);
-  }
-  .text-text-muted {
-    color: var(--color-text-muted);
-  }
-  .text-muted {
-    color: var(--color-text-muted);
-  }
-  .bg-surface-hover {
-    background-color: var(--color-surface-hover);
-  }
-  .text-destructive {
-    color: var(--color-error-600);
-  }
 }
 
 /* Enhanced Accessibility Features */

@@ -376,7 +376,6 @@ PublishScripts/
 !packages/*/
 !packages/*/package.json
 !packages/*/tsconfig.json
-!packages/*/tailwind.config.js
 !packages/*/vite.config.ts
 !packages/*/index.js
 !packages/*/index.d.ts

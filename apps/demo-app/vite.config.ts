@@ -1,3 +1,4 @@
+import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath } from 'node:url';
 import { visualizer } from 'rollup-plugin-visualizer';
@@ -9,7 +10,7 @@ export default defineConfig(({ command, mode }) => {
   // Use explicit base URL for GitHub Pages deployment
   // Falls back to VITE_BASE_URL env var, then defaults to '/' for local dev
   const basePath = command === 'build' ? (process.env.VITE_BASE_URL ?? '/TailwindSpark/') : '/';
-  const plugins = react() as unknown as PluginOption[];
+  const plugins = [...(react() as unknown as PluginOption[]), tailwindcss()] as PluginOption[];
 
   if (command === 'build' && mode === 'analyze') {
     plugins.push(

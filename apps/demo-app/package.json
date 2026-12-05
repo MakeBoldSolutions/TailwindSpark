@@ -29,32 +29,28 @@
     "e2e:ui": "playwright test --config ../../playwright.config.ts --ui"
   },
   "dependencies": {
-    "@microsoft/signalr": "^10.0.11",
+    "@microsoft/signalr": "^11.0.0",
     "@tailwindspark/design-tokens": "*",
     "@tailwindspark/ui-components": "*",
-    "@types/leaflet": "^1.9.22",
-    "@types/react-router-dom": "^5.3.3",
-    "clsx": "^2.1.1",
     "leaflet": "^1.9.4",
-    "lightningcss": "^1.33.0",
-    "lucide-react": "^1.55.0",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0",
+    "lucide-react": "^1.88.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-markdown": "^10.1.0",
-    "react-router-dom": "^7.18.4",
-    "tailwindcss": "^4.3.3",
-    "zod": "^4.6.6"
+    "react-router-dom": "^7.18.7",
+    "tailwindcss": "^4.3.5",
+    "web-vitals": "^6.2.3",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/react": "^19.3.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/leaflet": "^1.9.23",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.1.2",
-    "autoprefixer": "^10.6.1",
-    "postcss": "^8.5.29",
-    "postcss-cli": "^12.0.0",
-    "rollup-plugin-visualizer": "^7.1.1",
+    "@vitejs/plugin-react": "^6.3.1",
+    "rollup-plugin-visualizer": "^7.3.0",
     "typescript": "^7.0.2",
-    "vite": "^8.3.4",
+    "vite": "^8.4.1",
     "vite-bundle-analyzer": "^1.3.9"
   }
 }

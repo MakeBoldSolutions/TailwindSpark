@@ -4,6 +4,12 @@
 /* Tailwind CSS v4 single entrypoint */
 @import 'tailwindcss';
 
+/* Shared components live outside this app's directory, so register them for class detection. */
+@source '../../../packages/ui-components/src';
+
+/* Drive `dark:` utilities from the `.dark` class ThemeContext sets on <html>, not the OS preference. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @layer base {
   html {
     font-family: var(--font-body);
