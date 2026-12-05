@@ -1,0 +1,9 @@
+id: theme-platform
+type: subsystem
+owner: repo
+title: Theme Platform
+summary: Named, interchangeable design systems (themes) with light/dark variants, activated via data-theme on the root element and backed by a layered semantic token contract.
+constrained_by:
+  - named-theme-activation
+  - semantic-token-contract
+  - theme-bootstrap-rollout

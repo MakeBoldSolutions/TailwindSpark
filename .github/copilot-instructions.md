@@ -282,18 +282,14 @@ const seoTags = {
 - Include setup instructions for new developers
 - Document deployment procedures
 
-### Agent-Generated Documentation
+### Agent-Generated Documentation (DevSpark)
 
-- **Always** place agent-generated documents in `/.documentation/copilot/session={YYYY-MM-DD}/` folders
-- Use the current date in YYYY-MM-DD format for session folders (e.g., `/.documentation/copilot/session=2025-09-07/`)
-- Organize documents by type within session folders:
-  - `plans/` - Architectural and implementation plans
-  - `analysis/` - Code analysis and audit reports
-  - `documentation/` - Generated technical documentation
-  - `specifications/` - Feature and API specifications
-- Use descriptive filenames with timestamps when multiple documents of the same type are created
-- Include a session summary file (`session-summary.md`) in each session folder
-- Move any existing agent-generated documents from the root or other locations to the appropriate `/.documentation/copilot/` structure
+This repo uses [DevSpark](https://dev.makeboldspark.com) for spec-driven development.
+
+- Read `.knowledge/governance/constitution.md` before making changes — it defines the non-negotiable principles.
+- Durable project knowledge (guides, decisions, architecture) lives in `.knowledge/`; keep it current when behavior changes.
+- In-flight work products (specs, plans, tasks, reviews) are created by the DevSpark commands under `.devspark.work/` — do not scatter agent-generated documents in the repo root.
+- Framework files under `.devspark/` are stock and manifest-owned; customize via `.devspark.work/commands/` (team) or `.devspark.work/{git-user}/commands/` (personal), never by editing `.devspark/`.
 
 ## Security Considerations
 

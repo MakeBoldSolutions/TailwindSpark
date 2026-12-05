@@ -8,7 +8,7 @@
 
 A comprehensive Tailwind CSS showcase and learning resource built as a production-ready React TypeScript monorepo. Demonstrates modern web development patterns, design systems, and component architecture.
 
-**Live Site**: [Tailwind.makeboldspark.com](https://Tailwind.makeboldspark.com) • **[Full Documentation](./.documentation/guides/)** • **[Repository Story](./.documentation/repo-story/repo-story-2026-04-11.md)**
+**Live Site**: [Tailwind.makeboldspark.com](https://Tailwind.makeboldspark.com) • **[Full Documentation](./.knowledge/guides/)**
 
 ![TailwindSpark Demo](https://raw.githubusercontent.com/MakeBoldSolutions/TailwindSpark/main/apps/demo-app/public/TailwindSpark.png)
 
@@ -25,13 +25,11 @@ TailwindSpark demonstrates modern React patterns with Tailwind CSS 4's `@theme` 
 
 **Learn by Example**: Explore cutting-edge React patterns with Tailwind CSS 4's @theme directive, semantic design tokens, and comprehensive component examples.
 
-**Production Quality**: Built with strict TypeScript, 40% test coverage minimum, WCAG AA accessibility, automated CI/CD, and formal code governance via a [project constitution](./.documentation/memory/constitution.md).
+**Production Quality**: Built with strict TypeScript, 40% test coverage minimum, WCAG AA accessibility, automated CI/CD, and formal code governance via a [project constitution](./.knowledge/governance/constitution.md).
 
 **Modern Architecture**: Turborepo monorepo with shared design tokens, reusable UI components, and optimized build pipeline demonstrating scalable patterns.
 
 **Active Maintenance**: Automated dependency updates via Dependabot, security scanning, performance monitoring, and regular constitutional compliance audits.
-
-📊 **[Read the full development history and metrics analysis](./.documentation/repo-story/repo-story-2026-04-11.md)**
 
 ## 🚀 Quick Start
 
@@ -52,24 +50,23 @@ TailwindSpark/
 ├── packages/
 │   ├── design-tokens/          # Shared design system
 │   └── ui-components/          # Reusable UI components
-└── .documentation/             # Guides, governance, and history
+└── .knowledge/                 # Guides, governance, and decisions (DevSpark)
 ```
 
 ## 📚 Documentation
 
 **Getting Started**
-- [Setup & Development Guide](./.documentation/guides/GETTING_STARTED.md)
-- [Architecture Overview](./.documentation/guides/ARCHITECTURE.md)
-- [Testing Standards](./.documentation/guides/TESTING.md)
+- [Setup & Development Guide](./.knowledge/guides/GETTING_STARTED.md)
+- [Architecture Overview](./.knowledge/guides/ARCHITECTURE.md)
+- [Testing Standards](./.knowledge/guides/TESTING.md)
 
 **Project Governance**
-- [Constitution](./.documentation/memory/constitution.md) - Formal coding standards and principles
-- [Repository Story](./.documentation/repo-story/repo-story-2026-04-11.md) - Development history and metrics
+- [Constitution](./.knowledge/governance/constitution.md) - Formal coding standards and principles
 
 **Resources**
-- [Deployment Guide](./.documentation/guides/DEPLOYMENT.md)
-- [Branding Guidelines](./.documentation/guides/BRANDING.md)
-- [Changelog](./.documentation/guides/CHANGELOG.md)
+- [Deployment Guide](./.knowledge/guides/DEPLOYMENT.md)
+- [Branding Guidelines](./.knowledge/guides/BRANDING.md)
+- [Changelog](./.knowledge/guides/CHANGELOG.md)
 
 ## 🛠️ Key Scripts
 
@@ -82,7 +79,7 @@ npm run test         # Vitest with coverage reporting
 npm run lint         # Oxlint + custom rules
 ```
 
-For detailed technical specifications, architecture decisions, and development quality metrics, see the [Repository Story](./.documentation/repo-story/repo-story-2026-04-11.md) for details.
+For detailed technical specifications, architecture decisions, and development quality metrics, see the [architecture decisions](./.knowledge/governance/decisions/) and [coding standards](./.knowledge/governance/coding-standards.md).
 
 ## 👨‍💻 Author
 
@@ -94,10 +91,10 @@ Mark Hazleton
 
 ---
 
-**[View Live Site](https://Tailwind.makeboldspark.com)** • **[Documentation](./.documentation/guides/)** • **[Report Bug](https://github.com/MakeBoldSolutions/TailwindSpark/issues)**
+**[View Live Site](https://Tailwind.makeboldspark.com)** • **[Documentation](./.knowledge/guides/)** • **[Report Bug](https://github.com/MakeBoldSolutions/TailwindSpark/issues)**
 
 Built with ❤️ using React, TypeScript, and Tailwind CSS
-Contributions welcome! Review the [Constitution](./.documentation/memory/constitution.md) for coding standards.
+Contributions welcome! Review the [Constitution](./.knowledge/governance/constitution.md) for coding standards.
 
 ## 📄 License
 
