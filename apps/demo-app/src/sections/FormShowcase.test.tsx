@@ -30,10 +30,10 @@ describe('FormShowcase', () => {
   it('handles form input changes', async () => {
     const user = userEvent.setup();
     render(<FormShowcase />);
-    
+
     const input = screen.getByPlaceholderText(/Enter some text/i);
     await user.type(input, 'test value');
-    
+
     expect(input).toHaveValue('test value');
   });
 
@@ -75,35 +75,33 @@ describe('FormShowcase', () => {
 
   it('handles form submission', async () => {
     const user = userEvent.setup();
-    
+
     render(<FormShowcase />);
-    
+
     // Fill out form fields - use queryAll to handle multiple forms
     const emailInputs = screen.queryAllByPlaceholderText(/email/i);
     const passwordInputs = screen.queryAllByPlaceholderText(/password/i);
-    
+
     if (emailInputs.length > 0) {
       await user.type(emailInputs[0], 'test@example.com');
     }
     if (passwordInputs.length > 0) {
       await user.type(passwordInputs[0], 'password123');
     }
-    
+
     // Find and submit form - use queryAll in case there are multiple submit buttons
     const submitButtons = screen.queryAllByRole('button', { name: /submit/i });
     if (submitButtons.length > 0) {
       await user.click(submitButtons[0]);
     }
-    
+
     // Test passes if it doesn't throw
     expect(true).toBe(true);
   });
 
-
-
   it('renders input with icons', () => {
     render(<FormShowcase />);
-    
+
     // Inputs should have icon elements
     const icons = document.querySelectorAll('svg');
     expect(icons.length).toBeGreaterThan(0);
@@ -111,7 +109,7 @@ describe('FormShowcase', () => {
 
   it('shows country select options', () => {
     render(<FormShowcase />);
-    
+
     const selects = document.querySelectorAll('select');
     expect(selects.length).toBeGreaterThan(0);
   });

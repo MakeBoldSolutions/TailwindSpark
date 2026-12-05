@@ -141,7 +141,7 @@ describe('RepoSummary', () => {
         createMockRepo({ name: 'repo3' }),
       ];
       render(<RepoSummary repositories={repos} profile={null} />);
-      
+
       expect(screen.getByText('3')).toBeInTheDocument();
       expect(screen.getByText('Repositories')).toBeInTheDocument();
     });
@@ -153,7 +153,7 @@ describe('RepoSummary', () => {
         createMockRepo({ name: 'repo3', isPrivate: false }),
       ];
       render(<RepoSummary repositories={repos} profile={null} />);
-      
+
       expect(screen.getByText('2')).toBeInTheDocument();
     });
 
@@ -164,7 +164,7 @@ describe('RepoSummary', () => {
         createMockRepo({ totalCommits: 25 }),
       ];
       render(<RepoSummary repositories={repos} profile={null} />);
-      
+
       expect(screen.getByText('175')).toBeInTheDocument();
       expect(screen.getByText('Total Commits')).toBeInTheDocument();
     });
@@ -179,7 +179,7 @@ describe('RepoSummary', () => {
         totalCommits: 999,
       };
       render(<RepoSummary repositories={repos} profile={profile} />);
-      
+
       expect(screen.getByText('999')).toBeInTheDocument();
     });
 
@@ -190,7 +190,7 @@ describe('RepoSummary', () => {
         createMockRepo({ stars: 25 }),
       ];
       render(<RepoSummary repositories={repos} profile={null} />);
-      
+
       expect(screen.getByText('175')).toBeInTheDocument();
       expect(screen.getByText('Total Stars')).toBeInTheDocument();
     });
@@ -202,7 +202,7 @@ describe('RepoSummary', () => {
         createMockRepo({ forks: 10 }),
       ];
       render(<RepoSummary repositories={repos} profile={null} />);
-      
+
       expect(screen.getByText('45')).toBeInTheDocument();
       expect(screen.getByText('Total Forks')).toBeInTheDocument();
     });
@@ -217,7 +217,7 @@ describe('RepoSummary', () => {
         createMockRepo({ name: 'repo4', language: 'JavaScript' }),
       ];
       render(<RepoSummary repositories={repos} profile={null} />);
-      
+
       expect(screen.getByText('TypeScript (2)')).toBeInTheDocument();
       expect(screen.getByText('Python (1)')).toBeInTheDocument();
       expect(screen.getByText('JavaScript (1)')).toBeInTheDocument();
@@ -237,7 +237,7 @@ describe('RepoSummary', () => {
         createMockRepo({ language: 'Swift' }),
       ];
       render(<RepoSummary repositories={repos} profile={null} />);
-      
+
       // Should show only 8 languages
       const languageTags = screen.getAllByText(/\(\d+\)$/);
       expect(languageTags).toHaveLength(8);
@@ -252,7 +252,7 @@ describe('RepoSummary', () => {
         createMockRepo({ language: 'Python' }),
       ];
       render(<RepoSummary repositories={repos} profile={null} />);
-      
+
       const languageTags = screen.getAllByText(/\w+ \(\d+\)/);
       expect(languageTags[0].textContent).toBe('TypeScript (3)');
       expect(languageTags[1].textContent).toBe('Python (2)');
@@ -265,7 +265,7 @@ describe('RepoSummary', () => {
         createMockRepo({ language: 'Python' }),
       ];
       render(<RepoSummary repositories={repos} profile={null} />);
-      
+
       expect(screen.getByText('TypeScript (1)')).toBeInTheDocument();
       expect(screen.getByText('Python (1)')).toBeInTheDocument();
     });
@@ -279,7 +279,7 @@ describe('RepoSummary', () => {
         createMockRepo({ daysSinceLastPush: 100, isArchived: false }),
       ];
       render(<RepoSummary repositories={repos} profile={null} />);
-      
+
       expect(screen.getByText(/2 active/i)).toBeInTheDocument();
     });
 
@@ -290,7 +290,7 @@ describe('RepoSummary', () => {
         createMockRepo({ daysSinceLastPush: 120, isArchived: false }),
       ];
       render(<RepoSummary repositories={repos} profile={null} />);
-      
+
       expect(screen.getByText(/2 stale/i)).toBeInTheDocument();
     });
 
@@ -301,7 +301,7 @@ describe('RepoSummary', () => {
         createMockRepo({ isArchived: true }),
       ];
       render(<RepoSummary repositories={repos} profile={null} />);
-      
+
       expect(screen.getByText(/2 archived/i)).toBeInTheDocument();
     });
 
@@ -312,7 +312,7 @@ describe('RepoSummary', () => {
         createMockRepo({ daysSinceLastPush: 100, isArchived: false, isPrivate: false }),
       ];
       render(<RepoSummary repositories={repos} profile={null} />);
-      
+
       expect(screen.getByText(/1 active/i)).toBeInTheDocument();
       expect(screen.getByText(/1 stale/i)).toBeInTheDocument();
     });
@@ -321,7 +321,7 @@ describe('RepoSummary', () => {
   describe('Empty State', () => {
     it('handles empty repository array', () => {
       render(<RepoSummary repositories={[]} profile={null} />);
-      
+
       expect(screen.getByText('Repositories')).toBeInTheDocument();
       const repoCount = screen.getByText('Repositories').previousElementSibling;
       expect(repoCount?.textContent).toBe('0');
@@ -339,7 +339,7 @@ describe('RepoSummary', () => {
         totalCommits: 777,
       };
       render(<RepoSummary repositories={repos} profile={profile} />);
-      
+
       expect(screen.getByText('777')).toBeInTheDocument(); // commits from profile
       expect(screen.getByText('999')).toBeInTheDocument(); // stars from profile
       expect(screen.getByText('888')).toBeInTheDocument(); // forks from profile

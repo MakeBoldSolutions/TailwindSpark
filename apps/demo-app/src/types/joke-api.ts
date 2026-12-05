@@ -1,6 +1,6 @@
 /**
  * JokeAPI Contract
- * 
+ *
  * TypeScript types and Zod schemas for JokeAPI (v2.jokeapi.dev)
  * Source: https://v2.jokeapi.dev/joke/Programming
  */
@@ -107,25 +107,25 @@ export const JokeSchema = z.discriminatedUnion('type', [
 export const JOKE_API_CONFIG = {
   /** Base API URL */
   BASE_URL: 'https://v2.jokeapi.dev',
-  
+
   /** Jokes endpoint */
   JOKES_ENDPOINT: '/joke/Programming',
-  
+
   /** Full API URL */
   FULL_URL: 'https://v2.jokeapi.dev/joke/Programming',
-  
+
   /** API parameters */
   PARAMS: {
     /** Only safe jokes (no NSFW content) */
     safe: true,
-    
+
     /** Response format */
     format: 'json',
-    
+
     /** Language */
     lang: 'en',
   },
-  
+
   /** Fallback hardcoded joke (when API fails) */
   FALLBACK_JOKE: {
     id: 0,
@@ -150,16 +150,16 @@ export const JOKE_API_CONFIG = {
 export const SAVED_JOKES_CONFIG = {
   /** localStorage key for saved jokes */
   STORAGE_KEY: 'saved_jokes',
-  
+
   /** localStorage key for liked joke IDs */
   LIKED_KEY: 'liked_jokes',
-  
+
   /** localStorage key for joke history */
   HISTORY_KEY: 'joke_history',
-  
+
   /** Maximum number of saved jokes */
   MAX_SAVED: 100,
-  
+
   /** Maximum history size */
   MAX_HISTORY: 10,
 } as const;

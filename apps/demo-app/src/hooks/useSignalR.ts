@@ -1,19 +1,19 @@
 import type { HubConnection } from '@microsoft/signalr';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
-    createConnection,
-    onReceiveChunk,
-    onReceiveMessage,
-    sendMessage as sendChatMessage,
-    startConnection,
-    stopConnection,
+  createConnection,
+  onReceiveChunk,
+  onReceiveMessage,
+  sendMessage as sendChatMessage,
+  startConnection,
+  stopConnection,
 } from '../services/chat.service';
 import type { AIVariant, ChatMessage, SignalRConnectionStatus } from '../types/chat-api';
 import {
-    SIGNALR_CONFIG,
-    createUserMessage,
-    isMessageValid,
-    sanitizeMessageContent,
+  SIGNALR_CONFIG,
+  createUserMessage,
+  isMessageValid,
+  sanitizeMessageContent,
 } from '../types/chat-api';
 
 interface UseSignalRReturn {
@@ -71,9 +71,7 @@ export function useSignalR(variant: AIVariant | null): UseSignalRReturn {
             const lastMsg = prev[lastIdx];
             if (lastMsg && lastMsg.role === 'assistant' && lastMsg.streaming) {
               // Append chunk to existing streaming message
-              return prev.map((m, i) =>
-                i === lastIdx ? { ...m, content: m.content + chunk } : m,
-              );
+              return prev.map((m, i) => (i === lastIdx ? { ...m, content: m.content + chunk } : m));
             }
             // No streaming message found — create a new assistant message
             return [
@@ -93,9 +91,7 @@ export function useSignalR(variant: AIVariant | null): UseSignalRReturn {
           if (streamTimer) clearTimeout(streamTimer);
           streamTimer = setTimeout(() => {
             if (cancelled) return;
-            setMessages(prev =>
-              prev.map(m => (m.streaming ? { ...m, streaming: false } : m)),
-            );
+            setMessages(prev => prev.map(m => (m.streaming ? { ...m, streaming: false } : m)));
             setIsAssistantTyping(false);
           }, 1000);
         };
@@ -163,24 +159,23 @@ export function useSignalR(variant: AIVariant | null): UseSignalRReturn {
         getUserName(),
         content,
         variant.name,
-        conversationId,
-      )
-        .catch(() => {
-          setMessages(prev => [
-            ...prev,
-            {
-              id: crypto.randomUUID(),
-              variant_id: variant.conversationId,
-              role: 'assistant' as const,
-              content: 'Failed to send message. Please try again.',
-              timestamp: Date.now(),
-              error: 'send_failed',
-            },
-          ]);
-          setIsAssistantTyping(false);
-        });
+        conversationId
+      ).catch(() => {
+        setMessages(prev => [
+          ...prev,
+          {
+            id: crypto.randomUUID(),
+            variant_id: variant.conversationId,
+            role: 'assistant' as const,
+            content: 'Failed to send message. Please try again.',
+            timestamp: Date.now(),
+            error: 'send_failed',
+          },
+        ]);
+        setIsAssistantTyping(false);
+      });
     },
-    [variant],
+    [variant]
   );
 
   const clearMessages = useCallback(() => {

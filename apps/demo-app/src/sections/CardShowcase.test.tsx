@@ -66,7 +66,7 @@ describe('CardShowcase', () => {
 
   it('shows card headers with titles and subtitles', () => {
     render(<CardShowcase />);
-    
+
     // CardHeader with title and subtitle
     expect(screen.getByText(/Sarah Johnson/i)).toBeInTheDocument();
     expect(screen.getByText(/Senior Frontend Developer/i)).toBeInTheDocument();
@@ -74,7 +74,7 @@ describe('CardShowcase', () => {
 
   it('renders card content sections', () => {
     render(<CardShowcase />);
-    
+
     // Card content with information
     const cardContent = document.querySelectorAll('[class*="space-y"]');
     expect(cardContent.length).toBeGreaterThan(0);
@@ -82,7 +82,7 @@ describe('CardShowcase', () => {
 
   it('displays card footers with actions', () => {
     render(<CardShowcase />);
-    
+
     // Footer buttons
     const buttons = screen.getAllByRole('button');
     expect(buttons.length).toBeGreaterThan(0);
@@ -90,7 +90,7 @@ describe('CardShowcase', () => {
 
   it('renders cards in grid layout', () => {
     render(<CardShowcase />);
-    
+
     // Grid layout for cards
     const gridElements = document.querySelectorAll('[class*="grid"]');
     expect(gridElements.length).toBeGreaterThan(0);
@@ -98,15 +98,17 @@ describe('CardShowcase', () => {
 
   it('shows responsive grid classes', () => {
     render(<CardShowcase />);
-    
+
     // Responsive grid (md:grid-cols-3, etc.)
-    const responsiveGrids = document.querySelectorAll('[class*="md:grid-cols"], [class*="lg:grid-cols"]');
+    const responsiveGrids = document.querySelectorAll(
+      '[class*="md:grid-cols"], [class*="lg:grid-cols"]'
+    );
     expect(responsiveGrids.length).toBeGreaterThan(0);
   });
 
   it('displays icons within cards', () => {
     render(<CardShowcase />);
-    
+
     // Icons (MapPin, Calendar, Star, User)
     const icons = document.querySelectorAll('svg');
     expect(icons.length).toBeGreaterThan(0);
@@ -114,28 +116,33 @@ describe('CardShowcase', () => {
 
   it('renders card badges or status indicators', () => {
     render(<CardShowcase />);
-    
+
     // Status or rating badges
     expect(screen.getByText(/4.9 rating/i)).toBeInTheDocument();
   });
 
   it('shows proper card spacing', () => {
     render(<CardShowcase />);
-    
+
     // Cards should have gap/space classes
     const spacedElements = document.querySelectorAll('[class*="gap"]');
     expect(spacedElements.length).toBeGreaterThan(0);
   });
 
-  it.each(themeMatrix)('keeps card showcase content available under %s %s mode', (themeId, mode) => {
-    document.documentElement.dataset.theme = themeId;
-    document.documentElement.dataset.themeMode = mode;
-    document.documentElement.classList.toggle('dark', mode === 'dark');
+  it.each(themeMatrix)(
+    'keeps card showcase content available under %s %s mode',
+    (themeId, mode) => {
+      document.documentElement.dataset.theme = themeId;
+      document.documentElement.dataset.themeMode = mode;
+      document.documentElement.classList.toggle('dark', mode === 'dark');
 
-    render(<CardShowcase />);
+      render(<CardShowcase />);
 
-    expect(screen.getByRole('heading', { level: 2, name: /Card Components/i })).toBeInTheDocument();
-    expect(screen.getByText(/Default Card/i)).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 3, name: /Profile Cards/i })).toBeInTheDocument();
-  });
+      expect(
+        screen.getByRole('heading', { level: 2, name: /Card Components/i })
+      ).toBeInTheDocument();
+      expect(screen.getByText(/Default Card/i)).toBeInTheDocument();
+      expect(screen.getByRole('heading', { level: 3, name: /Profile Cards/i })).toBeInTheDocument();
+    }
+  );
 });

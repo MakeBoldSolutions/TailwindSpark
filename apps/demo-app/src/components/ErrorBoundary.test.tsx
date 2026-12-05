@@ -8,11 +8,17 @@ vi.mock('./Logo', () => ({
     <div data-testid="logo" data-size={size} className={className}>
       Logo Component
     </div>
-  )
+  ),
 }));
 
 // Component that throws an error
-const ThrowError = ({ shouldThrow = false, message = 'Test error' }: { shouldThrow?: boolean; message?: string }) => {
+const ThrowError = ({
+  shouldThrow = false,
+  message = 'Test error',
+}: {
+  shouldThrow?: boolean;
+  message?: string;
+}) => {
   if (shouldThrow) {
     throw new Error(message);
   }
@@ -33,7 +39,7 @@ const mockGtag = vi.fn();
 describe('ErrorBoundary', () => {
   beforeEach(() => {
     console.error = mockConsoleError;
-    
+
     // Mock window.location only if window exists
     if (typeof window !== 'undefined') {
       Object.defineProperty(window, 'location', {
@@ -109,12 +115,16 @@ describe('ErrorBoundary', () => {
       );
 
       expect(screen.getByText('Something went wrong')).toBeInTheDocument();
-      expect(screen.getByText('We\'re sorry, but something unexpected happened in TailwindSpark. Please try refreshing the page.')).toBeInTheDocument();
+      expect(
+        screen.getByText(
+          "We're sorry, but something unexpected happened in TailwindSpark. Please try refreshing the page."
+        )
+      ).toBeInTheDocument();
     });
 
     it('should render custom fallback when provided', () => {
       const customFallback = <div>Custom error message</div>;
-      
+
       render(
         <ErrorBoundary fallback={customFallback}>
           <ThrowError shouldThrow={true} />
@@ -311,7 +321,14 @@ describe('ErrorBoundary', () => {
 
       const preElement = screen.getByText('Error: Pre format test');
       expect(preElement.tagName).toBe('PRE');
-      expect(preElement).toHaveClass('mt-2', 'overflow-auto', 'rounded', 'bg-surface-alt', 'p-4', 'text-xs');
+      expect(preElement).toHaveClass(
+        'mt-2',
+        'overflow-auto',
+        'rounded',
+        'bg-surface-alt',
+        'p-4',
+        'text-xs'
+      );
     });
   });
 
@@ -408,9 +425,7 @@ describe('ErrorBoundary', () => {
     });
 
     it('should handle custom fallback with props', () => {
-      const CustomFallback = ({ message }: { message: string }) => (
-        <div>Custom: {message}</div>
-      );
+      const CustomFallback = ({ message }: { message: string }) => <div>Custom: {message}</div>;
 
       render(
         <ErrorBoundary fallback={<CustomFallback message="Test message" />}>

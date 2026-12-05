@@ -9,12 +9,12 @@ import type { CartItem, FilterState, Product } from '../types/ecommerce';
 
 /**
  * E-commerce product catalog page with filtering and cart functionality.
- * 
+ *
  * Complete online store experience with product grid, advanced filtering,
  * search, quick view modal, and shopping cart integration.
- * 
+ *
  * @returns E-commerce page component
- * 
+ *
  * @example
  * ```tsx
  * <EcommercePage />
@@ -176,15 +176,15 @@ const EcommercePage: React.FC = () => {
       searchQuery={searchQuery}
       setSearchQuery={handleSearchQueryChange}
     >
-      <div className="min-h-screen bg-surface-alt">
+      <div className="bg-surface-alt min-h-screen">
         {/* Breadcrumbs */}
-        <div className="border-b border-border bg-surface shadow-sm">
+        <div className="border-border bg-surface border-b shadow-sm">
           <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
             <nav className="flex" aria-label="Breadcrumb">
               <ol className="flex items-center space-x-2">
                 <li>
                   <div className="flex items-center">
-                    <Link to="/demos" className="font-medium text-brand hover:text-brand-hover">
+                    <Link to="/demos" className="text-brand hover:text-brand-hover font-medium">
                       ← Back to Demos Overview
                     </Link>
                   </div>
@@ -192,7 +192,7 @@ const EcommercePage: React.FC = () => {
                 <li>
                   <div className="flex items-center">
                     <svg
-                      className="h-5 w-5 flex-shrink-0 text-text-muted"
+                      className="text-text-muted h-5 w-5 flex-shrink-0"
                       fill="currentColor"
                       viewBox="0 0 20 20"
                     >
@@ -202,7 +202,7 @@ const EcommercePage: React.FC = () => {
                         clipRule="evenodd"
                       />
                     </svg>
-                    <Link to="/ecommerce" className="ml-2 text-muted hover:text-text">
+                    <Link to="/ecommerce" className="text-muted hover:text-text ml-2">
                       Home
                     </Link>
                   </div>
@@ -210,7 +210,7 @@ const EcommercePage: React.FC = () => {
                 <li>
                   <div className="flex items-center">
                     <svg
-                      className="h-5 w-5 flex-shrink-0 text-muted"
+                      className="text-muted h-5 w-5 flex-shrink-0"
                       fill="currentColor"
                       viewBox="0 0 20 20"
                     >
@@ -220,7 +220,7 @@ const EcommercePage: React.FC = () => {
                         clipRule="evenodd"
                       />
                     </svg>
-                    <span className="ml-2 font-medium text-text">Products</span>
+                    <span className="text-text ml-2 font-medium">Products</span>
                   </div>
                 </li>
               </ol>
@@ -229,12 +229,12 @@ const EcommercePage: React.FC = () => {
         </div>
 
         {/* Page Header */}
-        <div className="border-b border bg-surface">
+        <div className="bg-surface border border-b">
           <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
             <div className="flex items-center justify-between">
               <div>
-                <h1 className="text-3xl font-bold text-text">All Products</h1>
-                <p className="mt-2 text-muted">
+                <h1 className="text-text text-3xl font-bold">All Products</h1>
+                <p className="text-muted mt-2">
                   Showing {startIndex + 1}-
                   {Math.min(startIndex + productsPerPage, filteredProducts.length)} of{' '}
                   {filteredProducts.length} results
@@ -243,14 +243,14 @@ const EcommercePage: React.FC = () => {
 
               {/* Sort Dropdown */}
               <div className="flex items-center space-x-4">
-                <label htmlFor="sort" className="text-sm font-medium text-text">
+                <label htmlFor="sort" className="text-text text-sm font-medium">
                   Sort by:
                 </label>
                 <select
                   id="sort"
                   value={sortBy}
                   onChange={e => handleSortByChange(e.target.value)}
-                  className="rounded-md border bg-surface px-3 py-2 text-sm shadow-sm focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand"
+                  className="bg-surface focus:border-brand focus:ring-brand rounded-md border px-3 py-2 text-sm shadow-sm focus:ring-1 focus:outline-none"
                 >
                   <option value="featured">Featured</option>
                   <option value="newest">Newest</option>
@@ -284,26 +284,26 @@ const EcommercePage: React.FC = () => {
 
               {/* Pagination */}
               {totalPages > 1 && (
-                <div className="mt-12 flex items-center justify-between border-t border bg-surface px-4 py-3 sm:px-6">
+                <div className="bg-surface mt-12 flex items-center justify-between border border-t px-4 py-3 sm:px-6">
                   <div className="flex flex-1 justify-between sm:hidden">
                     <button
                       onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                       disabled={currentPage === 1}
-                      className="relative inline-flex items-center rounded-md border bg-surface px-4 py-2 text-sm font-medium text-text hover:bg-surface-alt disabled:cursor-not-allowed disabled:opacity-50"
+                      className="bg-surface text-text hover:bg-surface-alt relative inline-flex items-center rounded-md border px-4 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       Previous
                     </button>
                     <button
                       onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
                       disabled={currentPage === totalPages}
-                      className="relative ml-3 inline-flex items-center rounded-md border bg-surface px-4 py-2 text-sm font-medium text-text hover:bg-surface-alt disabled:cursor-not-allowed disabled:opacity-50"
+                      className="bg-surface text-text hover:bg-surface-alt relative ml-3 inline-flex items-center rounded-md border px-4 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       Next
                     </button>
                   </div>
                   <div className="hidden sm:flex sm:flex-1 sm:items-center sm:justify-between">
                     <div>
-                      <p className="text-sm text-text">
+                      <p className="text-text text-sm">
                         Showing <span className="font-medium">{startIndex + 1}</span> to{' '}
                         <span className="font-medium">
                           {Math.min(startIndex + productsPerPage, filteredProducts.length)}
@@ -320,7 +320,7 @@ const EcommercePage: React.FC = () => {
                         <button
                           onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                           disabled={currentPage === 1}
-                          className="relative inline-flex items-center rounded-l-md px-2 py-2 text-muted ring-1 ring-inset ring-border hover:bg-surface-alt focus:z-20 focus:outline-offset-0 disabled:cursor-not-allowed disabled:opacity-50"
+                          className="text-muted ring-border hover:bg-surface-alt relative inline-flex items-center rounded-l-md px-2 py-2 ring-1 ring-inset focus:z-20 focus:outline-offset-0 disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           <span className="sr-only">Previous</span>
                           <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
@@ -339,8 +339,8 @@ const EcommercePage: React.FC = () => {
                             onClick={() => setCurrentPage(page)}
                             className={`relative inline-flex items-center px-4 py-2 text-sm font-semibold ${
                               page === currentPage
-                                ? 'z-10 bg-[var(--button-primary-bg)] text-[var(--button-primary-fg)] focus:z-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand'
-                                : 'text-text ring-1 ring-inset ring-border hover:bg-surface-alt focus:z-20 focus:outline-offset-0'
+                                ? 'focus-visible:outline-brand z-10 bg-[var(--button-primary-bg)] text-[var(--button-primary-fg)] focus:z-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2'
+                                : 'text-text ring-border hover:bg-surface-alt ring-1 ring-inset focus:z-20 focus:outline-offset-0'
                             }`}
                           >
                             {page}
@@ -351,7 +351,7 @@ const EcommercePage: React.FC = () => {
                         <button
                           onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
                           disabled={currentPage === totalPages}
-                          className="relative inline-flex items-center rounded-r-md px-2 py-2 text-muted ring-1 ring-inset ring-border hover:bg-surface-alt focus:z-20 focus:outline-offset-0 disabled:cursor-not-allowed disabled:opacity-50"
+                          className="text-muted ring-border hover:bg-surface-alt relative inline-flex items-center rounded-r-md px-2 py-2 ring-1 ring-inset focus:z-20 focus:outline-offset-0 disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           <span className="sr-only">Next</span>
                           <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">

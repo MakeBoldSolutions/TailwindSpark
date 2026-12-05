@@ -67,7 +67,7 @@ describe('ButtonShowcase', () => {
 
   it('renders responsive button grid', () => {
     render(<ButtonShowcase />);
-    
+
     // Check for grid layout
     const gridElements = document.querySelectorAll('[class*="grid"]');
     expect(gridElements.length).toBeGreaterThan(0);
@@ -95,21 +95,26 @@ describe('ButtonShowcase', () => {
 
   it('renders icon elements within buttons', () => {
     render(<ButtonShowcase />);
-    
+
     // Icons should be present
     const icons = document.querySelectorAll('svg');
     expect(icons.length).toBeGreaterThan(0);
   });
 
-  it.each(themeMatrix)('keeps button showcase content available under %s %s mode', (themeId, mode) => {
-    document.documentElement.dataset.theme = themeId;
-    document.documentElement.dataset.themeMode = mode;
-    document.documentElement.classList.toggle('dark', mode === 'dark');
+  it.each(themeMatrix)(
+    'keeps button showcase content available under %s %s mode',
+    (themeId, mode) => {
+      document.documentElement.dataset.theme = themeId;
+      document.documentElement.dataset.themeMode = mode;
+      document.documentElement.classList.toggle('dark', mode === 'dark');
 
-    render(<ButtonShowcase />);
+      render(<ButtonShowcase />);
 
-    expect(screen.getByRole('heading', { level: 2, name: /Button Components/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Primary/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 3, name: /Variants/i })).toBeInTheDocument();
-  });
+      expect(
+        screen.getByRole('heading', { level: 2, name: /Button Components/i })
+      ).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /Primary/i })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { level: 3, name: /Variants/i })).toBeInTheDocument();
+    }
+  );
 });

@@ -52,13 +52,15 @@ const renderPage = () =>
       <SEOProvider>
         <WeatherPage />
       </SEOProvider>
-    </BrowserRouter>,
+    </BrowserRouter>
   );
 
 describe('WeatherPage', () => {
   it('renders heading', () => {
     renderPage();
-    expect(screen.getByRole('heading', { level: 1, name: /Weather Forecast/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 1, name: /Weather Forecast/i })
+    ).toBeInTheDocument();
   });
 
   it('renders search input', () => {
@@ -99,15 +101,20 @@ describe('WeatherPage', () => {
     expect(results).toHaveNoViolations();
   });
 
-  it.each(themeMatrix)('keeps weather route content available under %s %s mode', (themeId, mode) => {
-    document.documentElement.dataset.theme = themeId;
-    document.documentElement.dataset.themeMode = mode;
-    document.documentElement.classList.toggle('dark', mode === 'dark');
+  it.each(themeMatrix)(
+    'keeps weather route content available under %s %s mode',
+    (themeId, mode) => {
+      document.documentElement.dataset.theme = themeId;
+      document.documentElement.dataset.themeMode = mode;
+      document.documentElement.classList.toggle('dark', mode === 'dark');
 
-    renderPage();
+      renderPage();
 
-    expect(screen.getByRole('heading', { level: 1, name: /Weather Forecast/i })).toBeInTheDocument();
-    expect(screen.getByLabelText('City name')).toBeInTheDocument();
-    expect(screen.getByText('Dallas')).toBeInTheDocument();
-  });
+      expect(
+        screen.getByRole('heading', { level: 1, name: /Weather Forecast/i })
+      ).toBeInTheDocument();
+      expect(screen.getByLabelText('City name')).toBeInTheDocument();
+      expect(screen.getByText('Dallas')).toBeInTheDocument();
+    }
+  );
 });

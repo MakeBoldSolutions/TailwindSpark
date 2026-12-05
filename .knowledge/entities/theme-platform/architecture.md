@@ -7,13 +7,14 @@ source_of_truth:
   - packages/design-tokens/tokens/index.ts
 last_verified: 2026-12-05
 ---
+
 # Theme Platform
 
 > **TL;DR for the Product Owner**
-> *What*: TailwindSpark supports multiple interchangeable named design systems (themes), each with light/dark variants, switchable without changing app structure or logic.
-> *Why*: Lets the showcase demonstrate several design languages (material, minimal, brutalist, ...) against the same components and app surfaces.
-> *Status*: Shipped and in active use — this describes the system as it stands, not the change that built it.
-> *Decision needed*: none.
+> _What_: TailwindSpark supports multiple interchangeable named design systems (themes), each with light/dark variants, switchable without changing app structure or logic.
+> _Why_: Lets the showcase demonstrate several design languages (material, minimal, brutalist, ...) against the same components and app surfaces.
+> _Status_: Shipped and in active use — this describes the system as it stands, not the change that built it.
+> _Decision needed_: none.
 
 Harvested from the completed `001-multi-theme-platform` feature (shipped 2026-04-13, critic gate: pass, risk posture green). Work products (plan, tasks, quickstart, research, gate reports) are archived at `.archive/2026-07-09-001-multi-theme-platform/` — this doc is what a future feature actually needs.
 

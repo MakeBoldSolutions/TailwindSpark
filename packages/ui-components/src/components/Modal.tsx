@@ -26,7 +26,7 @@ const X: React.FC<LucideIconProps> = ({ size = 20, className = '' }) => (
 
 /**
  * Modal dialog component properties.
- * 
+ *
  * Configures modal behavior, size, and accessibility features.
  */
 export interface ModalProps {
@@ -60,11 +60,11 @@ const modalSizes = {
 
 /**
  * Accessible modal dialog component with overlay and escape handling.
- * 
+ *
  * Provides a centered dialog with configurable size, close behaviors, and automatic
  * focus management. Handles keyboard navigation (Escape key) and overlay clicks.
  * Prevents body scroll when open.
- * 
+ *
  * @param props - Modal component properties
  * @param props.isOpen - Controls modal visibility
  * @param props.onClose - Callback function when modal should close
@@ -76,7 +76,7 @@ const modalSizes = {
  * @param props.children - Modal content
  * @param props.className - Additional CSS classes
  * @returns Modal dialog element or null if not open
- * 
+ *
  * @example
  * ```tsx
  * <Modal
@@ -146,7 +146,7 @@ export const Modal: React.FC<ModalProps> = ({
         <div
           ref={modalRef}
           className={clsx(
-            'relative transform overflow-hidden rounded-panel border border-[color:var(--card-border)] bg-[var(--card-bg)] px-4 pb-4 pt-5 text-left shadow-modal transition-all sm:my-8 sm:w-full sm:p-6',
+            'rounded-panel shadow-modal relative transform overflow-hidden border border-[color:var(--card-border)] bg-[var(--card-bg)] px-4 pt-5 pb-4 text-left transition-all sm:my-8 sm:w-full sm:p-6',
             modalSizes[size],
             'animate-scale-in',
             className
@@ -154,11 +154,7 @@ export const Modal: React.FC<ModalProps> = ({
         >
           {(title || showCloseButton) && (
             <div className="mb-4 flex items-center justify-between">
-              {title && (
-                <h3 className="text-text text-lg font-semibold">
-                  {title}
-                </h3>
-              )}
+              {title && <h3 className="text-text text-lg font-semibold">{title}</h3>}
               {showCloseButton && (
                 <button
                   onClick={onClose}
@@ -180,7 +176,7 @@ export const Modal: React.FC<ModalProps> = ({
 
 /**
  * Modal header component properties.
- * 
+ *
  * Defines optional title, subtitle, and custom header content.
  */
 export interface ModalHeaderProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -192,17 +188,17 @@ export interface ModalHeaderProps extends React.HTMLAttributes<HTMLDivElement> {
 
 /**
  * Modal header section with optional title and subtitle.
- * 
+ *
  * Provides consistent typography and spacing for modal headers.
  * Can contain custom content in addition to or instead of title/subtitle props.
- * 
+ *
  * @param props - Modal header component properties
  * @param props.className - Additional CSS classes
  * @param props.title - Optional main heading text
  * @param props.subtitle - Optional subheading text
  * @param props.children - Custom header content
  * @returns Modal header element
- * 
+ *
  * @example
  * ```tsx
  * <ModalHeader title="Delete Item" subtitle="This action cannot be undone" />
@@ -217,11 +213,7 @@ export const ModalHeader: React.FC<ModalHeaderProps> = ({
 }) => {
   return (
     <div className={clsx('mb-4', className)} {...props}>
-      {title && (
-        <h3 className="text-text mb-1 text-lg font-semibold">
-          {title}
-        </h3>
-      )}
+      {title && <h3 className="text-text mb-1 text-lg font-semibold">{title}</h3>}
       {subtitle && <p className="text-text-muted text-sm">{subtitle}</p>}
       {children}
     </div>
@@ -230,21 +222,21 @@ export const ModalHeader: React.FC<ModalHeaderProps> = ({
 
 /**
  * Modal content component properties.
- * 
+ *
  * Standard HTML div attributes for modal body content.
  */
 export type ModalContentProps = React.HTMLAttributes<HTMLDivElement>;
 
 /**
  * Main content area of a modal dialog.
- * 
+ *
  * Provides consistent spacing and structure for modal body content.
- * 
+ *
  * @param props - Modal content component properties
  * @param props.className - Additional CSS classes
  * @param props.children - Modal body content
  * @returns Modal content element
- * 
+ *
  * @example
  * ```tsx
  * <ModalContent>
@@ -262,21 +254,21 @@ export const ModalContent: React.FC<ModalContentProps> = ({ className, children,
 
 /**
  * Modal footer component properties.
- * 
+ *
  * Standard HTML div attributes for modal footer actions.
  */
 export type ModalFooterProps = React.HTMLAttributes<HTMLDivElement>;
 
 /**
  * Footer section of a modal, typically for action buttons.
- * 
+ *
  * Automatically arranges buttons in a responsive layout (stacked on mobile, horizontal on desktop).
- * 
+ *
  * @param props - Modal footer component properties
  * @param props.className - Additional CSS classes
  * @param props.children - Footer action buttons
  * @returns Modal footer element
- * 
+ *
  * @example
  * ```tsx
  * <ModalFooter>
@@ -289,7 +281,7 @@ export const ModalFooter: React.FC<ModalFooterProps> = ({ className, children, .
   return (
     <div
       className={clsx(
-        'flex flex-col-reverse space-y-2 space-y-reverse sm:flex-row sm:justify-end sm:space-x-2 sm:space-y-0',
+        'flex flex-col-reverse space-y-2 space-y-reverse sm:flex-row sm:justify-end sm:space-y-0 sm:space-x-2',
         className
       )}
       {...props}

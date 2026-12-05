@@ -36,7 +36,8 @@ const ReposPage: FC = (): React.JSX.Element => {
   useEffect(() => {
     setSEO({
       title: 'Repositories - TailwindSpark',
-      description: 'Explore Mark Hazleton GitHub repositories with search, filtering, and detailed analytics.',
+      description:
+        'Explore Mark Hazleton GitHub repositories with search, filtering, and detailed analytics.',
     });
   }, [setSEO]);
 
@@ -49,7 +50,7 @@ const ReposPage: FC = (): React.JSX.Element => {
     return (
       <div className="flex min-h-[400px] items-center justify-center">
         <div className="text-center">
-          <div className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-4 border-brand border-t-transparent" />
+          <div className="border-brand mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-4 border-t-transparent" />
           <p className="text-text-muted">Loading repositories...</p>
         </div>
       </div>
@@ -59,11 +60,11 @@ const ReposPage: FC = (): React.JSX.Element => {
   if (error) {
     return (
       <div className="mx-auto max-w-6xl px-4 py-12">
-        <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-6 text-center">
-          <p className="mb-4 text-destructive">{error}</p>
+        <div className="border-destructive/30 bg-destructive/5 rounded-lg border p-6 text-center">
+          <p className="text-destructive mb-4">{error}</p>
           <button
             onClick={refreshCache}
-            className="rounded-md bg-brand px-4 py-2 text-sm text-white transition-colors hover:bg-brand-hover"
+            className="bg-brand hover:bg-brand-hover rounded-md px-4 py-2 text-sm text-white transition-colors"
           >
             Retry
           </button>
@@ -76,10 +77,10 @@ const ReposPage: FC = (): React.JSX.Element => {
     <div className="mx-auto max-w-6xl px-4 py-12">
       {/* Page Header */}
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <h1 className="text-3xl font-bold text-text">GitHub Repositories</h1>
+        <h1 className="text-text text-3xl font-bold">GitHub Repositories</h1>
         <button
           onClick={refreshCache}
-          className="rounded-md border border-border bg-surface px-4 py-2 text-sm text-text transition-colors hover:bg-surface-alt"
+          className="border-border bg-surface text-text hover:bg-surface-alt rounded-md border px-4 py-2 text-sm transition-colors"
         >
           Refresh Cache
         </button>
@@ -105,7 +106,7 @@ const ReposPage: FC = (): React.JSX.Element => {
       {/* Results */}
       {filteredRepositories.length === 0 ? (
         <div className="py-12 text-center">
-          <p className="mb-4 text-text-muted">
+          <p className="text-text-muted mb-4">
             No repositories found{searchQuery ? ` matching "${searchQuery}"` : ''}.
           </p>
           <button
@@ -114,7 +115,7 @@ const ReposPage: FC = (): React.JSX.Element => {
               setLanguageFilter(null);
               setStatusFilter('all');
             }}
-            className="rounded-md border border-border bg-surface px-4 py-2 text-sm text-text transition-colors hover:bg-surface-alt"
+            className="border-border bg-surface text-text hover:bg-surface-alt rounded-md border px-4 py-2 text-sm transition-colors"
           >
             Clear Filters
           </button>
@@ -133,8 +134,9 @@ const ReposPage: FC = (): React.JSX.Element => {
       )}
 
       {/* Result count */}
-      <p className="mt-4 text-center text-sm text-text-muted">
-        Showing {filteredRepositories.length} of {repositories.length} repositor{repositories.length !== 1 ? 'ies' : 'y'}
+      <p className="text-text-muted mt-4 text-center text-sm">
+        Showing {filteredRepositories.length} of {repositories.length} repositor
+        {repositories.length !== 1 ? 'ies' : 'y'}
       </p>
     </div>
   );

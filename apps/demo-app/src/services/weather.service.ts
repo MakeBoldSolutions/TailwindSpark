@@ -18,7 +18,8 @@ function conditionsToIconCode(conditions: string): string {
   if (lower.includes('drizzle') || lower.includes('shower')) return `09${suffix}`;
   if (lower.includes('rain')) return `10${suffix}`;
   if (lower.includes('snow')) return `13${suffix}`;
-  if (lower.includes('mist') || lower.includes('fog') || lower.includes('haze')) return `50${suffix}`;
+  if (lower.includes('mist') || lower.includes('fog') || lower.includes('haze'))
+    return `50${suffix}`;
   if (lower.includes('clear')) return `01${suffix}`;
   if (lower.includes('few cloud')) return `02${suffix}`;
   if (lower.includes('scattered')) return `03${suffix}`;
@@ -90,15 +91,18 @@ export async function getWeatherByCity(city: string): Promise<WeatherData> {
 
   const res = await fetch(
     `${WEATHER_API_CONFIG.BASE_URL}${WEATHER_API_CONFIG.CURRENT_ENDPOINT}?${params}`,
-    getPublicJsonFetchOptions(),
+    getPublicJsonFetchOptions()
   );
 
-  if (res.status === 429) throw new Error('API rate limit exceeded. Please try again in a few minutes.');
+  if (res.status === 429)
+    throw new Error('API rate limit exceeded. Please try again in a few minutes.');
   if (!res.ok) throw new Error(`Weather API error: ${res.status}`);
 
   const json: WebSparkWeatherResponse = await res.json();
   if (!json.success) {
-    throw new Error(json.errorMessage || 'City not found. Please check the spelling and try again.');
+    throw new Error(
+      json.errorMessage || 'City not found. Please check the spelling and try again.'
+    );
   }
 
   const data = transformResponse(json);
@@ -124,7 +128,7 @@ export function getRecentSearches(): RecentSearch[] {
 
 function addRecentSearch(city: string): void {
   const searches = getRecentSearches().filter(
-    s => s.city_name.toLowerCase() !== city.toLowerCase(),
+    s => s.city_name.toLowerCase() !== city.toLowerCase()
   );
   searches.unshift({ city_name: city.trim(), timestamp: Date.now() });
   if (searches.length > WEATHER_API_CONFIG.MAX_RECENT_SEARCHES) searches.pop();

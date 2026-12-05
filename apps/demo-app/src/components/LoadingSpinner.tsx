@@ -33,10 +33,10 @@ interface LoadingSpinnerProps {
 
 /**
  * Loading spinner with optional logo and message.
- * 
+ *
  * Displays an animated spinner with configurable size, color, and optional
  * branding logo and loading message.
- * 
+ *
  * @param root0 - Component props
  * @param root0.size - Spinner size (sm, md, lg)
  * @param root0.color - Color theme (primary, secondary, white)
@@ -44,7 +44,7 @@ interface LoadingSpinnerProps {
  * @param root0.withLogo - Whether to include logo
  * @param root0.message - Loading message text
  * @returns Loading spinner component
- * 
+ *
  * @example
  * ```tsx
  * <LoadingSpinner size="lg" withLogo message="Loading content..." />
@@ -76,9 +76,7 @@ export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
           <Logo size={size === 'sm' ? 'md' : size === 'md' ? 'lg' : 'xl'} showText={false} />
           <div className="bg-brand/20 absolute inset-0 animate-pulse rounded-full"></div>
         </div>
-        {message && (
-          <p className="animate-pulse text-sm text-muted">{message}</p>
-        )}
+        {message && <p className="text-muted animate-pulse text-sm">{message}</p>}
       </div>
     );
   }
@@ -106,13 +104,13 @@ export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
 
 /**
  * Full page loading component for route-level lazy loading.
- * 
+ *
  * @param root0 - Component properties
  * @param root0.message - Optional loading message
  * @returns Page loading spinner component
  */
-export const PageLoadingSpinner: React.FC<{ message?: string }> = ({ 
-  message = 'Loading page...' 
+export const PageLoadingSpinner: React.FC<{ message?: string }> = ({
+  message = 'Loading page...',
 }) => {
   return (
     <div className="flex min-h-[50vh] items-center justify-center">

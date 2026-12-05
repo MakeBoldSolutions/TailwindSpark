@@ -14,8 +14,6 @@ const renderWithRouter = (component: React.ReactElement) => {
 };
 
 describe('UsersPage', () => {
-
-
   it('displays page heading', () => {
     renderWithRouter(<UsersPage />);
     // Use getAllByRole since DashboardLayout has multiple headings
@@ -25,16 +23,15 @@ describe('UsersPage', () => {
 
   it('shows user table or list', () => {
     renderWithRouter(<UsersPage />);
-    
+
     // User table should be present
-    const table = document.querySelector('table') || 
-                 document.querySelectorAll('[role="row"]');
+    const table = document.querySelector('table') || document.querySelectorAll('[role="row"]');
     expect(table).toBeTruthy();
   });
 
   it('displays user data', () => {
     renderWithRouter(<UsersPage />);
-    
+
     // User information should be displayed
     const userElements = document.querySelectorAll('td, [class*="user"]');
     expect(userElements.length).toBeGreaterThan(0);
@@ -42,7 +39,7 @@ describe('UsersPage', () => {
 
   it('shows search or filter functionality', () => {
     renderWithRouter(<UsersPage />);
-    
+
     // Search input for filtering users - check placeholder or input type
     const searchInputs = screen.queryAllByPlaceholderText(/Search/i);
     const textInputs = document.querySelectorAll('input[type="text"], input[type="search"]');
@@ -51,7 +48,7 @@ describe('UsersPage', () => {
 
   it('renders action buttons', () => {
     renderWithRouter(<UsersPage />);
-    
+
     // Action buttons (add, edit, delete)
     const buttons = screen.getAllByRole('button');
     expect(buttons.length).toBeGreaterThan(0);
@@ -59,7 +56,7 @@ describe('UsersPage', () => {
 
   it('displays user avatars or icons', () => {
     renderWithRouter(<UsersPage />);
-    
+
     // User avatars
     const avatars = document.querySelectorAll('[class*="avatar"], img');
     expect(avatars.length).toBeGreaterThan(0);
@@ -67,7 +64,7 @@ describe('UsersPage', () => {
 
   it('shows pagination controls', () => {
     renderWithRouter(<UsersPage />);
-    
+
     // Pagination for user list
     const paginationElements = screen.queryAllByRole('button', { name: /Next|Previous|Page/i });
     expect(paginationElements.length).toBeGreaterThanOrEqual(0);
@@ -75,7 +72,7 @@ describe('UsersPage', () => {
 
   it('renders with dashboard layout', () => {
     renderWithRouter(<UsersPage />);
-    
+
     // Should have navigation
     const nav = screen.getAllByRole('link');
     expect(nav.length).toBeGreaterThan(0);
@@ -83,10 +80,10 @@ describe('UsersPage', () => {
 
   it('has proper table structure', () => {
     renderWithRouter(<UsersPage />);
-    
+
     // Table or list structure
-    const structuredContent = document.querySelector('table') ||
-                             document.querySelector('[class*="grid"]');
+    const structuredContent =
+      document.querySelector('table') || document.querySelector('[class*="grid"]');
     expect(structuredContent).toBeInTheDocument();
   });
 

@@ -11,15 +11,28 @@ vi.mock('react-router-dom', () => ({
   Routes: ({ children }: { children: React.ReactNode }) => {
     const pathname = '/';
     const routes = React.Children.toArray(children) as React.ReactElement[];
-    const matchedRoute = routes.find(route => route.props.path === pathname)
-      ?? routes.find(route => route.props.path === '*')
-      ?? null;
+    const matchedRoute =
+      routes.find(route => route.props.path === pathname) ??
+      routes.find(route => route.props.path === '*') ??
+      null;
 
     return matchedRoute ? <>{matchedRoute.props.element}</> : null;
   },
-  Route: ({ path, element }: { path?: string; element: React.ReactNode }) => <>{React.createElement('mock-route', { path, element })}</>,
-  Link: ({ children, to, ...props }: { children: React.ReactNode; to: string; [key: string]: unknown }) => (
-    <a href={to} {...props}>{children}</a>
+  Route: ({ path, element }: { path?: string; element: React.ReactNode }) => (
+    <>{React.createElement('mock-route', { path, element })}</>
+  ),
+  Link: ({
+    children,
+    to,
+    ...props
+  }: {
+    children: React.ReactNode;
+    to: string;
+    [key: string]: unknown;
+  }) => (
+    <a href={to} {...props}>
+      {children}
+    </a>
   ),
   useLocation: () => ({ pathname: '/' }),
   useNavigate: () => vi.fn(),

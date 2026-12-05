@@ -29,15 +29,26 @@ export const RepoSummary: React.FC<RepoSummaryProps> = ({ repositories, profile 
         langCounts.set(repo.language, (langCounts.get(repo.language) ?? 0) + 1);
       }
     }
-    const topLanguages = [...langCounts.entries()]
-      .sort(([, a], [, b]) => b - a)
-      .slice(0, 8);
+    const topLanguages = [...langCounts.entries()].sort(([, a], [, b]) => b - a).slice(0, 8);
 
-    const activeCount = repositories.filter(r => !r.isArchived && !r.isPrivate && r.daysSinceLastPush < 90).length;
-    const staleCount = repositories.filter(r => !r.isArchived && !r.isPrivate && r.daysSinceLastPush >= 90).length;
+    const activeCount = repositories.filter(
+      r => !r.isArchived && !r.isPrivate && r.daysSinceLastPush < 90
+    ).length;
+    const staleCount = repositories.filter(
+      r => !r.isArchived && !r.isPrivate && r.daysSinceLastPush >= 90
+    ).length;
     const archivedCount = repositories.filter(r => r.isArchived).length;
 
-    return { totalRepos, totalCommits, totalStars, totalForks, topLanguages, activeCount, staleCount, archivedCount };
+    return {
+      totalRepos,
+      totalCommits,
+      totalStars,
+      totalForks,
+      topLanguages,
+      activeCount,
+      staleCount,
+      archivedCount,
+    };
   }, [repositories]);
 
   // Use profile data if available, otherwise fall back to computed
@@ -49,25 +60,25 @@ export const RepoSummary: React.FC<RepoSummaryProps> = ({ repositories, profile 
     <div className="mb-6 space-y-4">
       {/* Key metrics */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <div className="rounded-lg border border-border bg-surface p-4 text-center">
-          <FolderGit2 className="mx-auto mb-1 h-5 w-5 text-brand" />
-          <div className="text-2xl font-bold text-text">{stats.totalRepos}</div>
-          <div className="text-xs text-text-muted">Repositories</div>
+        <div className="border-border bg-surface rounded-lg border p-4 text-center">
+          <FolderGit2 className="text-brand mx-auto mb-1 h-5 w-5" />
+          <div className="text-text text-2xl font-bold">{stats.totalRepos}</div>
+          <div className="text-text-muted text-xs">Repositories</div>
         </div>
-        <div className="rounded-lg border border-border bg-surface p-4 text-center">
-          <GitCommit className="mx-auto mb-1 h-5 w-5 text-brand" />
-          <div className="text-2xl font-bold text-text">{displayCommits.toLocaleString()}</div>
-          <div className="text-xs text-text-muted">Total Commits</div>
+        <div className="border-border bg-surface rounded-lg border p-4 text-center">
+          <GitCommit className="text-brand mx-auto mb-1 h-5 w-5" />
+          <div className="text-text text-2xl font-bold">{displayCommits.toLocaleString()}</div>
+          <div className="text-text-muted text-xs">Total Commits</div>
         </div>
-        <div className="rounded-lg border border-border bg-surface p-4 text-center">
-          <Star className="mx-auto mb-1 h-5 w-5 text-brand" />
-          <div className="text-2xl font-bold text-text">{displayStars}</div>
-          <div className="text-xs text-text-muted">Total Stars</div>
+        <div className="border-border bg-surface rounded-lg border p-4 text-center">
+          <Star className="text-brand mx-auto mb-1 h-5 w-5" />
+          <div className="text-text text-2xl font-bold">{displayStars}</div>
+          <div className="text-text-muted text-xs">Total Stars</div>
         </div>
-        <div className="rounded-lg border border-border bg-surface p-4 text-center">
-          <GitFork className="mx-auto mb-1 h-5 w-5 text-brand" />
-          <div className="text-2xl font-bold text-text">{displayForks}</div>
-          <div className="text-xs text-text-muted">Total Forks</div>
+        <div className="border-border bg-surface rounded-lg border p-4 text-center">
+          <GitFork className="text-brand mx-auto mb-1 h-5 w-5" />
+          <div className="text-text text-2xl font-bold">{displayForks}</div>
+          <div className="text-text-muted text-xs">Total Forks</div>
         </div>
       </div>
 
@@ -75,20 +86,24 @@ export const RepoSummary: React.FC<RepoSummaryProps> = ({ repositories, profile 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap gap-1">
           {stats.topLanguages.map(([lang, count]) => (
-            <span key={lang} className="rounded-full bg-surface-alt px-2 py-0.5 text-xs text-text-muted">
+            <span
+              key={lang}
+              className="bg-surface-alt text-text-muted rounded-full px-2 py-0.5 text-xs"
+            >
               {lang} ({count})
             </span>
           ))}
         </div>
-        <div className="flex gap-3 text-xs text-text-muted">
+        <div className="text-text-muted flex gap-3 text-xs">
           <span className="flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-success" /> {stats.activeCount} active
+            <span className="bg-success h-2 w-2 rounded-full" /> {stats.activeCount} active
           </span>
           <span className="flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-warning" /> {stats.staleCount} stale
+            <span className="bg-warning h-2 w-2 rounded-full" /> {stats.staleCount} stale
           </span>
           <span className="flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-secondary-400" /> {stats.archivedCount} archived
+            <span className="bg-secondary-400 h-2 w-2 rounded-full" /> {stats.archivedCount}{' '}
+            archived
           </span>
         </div>
       </div>

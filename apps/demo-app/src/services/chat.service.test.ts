@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { SIGNALR_CONFIG } from '../types/chat-api';
 import {
-    createConnection,
-    onReceiveChunk,
-    onReceiveMessage,
-    sendMessage,
-    startConnection,
-    stopConnection,
+  createConnection,
+  onReceiveChunk,
+  onReceiveMessage,
+  sendMessage,
+  startConnection,
+  stopConnection,
 } from './chat.service';
 
 const signalRMocks = vi.hoisted(() => {
@@ -59,7 +59,9 @@ describe('chat.service', () => {
       timeout: 30000,
       transport: 7,
     });
-    expect(signalRMocks.mockWithAutomaticReconnect).toHaveBeenCalledWith(SIGNALR_CONFIG.RETRY_DELAYS);
+    expect(signalRMocks.mockWithAutomaticReconnect).toHaveBeenCalledWith(
+      SIGNALR_CONFIG.RETRY_DELAYS
+    );
     expect(signalRMocks.mockConfigureLogging).toHaveBeenCalled();
     expect(signalRMocks.mockBuild).toHaveBeenCalled();
   });
@@ -79,8 +81,16 @@ describe('chat.service', () => {
     onReceiveMessage(signalRMocks.mockConnection as never, onMessage);
     onReceiveChunk(signalRMocks.mockConnection as never, onChunk);
 
-    expect(signalRMocks.mockConnection.on).toHaveBeenNthCalledWith(1, SIGNALR_CONFIG.METHODS.RECEIVE_MESSAGE, onMessage);
-    expect(signalRMocks.mockConnection.on).toHaveBeenNthCalledWith(2, SIGNALR_CONFIG.METHODS.RECEIVE_CHUNK, onChunk);
+    expect(signalRMocks.mockConnection.on).toHaveBeenNthCalledWith(
+      1,
+      SIGNALR_CONFIG.METHODS.RECEIVE_MESSAGE,
+      onMessage
+    );
+    expect(signalRMocks.mockConnection.on).toHaveBeenNthCalledWith(
+      2,
+      SIGNALR_CONFIG.METHODS.RECEIVE_CHUNK,
+      onChunk
+    );
   });
 
   it('sends chat messages with the expected hub payload', async () => {
@@ -89,7 +99,7 @@ describe('chat.service', () => {
       'Mark',
       'Hello there',
       'Wichita Wisdom',
-      'conversation-123',
+      'conversation-123'
     );
 
     expect(conversationId).toBe('conversation-123');
@@ -98,7 +108,7 @@ describe('chat.service', () => {
       'Mark',
       'Hello there',
       'conversation-123',
-      'Wichita Wisdom',
+      'Wichita Wisdom'
     );
   });
 });

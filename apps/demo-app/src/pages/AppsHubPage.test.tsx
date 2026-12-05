@@ -16,7 +16,7 @@ const renderPage = () =>
       <SEOProvider>
         <AppsHubPage />
       </SEOProvider>
-    </BrowserRouter>,
+    </BrowserRouter>
   );
 
 describe('AppsHubPage', () => {

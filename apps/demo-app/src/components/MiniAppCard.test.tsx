@@ -13,7 +13,11 @@ const mockApp: MiniApp = {
 };
 
 const renderCard = (app: MiniApp = mockApp) =>
-  render(<BrowserRouter><MiniAppCard app={app} /></BrowserRouter>);
+  render(
+    <BrowserRouter>
+      <MiniAppCard app={app} />
+    </BrowserRouter>
+  );
 
 describe('MiniAppCard', () => {
   it('renders app name', () => {

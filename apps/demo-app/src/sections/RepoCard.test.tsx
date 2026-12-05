@@ -140,20 +140,20 @@ const mockRepository: Repository = {
 describe('RepoCard', () => {
   it('renders repository name and description', () => {
     render(<RepoCard repository={mockRepository} isExpanded={false} onToggle={() => {}} />);
-    
+
     expect(screen.getByText('test-repo')).toBeInTheDocument();
     expect(screen.getByText('Test repository description')).toBeInTheDocument();
   });
 
   it('displays rank badge', () => {
     render(<RepoCard repository={mockRepository} isExpanded={false} onToggle={() => {}} />);
-    
+
     expect(screen.getByText('#5')).toBeInTheDocument();
   });
 
   it('displays repository stats (stars, forks, watchers)', () => {
     render(<RepoCard repository={mockRepository} isExpanded={false} onToggle={() => {}} />);
-    
+
     expect(screen.getByText('42')).toBeInTheDocument(); // stars
     expect(screen.getByText('10')).toBeInTheDocument(); // forks
     expect(screen.getByText('15')).toBeInTheDocument(); // watchers
@@ -161,27 +161,29 @@ describe('RepoCard', () => {
 
   it('displays composite score', () => {
     render(<RepoCard repository={mockRepository} isExpanded={false} onToggle={() => {}} />);
-    
+
     expect(screen.getByText(/Score: 88\.5/)).toBeInTheDocument();
   });
 
   it('displays primary language with color indicator', () => {
     render(<RepoCard repository={mockRepository} isExpanded={false} onToggle={() => {}} />);
-    
+
     expect(screen.getByText('TypeScript')).toBeInTheDocument();
   });
 
   it('shows archived badge when repository is archived', () => {
     const archivedRepo = { ...mockRepository, isArchived: true };
     render(<RepoCard repository={archivedRepo} isExpanded={false} onToggle={() => {}} />);
-    
+
     expect(screen.getByText('Archived')).toBeInTheDocument();
   });
 
   it('applies opacity style when archived', () => {
     const archivedRepo = { ...mockRepository, isArchived: true };
-    const { container } = render(<RepoCard repository={archivedRepo} isExpanded={false} onToggle={() => {}} />);
-    
+    const { container } = render(
+      <RepoCard repository={archivedRepo} isExpanded={false} onToggle={() => {}} />
+    );
+
     const card = container.firstChild as HTMLElement;
     expect(card.className).toContain('opacity-70');
   });
@@ -189,54 +191,54 @@ describe('RepoCard', () => {
   it('uses summary text when description is null', () => {
     const repoWithoutDesc = { ...mockRepository, description: null };
     render(<RepoCard repository={repoWithoutDesc} isExpanded={false} onToggle={() => {}} />);
-    
+
     expect(screen.getByText('A test repository for unit testing')).toBeInTheDocument();
   });
 
   it('calls onToggle when card is clicked', () => {
     const handleToggle = vi.fn();
     render(<RepoCard repository={mockRepository} isExpanded={false} onToggle={handleToggle} />);
-    
+
     const cardButton = screen.getByRole('button');
     fireEvent.click(cardButton);
-    
+
     expect(handleToggle).toHaveBeenCalledTimes(1);
   });
 
   it('calls onToggle when Enter key is pressed', () => {
     const handleToggle = vi.fn();
     render(<RepoCard repository={mockRepository} isExpanded={false} onToggle={handleToggle} />);
-    
+
     const cardButton = screen.getByRole('button');
     fireEvent.keyDown(cardButton, { key: 'Enter' });
-    
+
     expect(handleToggle).toHaveBeenCalledTimes(1);
   });
 
   it('calls onToggle when Space key is pressed', () => {
     const handleToggle = vi.fn();
     render(<RepoCard repository={mockRepository} isExpanded={false} onToggle={handleToggle} />);
-    
+
     const cardButton = screen.getByRole('button');
     fireEvent.keyDown(cardButton, { key: ' ' });
-    
+
     expect(handleToggle).toHaveBeenCalledTimes(1);
   });
 
   it('does not call onToggle for other keys', () => {
     const handleToggle = vi.fn();
     render(<RepoCard repository={mockRepository} isExpanded={false} onToggle={handleToggle} />);
-    
+
     const cardButton = screen.getByRole('button');
     fireEvent.keyDown(cardButton, { key: 'Tab' });
-    
+
     expect(handleToggle).not.toHaveBeenCalled();
   });
 
   describe('Accessibility', () => {
     it('has proper ARIA attributes when collapsed', () => {
       render(<RepoCard repository={mockRepository} isExpanded={false} onToggle={() => {}} />);
-      
+
       const cardButton = screen.getByRole('button');
       expect(cardButton).toHaveAttribute('aria-expanded', 'false');
       expect(cardButton).toHaveAttribute('aria-controls', 'repo-detail-test-repo');
@@ -244,21 +246,21 @@ describe('RepoCard', () => {
 
     it('has proper ARIA attributes when expanded', () => {
       render(<RepoCard repository={mockRepository} isExpanded={true} onToggle={() => {}} />);
-      
+
       const cardButton = screen.getByRole('button');
       expect(cardButton).toHaveAttribute('aria-expanded', 'true');
     });
 
     it('is keyboard focusable', () => {
       render(<RepoCard repository={mockRepository} isExpanded={false} onToggle={() => {}} />);
-      
+
       const cardButton = screen.getByRole('button');
       expect(cardButton).toHaveAttribute('tabIndex', '0');
     });
 
     it('shows detail panel with correct id when expanded', () => {
       render(<RepoCard repository={mockRepository} isExpanded={true} onToggle={() => {}} />);
-      
+
       const detailPanel = screen.getByRole('region');
       expect(detailPanel).toHaveAttribute('id', 'repo-detail-test-repo');
     });

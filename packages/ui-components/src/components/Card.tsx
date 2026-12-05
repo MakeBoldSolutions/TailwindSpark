@@ -3,7 +3,7 @@ import * as React from 'react';
 
 /**
  * Card component properties.
- * 
+ *
  * Configures the visual appearance and content layout of the card container.
  */
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -32,10 +32,10 @@ const cardPadding = {
 
 /**
  * Versatile card container component for grouping related content.
- * 
+ *
  * Provides flexible styling variants, padding options, and optional header/footer sections.
  * Uses semantic design tokens for automatic dark mode support.
- * 
+ *
  * @example
  * ```tsx
  * <Card variant="bordered" padding="md">
@@ -77,7 +77,7 @@ Card.displayName = 'Card';
 
 /**
  * Card header component properties.
- * 
+ *
  * Defines optional title, subtitle, and custom header content.
  */
 export interface CardHeaderProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -89,10 +89,10 @@ export interface CardHeaderProps extends React.HTMLAttributes<HTMLDivElement> {
 
 /**
  * Card header section with optional title and subtitle.
- * 
+ *
  * Provides consistent typography and spacing for card headers.
  * Can contain custom content in addition to or instead of title/subtitle props.
- * 
+ *
  * @example
  * ```tsx
  * <CardHeader title="User Profile" subtitle="Manage your account settings" />
@@ -102,14 +102,8 @@ export const CardHeader = React.forwardRef<HTMLDivElement, CardHeaderProps>(
   ({ className, title, subtitle, children, ...props }, ref) => {
     return (
       <div ref={ref} className={clsx('space-y-1', className)} {...props}>
-        {title && (
-          <h3 className="text-text text-lg font-semibold">
-            {title}
-          </h3>
-        )}
-        {subtitle && (
-          <p className="text-text-muted text-sm">{subtitle}</p>
-        )}
+        {title && <h3 className="text-text text-lg font-semibold">{title}</h3>}
+        {subtitle && <p className="text-text-muted text-sm">{subtitle}</p>}
         {children}
       </div>
     );
@@ -120,16 +114,16 @@ CardHeader.displayName = 'CardHeader';
 
 /**
  * Card content component properties.
- * 
+ *
  * Standard HTML div attributes for card body content.
  */
 export type CardContentProps = React.HTMLAttributes<HTMLDivElement>;
 
 /**
  * Main content area of a card.
- * 
+ *
  * Provides semantic structure and consistent text styling for card body content.
- * 
+ *
  * @example
  * ```tsx
  * <CardContent>
@@ -140,11 +134,7 @@ export type CardContentProps = React.HTMLAttributes<HTMLDivElement>;
 export const CardContent = React.forwardRef<HTMLDivElement, CardContentProps>(
   ({ className, children, ...props }, ref) => {
     return (
-      <div
-        ref={ref}
-        className={clsx('text-text', className)}
-        {...props}
-      >
+      <div ref={ref} className={clsx('text-text', className)} {...props}>
         {children}
       </div>
     );
@@ -155,16 +145,16 @@ CardContent.displayName = 'CardContent';
 
 /**
  * Card footer component properties.
- * 
+ *
  * Standard HTML div attributes for card footer actions.
  */
 export type CardFooterProps = React.HTMLAttributes<HTMLDivElement>;
 
 /**
  * Footer section of a card, typically for actions and buttons.
- * 
+ *
  * Automatically arranges child elements in a horizontal flex layout with consistent spacing.
- * 
+ *
  * @example
  * ```tsx
  * <CardFooter>

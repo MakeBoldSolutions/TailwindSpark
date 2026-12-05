@@ -23,28 +23,26 @@ interface StatCardProps {
 const StatCard: React.FC<StatCardProps> = ({ title, value, change, trend, isLoading = false }) => {
   if (isLoading) {
     return (
-      <div className="rounded-panel border border-border bg-[var(--card-bg)] p-6 shadow-card">
+      <div className="rounded-panel border-border shadow-card border bg-[var(--card-bg)] p-6">
         <div className="animate-pulse">
-          <div className="mb-4 h-4 w-1/2 rounded bg-surface-alt"></div>
-          <div className="mb-2 h-8 w-3/4 rounded bg-surface-alt"></div>
-          <div className="h-3 w-1/3 rounded bg-surface-alt"></div>
+          <div className="bg-surface-alt mb-4 h-4 w-1/2 rounded"></div>
+          <div className="bg-surface-alt mb-2 h-8 w-3/4 rounded"></div>
+          <div className="bg-surface-alt h-3 w-1/3 rounded"></div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="rounded-panel border border-border bg-[var(--card-bg)] p-6 shadow-card transition-all duration-200 hover:shadow-lg">
-      <h3 className="mb-2 text-sm font-medium text-text-muted">{title}</h3>
+    <div className="rounded-panel border-border shadow-card border bg-[var(--card-bg)] p-6 transition-all duration-200 hover:shadow-lg">
+      <h3 className="text-text-muted mb-2 text-sm font-medium">{title}</h3>
       <div className="flex items-end justify-between">
-        <p className="text-3xl font-bold text-text">{value}</p>
+        <p className="text-text text-3xl font-bold">{value}</p>
         <div className="flex items-center gap-1">
           {trend === 'up' ? <IconArrowUp /> : <IconArrowDown />}
           <span
             className={`text-sm font-medium ${
-              trend === 'up'
-                ? 'text-data-viz-2'
-                : 'text-destructive'
+              trend === 'up' ? 'text-data-viz-2' : 'text-destructive'
             }`}
           >
             {change}
@@ -71,33 +69,29 @@ const TransactionRow: React.FC<{ transaction: Transaction }> = ({ transaction })
   };
 
   return (
-    <tr className="transition-colors hover:bg-surface-alt">
-      <td className="whitespace-nowrap px-6 py-4">
+    <tr className="hover:bg-surface-alt transition-colors">
+      <td className="px-6 py-4 whitespace-nowrap">
         <div className="flex items-center">
-          <div className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-surface-alt text-sm font-medium text-text">
+          <div className="border-border bg-surface-alt text-text flex h-8 w-8 items-center justify-center rounded-full border text-sm font-medium">
             {transaction.customer.charAt(0).toUpperCase()}
           </div>
           <div className="ml-3">
-            <p className="text-sm font-medium text-text">
-              {transaction.customer}
-            </p>
-            <p className="text-sm text-text-muted">ID: {transaction.id}</p>
+            <p className="text-text text-sm font-medium">{transaction.customer}</p>
+            <p className="text-text-muted text-sm">ID: {transaction.id}</p>
           </div>
         </div>
       </td>
-      <td className="whitespace-nowrap px-6 py-4 text-sm font-medium text-text">
+      <td className="text-text px-6 py-4 text-sm font-medium whitespace-nowrap">
         {transaction.amount}
       </td>
-      <td className="whitespace-nowrap px-6 py-4">
+      <td className="px-6 py-4 whitespace-nowrap">
         <span
           className={`inline-flex rounded-full px-2 py-1 text-xs font-semibold ${statusColors[transaction.status]}`}
         >
           {transaction.status}
         </span>
       </td>
-      <td className="whitespace-nowrap px-6 py-4 text-sm text-text-muted">
-        {transaction.date}
-      </td>
+      <td className="text-text-muted px-6 py-4 text-sm whitespace-nowrap">{transaction.date}</td>
     </tr>
   );
 };
@@ -105,27 +99,27 @@ const TransactionRow: React.FC<{ transaction: Transaction }> = ({ transaction })
 const ActivityItem: React.FC<{ activity: { user: string; action: string; time: string } }> = ({
   activity,
 }) => (
-  <div className="flex items-start gap-3 rounded-panel p-3 transition-colors hover:bg-surface-alt">
-    <div className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-surface-alt text-sm font-medium text-brand">
+  <div className="rounded-panel hover:bg-surface-alt flex items-start gap-3 p-3 transition-colors">
+    <div className="border-border bg-surface-alt text-brand flex h-8 w-8 items-center justify-center rounded-full border text-sm font-medium">
       {activity.user.charAt(0).toUpperCase()}
     </div>
     <div className="min-w-0 flex-1">
-      <p className="text-sm text-text">
+      <p className="text-text text-sm">
         <span className="font-medium">{activity.user}</span> {activity.action}
       </p>
-      <p className="text-xs text-text-muted">{activity.time}</p>
+      <p className="text-text-muted text-xs">{activity.time}</p>
     </div>
   </div>
 );
 
 /**
  * Dashboard page with metrics, transactions, and activity tracking.
- * 
+ *
  * Full-featured SaaS dashboard displaying key statistics, recent transactions,
  * activity feed, and quick actions. Demonstrates responsive layout and data visualization.
- * 
+ *
  * @returns Dashboard page component
- * 
+ *
  * @example
  * ```tsx
  * <DashboardPage />
@@ -250,14 +244,12 @@ export const DashboardPage: React.FC = () => {
 
         {/* Revenue Chart */}
         <div className="mb-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <div className="rounded-xl border border-secondary-200 bg-white p-6 shadow-sm lg:col-span-2 dark:border-secondary-700 dark:bg-secondary-800">
+          <div className="border-secondary-200 dark:border-secondary-700 dark:bg-secondary-800 rounded-xl border bg-white p-6 shadow-sm lg:col-span-2">
             <div className="mb-6 flex items-center justify-between">
-              <h3 className="text-lg font-semibold text-text">
-                Revenue Trend
-              </h3>
+              <h3 className="text-text text-lg font-semibold">Revenue Trend</h3>
               <div className="flex items-center gap-2">
                 <span className="bg-brand h-3 w-3 rounded-full"></span>
-                <span className="text-sm text-text-muted">This Month</span>
+                <span className="text-text-muted text-sm">This Month</span>
               </div>
             </div>
             <div className="flex h-64 items-end justify-between gap-2">
@@ -283,7 +275,7 @@ export const DashboardPage: React.FC = () => {
                 />
               ))}
             </div>
-            <div className="mt-4 flex justify-between text-xs text-text-muted">
+            <div className="text-text-muted mt-4 flex justify-between text-xs">
               <span>Jan</span>
               <span>Feb</span>
               <span>Mar</span>
@@ -300,59 +292,53 @@ export const DashboardPage: React.FC = () => {
           </div>
 
           {/* Quick Stats */}
-          <div className="rounded-xl border border-border bg-surface p-6 shadow-sm">
-            <h3 className="mb-4 text-lg font-semibold text-text">
-              Quick Stats
-            </h3>
+          <div className="border-border bg-surface rounded-xl border p-6 shadow-sm">
+            <h3 className="text-text mb-4 text-lg font-semibold">Quick Stats</h3>
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-sm text-text-muted">Today's Revenue</span>
-                <span className="text-sm font-medium text-text">
-                  $12,450
-                </span>
+                <span className="text-text-muted text-sm">Today's Revenue</span>
+                <span className="text-text text-sm font-medium">$12,450</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm text-text-muted">New Signups</span>
-                <span className="text-sm font-medium text-text">127</span>
+                <span className="text-text-muted text-sm">New Signups</span>
+                <span className="text-text text-sm font-medium">127</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm text-text-muted">Active Sessions</span>
-                <span className="text-sm font-medium text-text">1,847</span>
+                <span className="text-text-muted text-sm">Active Sessions</span>
+                <span className="text-text text-sm font-medium">1,847</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm text-text-muted">Bounce Rate</span>
-                <span className="text-sm font-medium text-text">2.4%</span>
+                <span className="text-text-muted text-sm">Bounce Rate</span>
+                <span className="text-text text-sm font-medium">2.4%</span>
               </div>
             </div>
           </div>
         </div>
 
         {/* Recent Transactions Table */}
-        <div className="mb-8 overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
-          <div className="border-b border-border px-6 py-4">
-            <h3 className="text-lg font-semibold text-text">
-              Recent Transactions
-            </h3>
+        <div className="border-border bg-surface mb-8 overflow-hidden rounded-xl border shadow-sm">
+          <div className="border-border border-b px-6 py-4">
+            <h3 className="text-text text-lg font-semibold">Recent Transactions</h3>
           </div>
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-border">
+            <table className="divide-border min-w-full divide-y">
               <thead className="bg-surface-alt">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-text-muted">
+                  <th className="text-text-muted px-6 py-3 text-left text-xs font-medium tracking-wider uppercase">
                     Customer
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-text-muted">
+                  <th className="text-text-muted px-6 py-3 text-left text-xs font-medium tracking-wider uppercase">
                     Amount
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-text-muted">
+                  <th className="text-text-muted px-6 py-3 text-left text-xs font-medium tracking-wider uppercase">
                     Status
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-text-muted">
+                  <th className="text-text-muted px-6 py-3 text-left text-xs font-medium tracking-wider uppercase">
                     Date
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border bg-surface">
+              <tbody className="divide-border bg-surface divide-y">
                 {transactions.map(transaction => (
                   <TransactionRow key={transaction.id} transaction={transaction} />
                 ))}
@@ -364,10 +350,8 @@ export const DashboardPage: React.FC = () => {
         {/* Activity Feed + User List */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Activity Feed */}
-          <div className="rounded-xl border border-border bg-surface p-6 shadow-sm">
-            <h3 className="mb-4 text-lg font-semibold text-text">
-              Recent Activity
-            </h3>
+          <div className="border-border bg-surface rounded-xl border p-6 shadow-sm">
+            <h3 className="text-text mb-4 text-lg font-semibold">Recent Activity</h3>
             <div className="space-y-1">
               {activities.map((activity, index) => (
                 <ActivityItem key={index} activity={activity} />
@@ -376,28 +360,24 @@ export const DashboardPage: React.FC = () => {
           </div>
 
           {/* User List */}
-          <div className="rounded-xl border border-border bg-surface p-6 shadow-sm">
-            <h3 className="mb-4 text-lg font-semibold text-text">
-              Team Members
-            </h3>
+          <div className="border-border bg-surface rounded-xl border p-6 shadow-sm">
+            <h3 className="text-text mb-4 text-lg font-semibold">Team Members</h3>
             <div className="space-y-3">
               {users.map((user, index) => (
                 <div
                   key={index}
-                    className="flex items-center justify-between rounded-panel p-3 transition-colors hover:bg-surface-alt"
+                  className="rounded-panel hover:bg-surface-alt flex items-center justify-between p-3 transition-colors"
                 >
                   <div className="flex items-center gap-3">
-                      <div className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-surface-alt text-sm font-medium text-brand">
+                    <div className="border-border bg-surface-alt text-brand flex h-8 w-8 items-center justify-center rounded-full border text-sm font-medium">
                       {user.name
                         .split(' ')
                         .map(n => n.charAt(0))
                         .join('')}
                     </div>
                     <div>
-                      <p className="text-sm font-medium text-text">
-                        {user.name}
-                      </p>
-                      <p className="text-xs text-text-muted">{user.role}</p>
+                      <p className="text-text text-sm font-medium">{user.name}</p>
+                      <p className="text-text-muted text-xs">{user.role}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
@@ -410,9 +390,7 @@ export const DashboardPage: React.FC = () => {
                             : 'bg-surface-hover'
                       }`}
                     ></div>
-                    <span className="text-xs capitalize text-text-muted">
-                      {user.status}
-                    </span>
+                    <span className="text-text-muted text-xs capitalize">{user.status}</span>
                   </div>
                 </div>
               ))}

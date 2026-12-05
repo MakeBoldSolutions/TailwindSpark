@@ -50,9 +50,6 @@ export const getTailwindSparkCacheNames = (
  * @param runtimeVersion - Version string used by the theme runtime.
  * @returns True when the cache is owned by TailwindSpark.
  */
-export const isTailwindSparkCacheName = (
-  cacheName: string,
-  runtimeVersion: string
-): boolean => {
+export const isTailwindSparkCacheName = (cacheName: string, runtimeVersion: string): boolean => {
   return getThemeRuntimeCachePrefixes(runtimeVersion).some(prefix => cacheName.startsWith(prefix));
 };

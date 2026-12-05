@@ -21,16 +21,16 @@ interface FilterPanelProps {
 
 /**
  * Product filtering panel with multiple filter types.
- * 
+ *
  * Provides category, brand, color, size, and price range filtering
  * with clear all functionality. Automatically extracts unique values from products.
- * 
+ *
  * @param root0 - Component props
  * @param root0.products - Complete product list for extracting filter options
  * @param root0.filters - Current filter state
  * @param root0.setFilters - Function to update filter state
  * @returns Filter panel component
- * 
+ *
  * @example
  * ```tsx
  * <FilterPanel
@@ -83,12 +83,12 @@ const FilterPanel: React.FC<FilterPanelProps> = ({ products, filters, setFilters
 
   return (
     <div className="sticky top-4">
-      <div className="rounded-lg border border-border bg-surface p-6 shadow-sm">
+      <div className="border-border bg-surface rounded-lg border p-6 shadow-sm">
         <div className="mb-6 flex items-center justify-between">
-          <h3 className="text-lg font-semibold text-text">Filters</h3>
+          <h3 className="text-text text-lg font-semibold">Filters</h3>
           <button
             onClick={clearAllFilters}
-            className="text-sm font-medium text-brand hover:text-brand-hover"
+            className="text-brand hover:text-brand-hover text-sm font-medium"
           >
             Clear all
           </button>
@@ -97,7 +97,7 @@ const FilterPanel: React.FC<FilterPanelProps> = ({ products, filters, setFilters
         <div className="space-y-6">
           {/* Categories */}
           <div>
-            <h4 className="mb-3 text-sm font-medium text-text">Category</h4>
+            <h4 className="text-text mb-3 text-sm font-medium">Category</h4>
             <div className="space-y-2">
               {categories.map(category => (
                 <label key={category} className="flex items-center">
@@ -105,9 +105,9 @@ const FilterPanel: React.FC<FilterPanelProps> = ({ products, filters, setFilters
                     type="checkbox"
                     checked={filters.categories.includes(category)}
                     onChange={() => handleFilterChange('categories', category)}
-                    className="h-4 w-4 rounded border-border text-brand focus:ring-focus-ring"
+                    className="border-border text-brand focus:ring-focus-ring h-4 w-4 rounded"
                   />
-                  <span className="ml-2 text-sm text-text">{category}</span>
+                  <span className="text-text ml-2 text-sm">{category}</span>
                 </label>
               ))}
             </div>
@@ -115,7 +115,7 @@ const FilterPanel: React.FC<FilterPanelProps> = ({ products, filters, setFilters
 
           {/* Brands */}
           <div>
-            <h4 className="mb-3 text-sm font-medium text-text">Brand</h4>
+            <h4 className="text-text mb-3 text-sm font-medium">Brand</h4>
             <div className="space-y-2">
               {brands.map(brand => (
                 <label key={brand} className="flex items-center">
@@ -123,9 +123,9 @@ const FilterPanel: React.FC<FilterPanelProps> = ({ products, filters, setFilters
                     type="checkbox"
                     checked={filters.brands.includes(brand)}
                     onChange={() => handleFilterChange('brands', brand)}
-                    className="h-4 w-4 rounded border-border text-brand focus:ring-focus-ring"
+                    className="border-border text-brand focus:ring-focus-ring h-4 w-4 rounded"
                   />
-                  <span className="ml-2 text-sm text-text">{brand}</span>
+                  <span className="text-text ml-2 text-sm">{brand}</span>
                 </label>
               ))}
             </div>
@@ -133,7 +133,7 @@ const FilterPanel: React.FC<FilterPanelProps> = ({ products, filters, setFilters
 
           {/* Price Range */}
           <div>
-            <h4 className="mb-3 text-sm font-medium text-text">Price Range</h4>
+            <h4 className="text-text mb-3 text-sm font-medium">Price Range</h4>
             <div className="space-y-3">
               <input
                 type="range"
@@ -146,10 +146,10 @@ const FilterPanel: React.FC<FilterPanelProps> = ({ products, filters, setFilters
                     parseInt(e.target.value),
                   ])
                 }
-                className="slider h-2 w-full cursor-pointer appearance-none rounded-lg bg-surface-hover"
+                className="slider bg-surface-hover h-2 w-full cursor-pointer appearance-none rounded-lg"
                 aria-label="Maximum price"
               />
-              <div className="flex justify-between text-sm text-text-muted">
+              <div className="text-text-muted flex justify-between text-sm">
                 <span>${filters.priceRange[0]}</span>
                 <span>${filters.priceRange[1]}</span>
               </div>
@@ -158,7 +158,7 @@ const FilterPanel: React.FC<FilterPanelProps> = ({ products, filters, setFilters
 
           {/* Colors */}
           <div>
-            <h4 className="mb-3 text-sm font-medium text-text">Color</h4>
+            <h4 className="text-text mb-3 text-sm font-medium">Color</h4>
             <div className="flex flex-wrap gap-2">
               {colors.map(color => (
                 <button
@@ -178,7 +178,7 @@ const FilterPanel: React.FC<FilterPanelProps> = ({ products, filters, setFilters
 
           {/* Sizes */}
           <div>
-            <h4 className="mb-3 text-sm font-medium text-text">Size</h4>
+            <h4 className="text-text mb-3 text-sm font-medium">Size</h4>
             <div className="flex flex-wrap gap-2">
               {sizes.map(size => (
                 <button
@@ -203,9 +203,9 @@ const FilterPanel: React.FC<FilterPanelProps> = ({ products, filters, setFilters
                 type="checkbox"
                 checked={filters.inStockOnly}
                 onChange={e => handleFilterChange('inStockOnly', e.target.checked)}
-                className="h-4 w-4 rounded border-border text-brand focus:ring-focus-ring"
+                className="border-border text-brand focus:ring-focus-ring h-4 w-4 rounded"
               />
-              <span className="ml-2 text-sm text-text">In stock only</span>
+              <span className="text-text ml-2 text-sm">In stock only</span>
             </label>
           </div>
         </div>
@@ -216,18 +216,18 @@ const FilterPanel: React.FC<FilterPanelProps> = ({ products, filters, setFilters
           filters.colors.length > 0 ||
           filters.sizes.length > 0 ||
           filters.inStockOnly) && (
-          <div className="mt-6 border-t border-border pt-6">
-            <h4 className="mb-3 text-sm font-medium text-text">Active Filters</h4>
+          <div className="border-border mt-6 border-t pt-6">
+            <h4 className="text-text mb-3 text-sm font-medium">Active Filters</h4>
             <div className="flex flex-wrap gap-2">
               {filters.categories.map(category => (
                 <span
                   key={`category-${category}`}
-                  className="inline-flex items-center rounded-full bg-brand/10 px-2 py-1 text-xs font-medium text-brand"
+                  className="bg-brand/10 text-brand inline-flex items-center rounded-full px-2 py-1 text-xs font-medium"
                 >
                   Category: {category}
                   <button
                     onClick={() => handleFilterChange('categories', category)}
-                    className="ml-1 inline-flex h-4 w-4 items-center justify-center rounded-full text-brand/60 hover:bg-brand/20 hover:text-brand"
+                    className="text-brand/60 hover:bg-brand/20 hover:text-brand ml-1 inline-flex h-4 w-4 items-center justify-center rounded-full"
                   >
                     ×
                   </button>
@@ -236,12 +236,12 @@ const FilterPanel: React.FC<FilterPanelProps> = ({ products, filters, setFilters
               {filters.brands.map(brand => (
                 <span
                   key={`brand-${brand}`}
-                  className="inline-flex items-center rounded-full bg-brand/10 px-2 py-1 text-xs font-medium text-brand"
+                  className="bg-brand/10 text-brand inline-flex items-center rounded-full px-2 py-1 text-xs font-medium"
                 >
                   Brand: {brand}
                   <button
                     onClick={() => handleFilterChange('brands', brand)}
-                    className="ml-1 inline-flex h-4 w-4 items-center justify-center rounded-full text-brand/60 hover:bg-brand/20 hover:text-brand"
+                    className="text-brand/60 hover:bg-brand/20 hover:text-brand ml-1 inline-flex h-4 w-4 items-center justify-center rounded-full"
                   >
                     ×
                   </button>
@@ -250,12 +250,12 @@ const FilterPanel: React.FC<FilterPanelProps> = ({ products, filters, setFilters
               {filters.colors.map(color => (
                 <span
                   key={`color-${color}`}
-                  className="inline-flex items-center rounded-full bg-brand/10 px-2 py-1 text-xs font-medium text-brand"
+                  className="bg-brand/10 text-brand inline-flex items-center rounded-full px-2 py-1 text-xs font-medium"
                 >
                   Color: {color}
                   <button
                     onClick={() => handleFilterChange('colors', color)}
-                    className="ml-1 inline-flex h-4 w-4 items-center justify-center rounded-full text-brand/60 hover:bg-brand/20 hover:text-brand"
+                    className="text-brand/60 hover:bg-brand/20 hover:text-brand ml-1 inline-flex h-4 w-4 items-center justify-center rounded-full"
                   >
                     ×
                   </button>
@@ -264,23 +264,23 @@ const FilterPanel: React.FC<FilterPanelProps> = ({ products, filters, setFilters
               {filters.sizes.map(size => (
                 <span
                   key={`size-${size}`}
-                  className="inline-flex items-center rounded-full bg-brand/10 px-2 py-1 text-xs font-medium text-brand"
+                  className="bg-brand/10 text-brand inline-flex items-center rounded-full px-2 py-1 text-xs font-medium"
                 >
                   Size: {size}
                   <button
                     onClick={() => handleFilterChange('sizes', size)}
-                    className="ml-1 inline-flex h-4 w-4 items-center justify-center rounded-full text-brand/60 hover:bg-brand/20 hover:text-brand"
+                    className="text-brand/60 hover:bg-brand/20 hover:text-brand ml-1 inline-flex h-4 w-4 items-center justify-center rounded-full"
                   >
                     ×
                   </button>
                 </span>
               ))}
               {filters.inStockOnly && (
-                <span className="inline-flex items-center rounded-full bg-brand/10 px-2 py-1 text-xs font-medium text-brand">
+                <span className="bg-brand/10 text-brand inline-flex items-center rounded-full px-2 py-1 text-xs font-medium">
                   In Stock Only
                   <button
                     onClick={() => handleFilterChange('inStockOnly', false)}
-                    className="ml-1 inline-flex h-4 w-4 items-center justify-center rounded-full text-brand/60 hover:bg-brand/20 hover:text-brand"
+                    className="text-brand/60 hover:bg-brand/20 hover:text-brand ml-1 inline-flex h-4 w-4 items-center justify-center rounded-full"
                   >
                     ×
                   </button>

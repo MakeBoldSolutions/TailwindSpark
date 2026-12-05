@@ -27,17 +27,17 @@ interface LogoProps {
 
 /**
  * TailwindSpark logo component with multiple size variants.
- * 
+ *
  * Displays the TailwindSpark logo with optional brand text.
  * Supports various sizes and text-only mode.
- * 
+ *
  * @param root0 - Component props
  * @param root0.className - Additional CSS classes
  * @param root0.size - Logo size (sm, md, lg, xl)
  * @param root0.showText - Whether to show brand text
  * @param root0.textOnly - Whether to show only text
  * @returns Logo component
- * 
+ *
  * @example
  * ```tsx
  * <Logo size="lg" showText={true} />
@@ -72,7 +72,8 @@ export const Logo: React.FC<LogoProps> = ({
         className={`bg-gradient-to-r bg-clip-text font-bold text-transparent ${textSizes[size]} ${className}`}
         style={{
           fontFamily: 'var(--font-display)',
-          backgroundImage: 'linear-gradient(135deg, var(--theme-gradient-from), var(--theme-gradient-to))',
+          backgroundImage:
+            'linear-gradient(135deg, var(--theme-gradient-from), var(--theme-gradient-to))',
         }}
       >
         TailwindSpark
@@ -96,7 +97,8 @@ export const Logo: React.FC<LogoProps> = ({
           className={`bg-gradient-to-r bg-clip-text font-bold text-transparent ${textSizes[size]}`}
           style={{
             fontFamily: 'var(--font-display)',
-            backgroundImage: 'linear-gradient(135deg, var(--theme-gradient-from), var(--theme-gradient-to))',
+            backgroundImage:
+              'linear-gradient(135deg, var(--theme-gradient-from), var(--theme-gradient-to))',
           }}
         >
           TailwindSpark

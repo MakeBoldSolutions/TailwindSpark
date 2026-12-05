@@ -29,11 +29,13 @@ const LANGUAGE_COLORS: Record<string, string> = {
  */
 export const RepoCard: React.FC<RepoCardProps> = ({ repository, isExpanded, onToggle }) => {
   const description = repository.description ?? repository.summaryText;
-  const langColor = repository.language ? (LANGUAGE_COLORS[repository.language] ?? 'bg-secondary-400') : null;
+  const langColor = repository.language
+    ? (LANGUAGE_COLORS[repository.language] ?? 'bg-secondary-400')
+    : null;
 
   return (
     <div
-      className={`rounded-panel border border-border bg-[var(--card-bg)] shadow-card transition-shadow hover:shadow-lg ${repository.isArchived ? 'opacity-70' : ''}`}
+      className={`rounded-panel border-border shadow-card border bg-[var(--card-bg)] transition-shadow hover:shadow-lg ${repository.isArchived ? 'opacity-70' : ''}`}
     >
       <div
         role="button"
@@ -51,26 +53,29 @@ export const RepoCard: React.FC<RepoCardProps> = ({ repository, isExpanded, onTo
       >
         {/* Header row */}
         <div className="mb-2 flex items-start justify-between gap-2">
-          <h2 className="text-lg font-semibold text-text" style={{ fontFamily: 'var(--font-display)' }}>
+          <h2
+            className="text-text text-lg font-semibold"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
             {repository.name}
           </h2>
           <div className="flex shrink-0 items-center gap-2">
             {repository.isArchived && (
-              <span className="rounded-full bg-secondary-200 px-2 py-0.5 text-xs font-medium text-secondary-700">
+              <span className="bg-secondary-200 text-secondary-700 rounded-full px-2 py-0.5 text-xs font-medium">
                 Archived
               </span>
             )}
-            <span className="rounded-full bg-brand/10 px-2 py-0.5 text-xs font-medium text-brand">
+            <span className="bg-brand/10 text-brand rounded-full px-2 py-0.5 text-xs font-medium">
               #{repository.rank}
             </span>
           </div>
         </div>
 
         {/* Description */}
-        <p className="mb-3 line-clamp-2 text-sm text-text-muted">{description}</p>
+        <p className="text-text-muted mb-3 line-clamp-2 text-sm">{description}</p>
 
         {/* Metadata row */}
-        <div className="flex flex-wrap items-center gap-3 text-xs text-text-muted">
+        <div className="text-text-muted flex flex-wrap items-center gap-3 text-xs">
           {repository.language && (
             <span className="flex items-center gap-1">
               <span className={`inline-block h-3 w-3 rounded-full ${langColor}`} />
@@ -89,7 +94,7 @@ export const RepoCard: React.FC<RepoCardProps> = ({ repository, isExpanded, onTo
             <Eye className="h-3.5 w-3.5" />
             {repository.watchers}
           </span>
-          <span className="ml-auto text-xs font-medium text-brand">
+          <span className="text-brand ml-auto text-xs font-medium">
             Score: {repository.compositeScore.toFixed(1)}
           </span>
         </div>
@@ -101,7 +106,7 @@ export const RepoCard: React.FC<RepoCardProps> = ({ repository, isExpanded, onTo
           id={`repo-detail-${repository.name}`}
           role="region"
           aria-label={`Details for ${repository.name}`}
-          className="border-t border-border"
+          className="border-border border-t"
         >
           <RepoDetail repository={repository} />
         </div>

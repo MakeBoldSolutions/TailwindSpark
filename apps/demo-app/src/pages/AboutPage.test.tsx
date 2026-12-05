@@ -44,7 +44,7 @@ const renderPage = () =>
       <SEOProvider>
         <AboutPage />
       </SEOProvider>
-    </BrowserRouter>,
+    </BrowserRouter>
   );
 
 describe('AboutPage', () => {
@@ -85,7 +85,9 @@ describe('AboutPage', () => {
 
     renderPage();
 
-    expect(screen.getByRole('heading', { level: 1, name: /About TailwindSpark/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 1, name: /About TailwindSpark/i })
+    ).toBeInTheDocument();
     expect(screen.getByText(/Technology Stack/i)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Explore Apps/i })).toBeInTheDocument();
   });

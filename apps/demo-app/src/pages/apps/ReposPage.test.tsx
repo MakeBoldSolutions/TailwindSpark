@@ -85,7 +85,13 @@ vi.mock('../../sections/RepoSummary', () => ({
 }));
 
 vi.mock('../../sections/RepoFilters', () => ({
-  RepoFilters: ({ onSearchChange, resultCount }: { onSearchChange: (value: string) => void; resultCount: number }) => (
+  RepoFilters: ({
+    onSearchChange,
+    resultCount,
+  }: {
+    onSearchChange: (value: string) => void;
+    resultCount: number;
+  }) => (
     <div>
       <label htmlFor="repo-search">Search repositories</label>
       <input id="repo-search" onChange={event => onSearchChange(event.target.value)} />
@@ -106,14 +112,16 @@ const renderPage = () =>
       <SEOProvider>
         <ReposPage />
       </SEOProvider>
-    </BrowserRouter>,
+    </BrowserRouter>
   );
 
 describe('ReposPage', () => {
   it('renders repositories content', () => {
     renderPage();
 
-    expect(screen.getByRole('heading', { level: 1, name: /GitHub Repositories/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 1, name: /GitHub Repositories/i })
+    ).toBeInTheDocument();
     expect(screen.getByText('Repository summary')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /TailwindSpark/i })).toBeInTheDocument();
   });
@@ -134,15 +142,20 @@ describe('ReposPage', () => {
     expect(mockSetSearchQuery).toHaveBeenCalled();
   });
 
-  it.each(themeMatrix)('keeps repositories route content available under %s %s mode', (themeId, mode) => {
-    document.documentElement.dataset.theme = themeId;
-    document.documentElement.dataset.themeMode = mode;
-    document.documentElement.classList.toggle('dark', mode === 'dark');
+  it.each(themeMatrix)(
+    'keeps repositories route content available under %s %s mode',
+    (themeId, mode) => {
+      document.documentElement.dataset.theme = themeId;
+      document.documentElement.dataset.themeMode = mode;
+      document.documentElement.classList.toggle('dark', mode === 'dark');
 
-    renderPage();
+      renderPage();
 
-    expect(screen.getByRole('heading', { level: 1, name: /GitHub Repositories/i })).toBeInTheDocument();
-    expect(screen.getByText(/1 results/i)).toBeInTheDocument();
-    expect(screen.getByText(/Showing 1 of 1 repositor/i)).toBeInTheDocument();
-  });
+      expect(
+        screen.getByRole('heading', { level: 1, name: /GitHub Repositories/i })
+      ).toBeInTheDocument();
+      expect(screen.getByText(/1 results/i)).toBeInTheDocument();
+      expect(screen.getByText(/Showing 1 of 1 repositor/i)).toBeInTheDocument();
+    }
+  );
 });

@@ -16,12 +16,19 @@ const mockJoke = {
   id: 42,
   category: 'Programming',
   type: 'single',
-  joke: 'Why do Java devs wear glasses? Because they can\'t C#',
+  joke: "Why do Java devs wear glasses? Because they can't C#",
   setup: undefined,
   delivery: undefined,
   lang: 'en',
   safe: true,
-  flags: { nsfw: false, religious: false, political: false, racist: false, sexist: false, explicit: false },
+  flags: {
+    nsfw: false,
+    religious: false,
+    political: false,
+    racist: false,
+    sexist: false,
+    explicit: false,
+  },
 };
 
 const mockFetchNewJoke = vi.fn();
@@ -50,7 +57,7 @@ const renderPage = () =>
       <SEOProvider>
         <JokePage />
       </SEOProvider>
-    </BrowserRouter>,
+    </BrowserRouter>
   );
 
 describe('JokePage', () => {

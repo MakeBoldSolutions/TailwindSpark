@@ -28,17 +28,17 @@ interface TailwindSparkBrandProps {
 
 /**
  * TailwindSpark brand display component with multiple layout variants.
- * 
+ *
  * Provides consistent branding across different contexts with configurable
  * layouts for hero sections, footers, cards, and inline usage.
- * 
+ *
  * @param root0 - Component props
  * @param root0.variant - Visual variant of the brand display
  * @param root0.className - Additional CSS classes to apply
  * @param root0.showDescription - Whether to show the description text
  * @param root0.logoTitleTogether - Whether to position logo and title together (hero variant only)
  * @returns Brand display component
- * 
+ *
  * @example
  * ```tsx
  * <TailwindSparkBrand variant="hero" logoTitleTogether={true} />

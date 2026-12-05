@@ -11,7 +11,11 @@ const themeMatrix = [
 ] as const;
 
 const renderWithRouter = (component: React.ReactElement) => {
-  return render(<BrowserRouter><SEOProvider>{component}</SEOProvider></BrowserRouter>);
+  return render(
+    <BrowserRouter>
+      <SEOProvider>{component}</SEOProvider>
+    </BrowserRouter>
+  );
 };
 
 describe('HomePage', () => {
@@ -59,13 +63,18 @@ describe('HomePage', () => {
 
   it('has proper heading hierarchy', () => {
     renderWithRouter(<HomePage />);
-    const heading = screen.getByRole('heading', { level: 3, name: /Part of the WebSpark Ecosystem/i });
+    const heading = screen.getByRole('heading', {
+      level: 3,
+      name: /Part of the WebSpark Ecosystem/i,
+    });
     expect(heading).toBeInTheDocument();
   });
 
   it('displays feature descriptions with proper styling', () => {
     renderWithRouter(<HomePage />);
-    const componentLibraryDescription = screen.getByText(/Production-ready UI components built with Tailwind CSS/i);
+    const componentLibraryDescription = screen.getByText(
+      /Production-ready UI components built with Tailwind CSS/i
+    );
     expect(componentLibraryDescription).toBeInTheDocument();
   });
 

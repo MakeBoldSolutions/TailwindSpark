@@ -163,10 +163,10 @@ Components use a semantic color system:
 
 ```tsx
 // Instead of hard-coded colors
-className="text-gray-900 dark:text-gray-100"
+className = 'text-gray-900 dark:text-gray-100';
 
 // Use semantic classes
-className="text-text"
+className = 'text-text';
 ```
 
 ## Testing
@@ -235,10 +235,8 @@ Tailwind CSS v4 PostCSS setup:
 
 ```js
 export default {
-  plugins: [
-    ['@tailwindcss/postcss']
-  ]
-}
+  plugins: [['@tailwindcss/postcss']],
+};
 ```
 
 ### ESLint Configuration

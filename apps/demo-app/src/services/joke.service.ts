@@ -14,7 +14,10 @@ export async function getRandomJoke(): Promise<Joke> {
       format: 'json',
       lang: 'en',
     });
-    const response = await fetch(`${JOKE_API_CONFIG.FULL_URL}?${params}`, getPublicJsonFetchOptions());
+    const response = await fetch(
+      `${JOKE_API_CONFIG.FULL_URL}?${params}`,
+      getPublicJsonFetchOptions()
+    );
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const json = await response.json();
     if (json.error) throw new Error(json.message || 'API error');

@@ -82,7 +82,7 @@ describe('QuickViewModal', () => {
         isInWishlist={false}
       />
     );
-    
+
     // Color options should be displayed
     const colorElements = screen.getByText(/Color/i);
     expect(colorElements).toBeInTheDocument();
@@ -98,7 +98,7 @@ describe('QuickViewModal', () => {
         isInWishlist={false}
       />
     );
-    
+
     // Size options should be displayed
     const sizeElements = screen.getByText(/Size/i);
     expect(sizeElements).toBeInTheDocument();
@@ -129,7 +129,7 @@ describe('QuickViewModal', () => {
         isInWishlist={false}
       />
     );
-    
+
     const addToCartButtons = screen.queryAllByRole('button', { name: /Add to Cart/i });
     if (addToCartButtons.length > 0) {
       await user.click(addToCartButtons[0]);
@@ -151,11 +151,11 @@ describe('QuickViewModal', () => {
         isInWishlist={false}
       />
     );
-    
+
     // Find close button (X icon or Close text)
     const closeButtons = screen.getAllByRole('button');
     const closeButton = closeButtons[0]; // Usually the close button is first
-    
+
     await user.click(closeButton);
     expect(mockOnClose).toHaveBeenCalled();
   });
@@ -171,13 +171,13 @@ describe('QuickViewModal', () => {
         isInWishlist={false}
       />
     );
-    
+
     // Find wishlist button
     const buttons = screen.getAllByRole('button');
-    const wishlistButton = buttons.find(btn => 
-      btn.querySelector('svg') || btn.getAttribute('aria-label')?.includes('wishlist')
+    const wishlistButton = buttons.find(
+      btn => btn.querySelector('svg') || btn.getAttribute('aria-label')?.includes('wishlist')
     );
-    
+
     if (wishlistButton) {
       await user.click(wishlistButton);
       expect(mockOnWishlistToggle).toHaveBeenCalledWith(mockProduct.id);
@@ -194,7 +194,7 @@ describe('QuickViewModal', () => {
         isInWishlist={false}
       />
     );
-    
+
     // Quantity controls should be present
     const quantityText = screen.getByText(/Quantity/i);
     expect(quantityText).toBeInTheDocument();

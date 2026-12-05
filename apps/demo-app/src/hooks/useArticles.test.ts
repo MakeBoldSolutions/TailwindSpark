@@ -3,7 +3,15 @@ import { describe, expect, it, vi } from 'vitest';
 import { useArticles } from './useArticles';
 
 const mockArticles = [
-  { id: '1', title: 'Article A', description: 'Desc', link: 'https://example.com', category: 'Tech', pub_date: '2025-01-01', author: 'Author' },
+  {
+    id: '1',
+    title: 'Article A',
+    description: 'Desc',
+    link: 'https://example.com',
+    category: 'Tech',
+    pub_date: '2025-01-01',
+    author: 'Author',
+  },
 ];
 
 vi.mock('../services/rss.service', () => ({

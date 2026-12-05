@@ -1,6 +1,6 @@
 /**
  * Semantic color palette for TailwindSpark design system.
- * 
+ *
  * Provides categorized color scales (50-950) for primary, secondary, success, warning, and error states,
  * plus data visualization colors with light/dark mode variants for charts and graphs.
  * All colors are designed for WCAG AA accessibility compliance.
@@ -86,7 +86,7 @@ export const colors = {
 
 /**
  * Spacing scale for consistent layout and component spacing.
- * 
+ *
  * Provides a harmonious spacing system from extra-small (0.5rem) to 3xl (4rem).
  * Use for margin, padding, and gap utilities to maintain visual rhythm.
  */
@@ -102,7 +102,7 @@ export const spacing = {
 
 /**
  * Border radius tokens for rounded corners.
- * 
+ *
  * Provides a range from sharp (none) to fully rounded (full/9999px).
  * Use for consistent component styling across buttons, cards, inputs, and other UI elements.
  */
@@ -120,7 +120,7 @@ export const borderRadius = {
 
 /**
  * Box shadow tokens for elevation and depth.
- * 
+ *
  * Provides a range from subtle (sm) to dramatic (2xl) shadows with opacity values.
  * Use for creating visual hierarchy and elevated UI components like cards and modals.
  */
@@ -136,4 +136,3 @@ export const shadows = {
 } as const;
 
 export * from './theme-contract';
-

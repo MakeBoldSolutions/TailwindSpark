@@ -3,11 +3,12 @@ const ALLOWED_URL_PROTOCOLS = new Set(['http:', 'https:', 'mailto:', 'tel:']);
 
 function isRelativeHref(value: string): boolean {
   return (
-    value.startsWith('#') ||
-    value.startsWith('/') ||
-    value.startsWith('./') ||
-    value.startsWith('../')
-  ) && !value.startsWith('//');
+    (value.startsWith('#') ||
+      value.startsWith('/') ||
+      value.startsWith('./') ||
+      value.startsWith('../')) &&
+    !value.startsWith('//')
+  );
 }
 
 function isControlCharacter(char: string): boolean {

@@ -4,12 +4,12 @@ import React from 'react';
 
 /**
  * Card component showcase section.
- * 
+ *
  * Demonstrates card variants, layouts, and compositional patterns with
  * headers, footers, and various content types.
- * 
+ *
  * @returns Card showcase section component
- * 
+ *
  * @example
  * ```tsx
  * <CardShowcase />
@@ -19,9 +19,7 @@ export const CardShowcase: React.FC = () => {
   return (
     <section className="space-y-8">
       <div>
-        <h2 className="text-text mb-4 text-2xl font-bold">
-          Card Components
-        </h2>
+        <h2 className="text-text mb-4 text-2xl font-bold">Card Components</h2>
         <p className="text-text-muted mb-6">
           Versatile card layouts with headers, content, and footers.
         </p>
@@ -29,9 +27,7 @@ export const CardShowcase: React.FC = () => {
 
       {/* Basic Cards */}
       <div className="space-y-4">
-        <h3 className="text-text text-lg font-semibold">
-          Card Variants
-        </h3>
+        <h3 className="text-text text-lg font-semibold">Card Variants</h3>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           <Card variant="default">
             <CardContent>
@@ -58,9 +54,7 @@ export const CardShowcase: React.FC = () => {
 
       {/* Profile Cards */}
       <div className="space-y-4">
-        <h3 className="text-text text-lg font-semibold">
-          Profile Cards
-        </h3>
+        <h3 className="text-text text-lg font-semibold">Profile Cards</h3>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           <Card variant="elevated">
             <CardHeader title="Sarah Johnson" subtitle="Senior Frontend Developer" />
@@ -90,16 +84,12 @@ export const CardShowcase: React.FC = () => {
           <Card variant="bordered">
             <div className="p-6">
               <div className="mb-4 flex items-center gap-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full border border-border bg-surface-alt">
+                <div className="border-border bg-surface-alt flex h-12 w-12 items-center justify-center rounded-full border">
                   <User className="text-brand h-6 w-6" />
                 </div>
                 <div>
-                  <h4 className="text-text font-semibold">
-                    Alex Chen
-                  </h4>
-                  <p className="text-text-muted text-sm">
-                    UI/UX Designer
-                  </p>
+                  <h4 className="text-text font-semibold">Alex Chen</h4>
+                  <p className="text-text-muted text-sm">UI/UX Designer</p>
                 </div>
               </div>
               <p className="text-text-muted mb-4 text-sm">
@@ -120,15 +110,11 @@ export const CardShowcase: React.FC = () => {
           <Card variant="default">
             <CardContent>
               <div className="text-center">
-                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-success/30 bg-success/10">
+                <div className="border-success/30 bg-success/10 mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border">
                   <User className="text-success h-8 w-8" />
                 </div>
-                <h4 className="text-text mb-2 font-semibold">
-                  Emma Wilson
-                </h4>
-                <p className="text-text-muted mb-4 text-sm">
-                  Full Stack Developer
-                </p>
+                <h4 className="text-text mb-2 font-semibold">Emma Wilson</h4>
+                <p className="text-text-muted mb-4 text-sm">Full Stack Developer</p>
                 <div className="flex justify-center gap-2">
                   <Button size="sm" variant="ghost">
                     Portfolio
@@ -143,23 +129,17 @@ export const CardShowcase: React.FC = () => {
 
       {/* Feature Cards */}
       <div className="space-y-4">
-        <h3 className="text-text text-lg font-semibold">
-          Feature Cards
-        </h3>
+        <h3 className="text-text text-lg font-semibold">Feature Cards</h3>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <Card variant="elevated" padding="lg">
             <CardHeader>
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-panel border border-border bg-surface-alt">
+                <div className="rounded-panel border-border bg-surface-alt flex h-10 w-10 items-center justify-center border">
                   <Star className="text-brand h-5 w-5" />
                 </div>
                 <div>
-                  <h4 className="text-text font-semibold">
-                    Premium Features
-                  </h4>
-                  <p className="text-text-muted text-sm">
-                    Unlock advanced capabilities
-                  </p>
+                  <h4 className="text-text font-semibold">Premium Features</h4>
+                  <p className="text-text-muted text-sm">Unlock advanced capabilities</p>
                 </div>
               </div>
             </CardHeader>
@@ -193,9 +173,7 @@ export const CardShowcase: React.FC = () => {
           <Card variant="bordered" padding="lg">
             <CardContent>
               <div className="text-center">
-                <h4 className="text-text mb-2 text-3xl font-bold">
-                  99.9%
-                </h4>
+                <h4 className="text-text mb-2 text-3xl font-bold">99.9%</h4>
                 <p className="text-text-muted mb-4">Uptime Guarantee</p>
                 <p className="text-text-muted mb-6 text-sm">
                   Our infrastructure is built for reliability and performance, ensuring your

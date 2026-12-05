@@ -1,8 +1,8 @@
 import {
-    HttpTransportType,
-    HubConnectionBuilder,
-    LogLevel,
-    type HubConnection,
+  HttpTransportType,
+  HubConnectionBuilder,
+  LogLevel,
+  type HubConnection,
 } from '@microsoft/signalr';
 import { SIGNALR_CONFIG } from '../types/chat-api';
 
@@ -45,7 +45,7 @@ export async function startConnection(connection: HubConnection): Promise<HubCon
  */
 export function onReceiveMessage(
   connection: HubConnection,
-  callback: (_user: string, messageChunk: string) => void,
+  callback: (_user: string, messageChunk: string) => void
 ): void {
   connection.on(SIGNALR_CONFIG.METHODS.RECEIVE_MESSAGE, callback);
 }
@@ -58,7 +58,7 @@ export function onReceiveMessage(
  */
 export function onReceiveChunk(
   connection: HubConnection,
-  callback: (_user: string, messageChunk: string) => void,
+  callback: (_user: string, messageChunk: string) => void
 ): void {
   connection.on(SIGNALR_CONFIG.METHODS.RECEIVE_CHUNK, callback);
 }
@@ -78,14 +78,14 @@ export async function sendMessage(
   userName: string,
   content: string,
   variantName: string,
-  conversationId: string = Date.now().toString(),
+  conversationId: string = Date.now().toString()
 ): Promise<string> {
   await connection.invoke(
     SIGNALR_CONFIG.METHODS.SEND_MESSAGE,
     userName,
     content,
     conversationId,
-    variantName,
+    variantName
   );
 
   return conversationId;

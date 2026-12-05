@@ -15,14 +15,14 @@ interface MarketingLayoutProps {
 
 /**
  * Marketing-focused layout with transparent header and smooth scrolling.
- * 
+ *
  * Features transparent navigation that becomes opaque on scroll, smooth section
  * navigation, and optimized for landing pages and promotional content.
- * 
+ *
  * @param root0 - Component props
  * @param root0.children - Child elements to render within the marketing layout
  * @returns Marketing layout component
- * 
+ *
  * @example
  * ```tsx
  * <MarketingLayout>
@@ -54,10 +54,10 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
   };
 
   return (
-    <div className="min-h-screen scroll-smooth bg-surface text-text">
+    <div className="bg-surface text-text min-h-screen scroll-smooth">
       {/* Navigation */}
       <nav
-        className={`fixed left-0 right-0 top-0 z-50 transition-all duration-300 ${
+        className={`fixed top-0 right-0 left-0 z-50 transition-all duration-300 ${
           isScrolled ? 'bg-surface/80 shadow-lg backdrop-blur-md' : 'bg-transparent'
         }`}
       >
@@ -78,9 +78,7 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
                 <Link
                   to="/demos"
                   className={`transform px-3 py-2 text-sm font-medium transition-colors duration-300 hover:scale-105 ${
-                    isScrolled
-                      ? 'text-text hover:text-brand'
-                      : 'text-white hover:text-brand-fg'
+                    isScrolled ? 'text-text hover:text-brand' : 'hover:text-brand-fg text-white'
                   }`}
                 >
                   ← Back to Demos
@@ -96,9 +94,7 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
                     key={item.name}
                     onClick={() => scrollToSection(item.id)}
                     className={`transform px-3 py-2 text-sm font-medium transition-colors duration-300 hover:scale-105 ${
-                      isScrolled
-                        ? 'text-text hover:text-brand'
-                        : 'text-white hover:text-brand-fg'
+                      isScrolled ? 'text-text hover:text-brand' : 'hover:text-brand-fg text-white'
                     }`}
                   >
                     {item.name}
@@ -108,14 +104,14 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
             </div>
 
             {/* CTA Button and Theme Toggle */}
-            <div className="hidden md:flex items-center space-x-4">
+            <div className="hidden items-center space-x-4 md:flex">
               {/* Theme Toggle */}
               <button
                 onClick={toggleTheme}
-                className={`p-2 rounded-lg transition-colors duration-300 ${
+                className={`rounded-lg p-2 transition-colors duration-300 ${
                   isScrolled
                     ? 'text-text hover:text-brand hover:bg-surface-alt'
-                    : 'text-white hover:text-brand-fg hover:bg-white/10'
+                    : 'hover:text-brand-fg text-white hover:bg-white/10'
                 }`}
                 aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
               >
@@ -139,14 +135,14 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
                   </svg>
                 )}
               </button>
-              
+
               {/* CTA Button */}
               <button
                 onClick={() => scrollToSection('contact')}
                 className={`transform rounded-full px-6 py-2 font-semibold transition-all duration-300 hover:scale-105 ${
                   isScrolled
-                    ? 'bg-brand text-white shadow-lg hover:bg-brand-hover hover:shadow-xl'
-                    : 'bg-white text-brand shadow-lg hover:bg-surface-alt hover:shadow-xl'
+                    ? 'bg-brand hover:bg-brand-hover text-white shadow-lg hover:shadow-xl'
+                    : 'text-brand hover:bg-surface-alt bg-white shadow-lg hover:shadow-xl'
                 }`}
               >
                 Get Started
@@ -158,9 +154,7 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 className={`rounded-md p-2 transition-colors duration-300 ${
-                  isScrolled
-                    ? 'text-muted hover:text-text'
-                    : 'text-white hover:text-brand-fg'
+                  isScrolled ? 'text-muted hover:text-text' : 'hover:text-brand-fg text-white'
                 }`}
                 aria-label="Toggle mobile menu"
               >
@@ -189,15 +183,15 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
         {/* Mobile Navigation Menu */}
         {isMobileMenuOpen && (
           <div className="md:hidden">
-            <div className="space-y-1 bg-white px-2 pb-3 pt-2 shadow-lg backdrop-blur-md">
+            <div className="space-y-1 bg-white px-2 pt-2 pb-3 shadow-lg backdrop-blur-md">
               <Link
                 to="/demos"
-                className="block w-full rounded-md px-3 py-2 text-left text-base font-medium text-text transition-colors duration-200 hover:bg-surface-alt hover:text-brand"
+                className="text-text hover:bg-surface-alt hover:text-brand block w-full rounded-md px-3 py-2 text-left text-base font-medium transition-colors duration-200"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 ← Back to Demos
               </Link>
-              <div className="my-2 border-t border"></div>
+              <div className="my-2 border border-t"></div>
               {[
                 { name: 'Home', id: 'home' },
                 { name: 'Services', id: 'services' },
@@ -208,14 +202,14 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
                 <button
                   key={item.name}
                   onClick={() => scrollToSection(item.id)}
-                  className="block w-full rounded-md px-3 py-2 text-left text-base font-medium text-text transition-colors duration-200 hover:bg-surface-alt hover:text-brand"
+                  className="text-text hover:bg-surface-alt hover:text-brand block w-full rounded-md px-3 py-2 text-left text-base font-medium transition-colors duration-200"
                 >
                   {item.name}
                 </button>
               ))}
               <button
                 onClick={() => scrollToSection('contact')}
-                className="mt-4 w-full rounded-full bg-brand px-4 py-2 font-semibold text-white transition-colors duration-300 hover:bg-brand-hover"
+                className="bg-brand hover:bg-brand-hover mt-4 w-full rounded-full px-4 py-2 font-semibold text-white transition-colors duration-300"
               >
                 Get Started
               </button>
@@ -228,7 +222,7 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
       <main>{children}</main>
 
       {/* Footer */}
-      <footer className="bg-surface-inverse py-16 text-text-inverse">
+      <footer className="bg-surface-inverse text-text-inverse py-16">
         <div className="mx-auto max-w-7xl px-4">
           <div className="grid gap-8 md:grid-cols-4">
             {/* Company Info */}
@@ -240,7 +234,7 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
                 </div>
                 <span className="text-xl font-bold">TailwindSpark</span>
               </div>
-              <p className="mb-6 max-w-md text-muted">
+              <p className="text-muted mb-6 max-w-md">
                 A WebSpark by Mark Hazleton production. We create extraordinary digital experiences
                 that ignite your brand's potential and drive meaningful results.
               </p>
@@ -255,7 +249,7 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
                   <a
                     key={social.name}
                     href="#"
-                    className="transform rounded-lg bg-surface p-3 transition-colors duration-300 hover:scale-110 hover:bg-border"
+                    className="bg-surface hover:bg-border transform rounded-lg p-3 transition-colors duration-300 hover:scale-110"
                     aria-label={`Follow us on ${social.name}`}
                   >
                     <span className="text-xl">{social.icon}</span>
@@ -277,7 +271,7 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
                   <li key={link.name}>
                     <button
                       onClick={() => scrollToSection(link.id)}
-                      className="text-muted transition-colors duration-300 hover:text-text-inverse"
+                      className="text-muted hover:text-text-inverse transition-colors duration-300"
                     >
                       {link.name}
                     </button>
@@ -289,17 +283,17 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
             {/* Newsletter */}
             <div>
               <h4 className="mb-6 text-lg font-semibold">Stay Updated</h4>
-              <p className="mb-4 text-muted">
+              <p className="text-muted mb-4">
                 Subscribe to our newsletter for the latest updates and insights.
               </p>
               <div className="flex">
                 <input
                   type="email"
                   placeholder="Enter your email"
-                  className="flex-1 rounded-l-lg border border-border bg-surface px-4 py-2 text-text focus:border-brand focus:outline-none"
+                  className="border-border bg-surface text-text focus:border-brand flex-1 rounded-l-lg border px-4 py-2 focus:outline-none"
                 />
                 <button
-                  className="rounded-r-lg bg-brand px-4 py-2 transition-colors duration-300 hover:bg-brand-hover"
+                  className="bg-brand hover:bg-brand-hover rounded-r-lg px-4 py-2 transition-colors duration-300"
                   aria-label="Subscribe to newsletter"
                 >
                   <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
@@ -310,22 +304,22 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col items-center justify-between border-t border-border pt-8 md:flex-row">
-            <p className="text-sm text-muted">
+          <div className="border-border mt-12 flex flex-col items-center justify-between border-t pt-8 md:flex-row">
+            <p className="text-muted text-sm">
               © 2025 TailwindSpark. A WebSpark by Mark Hazleton production. All rights reserved.
             </p>
             <div className="mt-4 flex space-x-6 md:mt-0">
               {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
               <a
                 href="#"
-                className="text-sm text-muted transition-colors duration-300 hover:text-text-inverse"
+                className="text-muted hover:text-text-inverse text-sm transition-colors duration-300"
               >
                 Privacy Policy
               </a>
               {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
               <a
                 href="#"
-                className="text-sm text-muted transition-colors duration-300 hover:text-text-inverse"
+                className="text-muted hover:text-text-inverse text-sm transition-colors duration-300"
               >
                 Terms of Service
               </a>

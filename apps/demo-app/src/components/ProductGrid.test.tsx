@@ -119,7 +119,7 @@ describe('ProductGrid', () => {
         isLoading={true}
       />
     );
-    
+
     // Loading skeletons should be present
     const loadingElements = document.querySelectorAll('.animate-pulse');
     expect(loadingElements.length).toBeGreaterThan(0);
@@ -136,7 +136,7 @@ describe('ProductGrid', () => {
         isLoading={false}
       />
     );
-    
+
     // Grid layout should be present
     const gridElements = document.querySelectorAll('[class*="grid"]');
     expect(gridElements.length).toBeGreaterThan(0);
@@ -153,12 +153,10 @@ describe('ProductGrid', () => {
         isLoading={false}
       />
     );
-    
+
     const images = document.querySelectorAll('img');
     expect(images.length).toBeGreaterThan(0);
   });
-
-
 
   it('highlights wishlist items', () => {
     render(
@@ -171,7 +169,7 @@ describe('ProductGrid', () => {
         isLoading={false}
       />
     );
-    
+
     // Wishlist icon/button should show active state for product 1
     const wishlistButtons = screen.getAllByRole('button');
     expect(wishlistButtons.length).toBeGreaterThan(0);
@@ -188,7 +186,7 @@ describe('ProductGrid', () => {
         isLoading={false}
       />
     );
-    
+
     // Empty state or grid should be present
     const container = document.querySelector('[class*="grid"]') || document.querySelector('div');
     expect(container).toBeInTheDocument();

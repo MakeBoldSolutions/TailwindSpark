@@ -31,10 +31,10 @@ describe('ModalShowcase', () => {
   it('opens basic modal on button click', async () => {
     const user = userEvent.setup();
     render(<ModalShowcase />);
-    
+
     const basicButton = screen.getByRole('button', { name: /Basic Modal/i });
     await user.click(basicButton);
-    
+
     // Modal should be visible
     expect(screen.getByText(/This is a basic modal/i)).toBeInTheDocument();
   });
@@ -42,9 +42,9 @@ describe('ModalShowcase', () => {
   it('displays basic modal with features list', async () => {
     const user = userEvent.setup();
     render(<ModalShowcase />);
-    
+
     await user.click(screen.getByRole('button', { name: /Basic Modal/i }));
-    
+
     expect(screen.getByText(/Keyboard navigation/i)).toBeInTheDocument();
     expect(screen.getByText(/Click outside to close/i)).toBeInTheDocument();
     expect(screen.getByText(/Focus management/i)).toBeInTheDocument();
@@ -53,9 +53,9 @@ describe('ModalShowcase', () => {
   it('opens confirmation modal', async () => {
     const user = userEvent.setup();
     render(<ModalShowcase />);
-    
+
     await user.click(screen.getByRole('button', { name: /Confirmation Modal/i }));
-    
+
     expect(screen.getByText(/Confirm Action/i)).toBeInTheDocument();
     expect(screen.getByText(/Are you sure you want to delete this item\?/i)).toBeInTheDocument();
   });
@@ -63,9 +63,9 @@ describe('ModalShowcase', () => {
   it('displays delete button in confirmation modal', async () => {
     const user = userEvent.setup();
     render(<ModalShowcase />);
-    
+
     await user.click(screen.getByRole('button', { name: /Confirmation Modal/i }));
-    
+
     const deleteButton = screen.getByRole('button', { name: /Delete/i });
     expect(deleteButton).toBeInTheDocument();
   });
@@ -73,9 +73,9 @@ describe('ModalShowcase', () => {
   it('opens alert modal', async () => {
     const user = userEvent.setup();
     render(<ModalShowcase />);
-    
+
     await user.click(screen.getByRole('button', { name: /Alert Modal/i }));
-    
+
     expect(screen.getByText(/Success!/i)).toBeInTheDocument();
     expect(screen.getByText(/Your changes have been saved successfully/i)).toBeInTheDocument();
   });
@@ -83,23 +83,21 @@ describe('ModalShowcase', () => {
   it('opens form modal', async () => {
     const user = userEvent.setup();
     render(<ModalShowcase />);
-    
+
     await user.click(screen.getByRole('button', { name: /Form Modal/i }));
-    
+
     expect(screen.getByText(/Create New Project/i)).toBeInTheDocument();
   });
-
-
 
   it('closes modal when cancel button is clicked', async () => {
     const user = userEvent.setup();
     render(<ModalShowcase />);
-    
+
     await user.click(screen.getByRole('button', { name: /Basic Modal/i }));
-    
+
     const cancelButton = screen.getByRole('button', { name: /Cancel/i });
     await user.click(cancelButton);
-    
+
     // Modal should be closed
     expect(screen.queryByText(/This is a basic modal/i)).not.toBeInTheDocument();
   });
@@ -107,12 +105,12 @@ describe('ModalShowcase', () => {
   it('supports keyboard navigation (ESC key)', async () => {
     const user = userEvent.setup();
     render(<ModalShowcase />);
-    
+
     await user.click(screen.getByRole('button', { name: /Basic Modal/i }));
-    
+
     // Press ESC key
     await user.keyboard('{Escape}');
-    
+
     // Modal should be closed
     expect(screen.queryByText(/This is a basic modal/i)).not.toBeInTheDocument();
   });
@@ -120,9 +118,9 @@ describe('ModalShowcase', () => {
   it('displays modal footer with action buttons', async () => {
     const user = userEvent.setup();
     render(<ModalShowcase />);
-    
+
     await user.click(screen.getByRole('button', { name: /Basic Modal/i }));
-    
+
     expect(screen.getByRole('button', { name: /Cancel/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Got it/i })).toBeInTheDocument();
   });
@@ -130,9 +128,9 @@ describe('ModalShowcase', () => {
   it('displays icons in modals', async () => {
     const user = userEvent.setup();
     render(<ModalShowcase />);
-    
+
     await user.click(screen.getByRole('button', { name: /Confirmation Modal/i }));
-    
+
     // Icons should be present
     const icons = document.querySelectorAll('svg');
     expect(icons.length).toBeGreaterThan(0);

@@ -84,10 +84,10 @@ describe('Input Component', () => {
   it('handles change events', () => {
     const handleChange = vi.fn();
     render(<Input onChange={handleChange} placeholder="Test input" />);
-    
+
     const input = screen.getByPlaceholderText('Test input');
     fireEvent.change(input, { target: { value: 'new value' } });
-    
+
     expect(handleChange).toHaveBeenCalled();
   });
 });
@@ -151,10 +151,10 @@ describe('Textarea Component', () => {
   it('handles change events', () => {
     const handleChange = vi.fn();
     render(<Textarea onChange={handleChange} placeholder="Test textarea" />);
-    
+
     const textarea = screen.getByPlaceholderText('Test textarea');
     fireEvent.change(textarea, { target: { value: 'new description' } });
-    
+
     expect(handleChange).toHaveBeenCalled();
   });
 
@@ -232,10 +232,10 @@ describe('Select Component', () => {
   it('handles change events', () => {
     const handleChange = vi.fn();
     render(<Select onChange={handleChange} options={mockOptions} />);
-    
+
     const select = screen.getByRole('combobox');
     fireEvent.change(select, { target: { value: 'option2' } });
-    
+
     expect(handleChange).toHaveBeenCalled();
   });
 
@@ -294,22 +294,22 @@ describe('Checkbox Component', () => {
   it('handles change events', () => {
     const handleChange = vi.fn();
     render(<Checkbox onChange={handleChange} label="Test checkbox" />);
-    
+
     const checkbox = screen.getByRole('checkbox');
     fireEvent.click(checkbox);
-    
+
     expect(handleChange).toHaveBeenCalled();
   });
 
   it('can be checked and unchecked', () => {
     render(<Checkbox label="Toggle me" />);
     const checkbox = screen.getByRole('checkbox') as HTMLInputElement;
-    
+
     expect(checkbox.checked).toBe(false);
-    
+
     fireEvent.click(checkbox);
     expect(checkbox.checked).toBe(true);
-    
+
     fireEvent.click(checkbox);
     expect(checkbox.checked).toBe(false);
   });
@@ -358,19 +358,19 @@ describe('Radio Component', () => {
   it('handles change events', () => {
     const handleChange = vi.fn();
     render(<Radio onChange={handleChange} label="Test radio" name="test" value="test" />);
-    
+
     const radio = screen.getByRole('radio');
     fireEvent.click(radio);
-    
+
     expect(handleChange).toHaveBeenCalled();
   });
 
   it('can be selected', () => {
     render(<Radio label="Select me" name="test" value="select" />);
     const radio = screen.getByRole('radio') as HTMLInputElement;
-    
+
     expect(radio.checked).toBe(false);
-    
+
     fireEvent.click(radio);
     expect(radio.checked).toBe(true);
   });
@@ -388,14 +388,14 @@ describe('Radio Component', () => {
         <Radio label="Option 3" name="group1" value="option3" />
       </div>
     );
-    
+
     const radio1 = screen.getByLabelText('Option 1') as HTMLInputElement;
     const radio2 = screen.getByLabelText('Option 2') as HTMLInputElement;
-    
+
     fireEvent.click(radio1);
     expect(radio1.checked).toBe(true);
     expect(radio2.checked).toBe(false);
-    
+
     fireEvent.click(radio2);
     expect(radio1.checked).toBe(false);
     expect(radio2.checked).toBe(true);
@@ -416,10 +416,23 @@ describe('Radio Component', () => {
       </div>
     );
 
-    expect(screen.getByLabelText('Theme Input')).toHaveClass('rounded-control', 'bg-[var(--field-bg)]');
-    expect(screen.getByLabelText('Theme Select')).toHaveClass('rounded-control', 'bg-[var(--field-bg)]');
-    expect(screen.getByLabelText('Theme Textarea')).toHaveClass('rounded-control', 'bg-[var(--field-bg)]');
-    expect(screen.getByLabelText('Theme Checkbox')).toHaveClass('border-[color:var(--field-border-strong)]');
-    expect(screen.getByLabelText('Theme Radio')).toHaveClass('border-[color:var(--field-border-strong)]');
+    expect(screen.getByLabelText('Theme Input')).toHaveClass(
+      'rounded-control',
+      'bg-[var(--field-bg)]'
+    );
+    expect(screen.getByLabelText('Theme Select')).toHaveClass(
+      'rounded-control',
+      'bg-[var(--field-bg)]'
+    );
+    expect(screen.getByLabelText('Theme Textarea')).toHaveClass(
+      'rounded-control',
+      'bg-[var(--field-bg)]'
+    );
+    expect(screen.getByLabelText('Theme Checkbox')).toHaveClass(
+      'border-[color:var(--field-border-strong)]'
+    );
+    expect(screen.getByLabelText('Theme Radio')).toHaveClass(
+      'border-[color:var(--field-border-strong)]'
+    );
   });
 });

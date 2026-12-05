@@ -1,9 +1,4 @@
-import {
-    DEFAULT_THEME_ID,
-    THEME_IDS,
-    type ThemeId,
-    type ThemeProfile,
-} from '../types/theme';
+import { DEFAULT_THEME_ID, THEME_IDS, type ThemeId, type ThemeProfile } from '../types/theme';
 
 /**
  * Shipped theme profiles available in the demo app.
@@ -72,8 +67,7 @@ export const getThemeProfiles = (): readonly ThemeProfile[] => THEME_PROFILES;
  * @param value - Candidate theme identifier.
  * @returns True when the identifier matches a shipped theme.
  */
-export const isThemeId = (value: string): value is ThemeId =>
-  THEME_IDS.includes(value as ThemeId);
+export const isThemeId = (value: string): value is ThemeId => THEME_IDS.includes(value as ThemeId);
 
 /**
  * Resolves a theme identifier to a safe shipped theme value.

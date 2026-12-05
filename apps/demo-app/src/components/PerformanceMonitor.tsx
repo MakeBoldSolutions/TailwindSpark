@@ -34,7 +34,7 @@ interface PerformanceMetrics {
 /**
  * Development-only component for monitoring real-time performance metrics
  * Displays Core Web Vitals, memory usage, and rendering statistics
- * 
+ *
  * @returns Performance monitor component with metrics display
  */
 export const PerformanceMonitor: React.FC = () => {
@@ -69,14 +69,16 @@ export const PerformanceMonitor: React.FC = () => {
     // Monitor memory usage (if available)
     const updateMemoryUsage = () => {
       if ('memory' in performance) {
-        const memory = (performance as Performance & {
-          memory?: {
-            usedJSHeapSize: number;
-            totalJSHeapSize: number;
-            jsHeapSizeLimit: number;
-          };
-        }).memory;
-        
+        const memory = (
+          performance as Performance & {
+            memory?: {
+              usedJSHeapSize: number;
+              totalJSHeapSize: number;
+              jsHeapSizeLimit: number;
+            };
+          }
+        ).memory;
+
         if (memory) {
           setMetrics(prev => ({
             ...prev,
@@ -94,7 +96,7 @@ export const PerformanceMonitor: React.FC = () => {
     const estimateBundleSize = () => {
       const scripts = document.querySelectorAll('script[src]');
       let totalSize = 0;
-      
+
       scripts.forEach(script => {
         const src = (script as HTMLScriptElement).src;
         if (src.includes('/assets/')) {
@@ -134,20 +136,15 @@ export const PerformanceMonitor: React.FC = () => {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 z-50">
+    <div className="fixed right-4 bottom-4 z-50">
       {/* Toggle Button */}
       <button
         onClick={() => setIsVisible(!isVisible)}
-        className="mb-2 rounded-full bg-brand p-3 text-white shadow-lg transition-all hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-focus-ring focus:ring-offset-2"
+        className="bg-brand hover:bg-brand-hover focus:ring-focus-ring mb-2 rounded-full p-3 text-white shadow-lg transition-all focus:ring-2 focus:ring-offset-2 focus:outline-none"
         aria-label={isVisible ? 'Hide performance monitor' : 'Show performance monitor'}
         title="Performance Monitor"
       >
-        <svg
-          className="h-5 w-5"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
+        <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -159,48 +156,52 @@ export const PerformanceMonitor: React.FC = () => {
 
       {/* Performance Panel */}
       {isVisible && (
-        <div className="min-w-80 rounded-lg border border-border bg-surface p-4 shadow-lg">
+        <div className="border-border bg-surface min-w-80 rounded-lg border p-4 shadow-lg">
           <div className="mb-3 flex items-center justify-between">
-            <h3 className="text-sm font-semibold text-text">
-              Performance Monitor
-            </h3>
-            <span className="rounded-full bg-data-viz-2/10 px-2 py-1 text-xs font-medium text-data-viz-2">
+            <h3 className="text-text text-sm font-semibold">Performance Monitor</h3>
+            <span className="bg-data-viz-2/10 text-data-viz-2 rounded-full px-2 py-1 text-xs font-medium">
               DEV
             </span>
           </div>
 
           <div className="space-y-2 text-sm">
             {/* Core Web Vitals */}
-            <div className="border-b border-border pb-2">
-              <h4 className="mb-1 font-medium text-text">
-                Core Web Vitals
-              </h4>
-              
+            <div className="border-border border-b pb-2">
+              <h4 className="text-text mb-1 font-medium">Core Web Vitals</h4>
+
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <span className="text-text-muted">LCP:</span>
-                  <span className={`ml-1 font-mono ${getMetricStatus(metrics.lcp, { good: 2500, poor: 4000 })}`}>
+                  <span
+                    className={`ml-1 font-mono ${getMetricStatus(metrics.lcp, { good: 2500, poor: 4000 })}`}
+                  >
                     {formatMetric(metrics.lcp)}
                   </span>
                 </div>
-                
+
                 <div>
                   <span className="text-text-muted">FCP:</span>
-                  <span className={`ml-1 font-mono ${getMetricStatus(metrics.fcp, { good: 1800, poor: 3000 })}`}>
+                  <span
+                    className={`ml-1 font-mono ${getMetricStatus(metrics.fcp, { good: 1800, poor: 3000 })}`}
+                  >
                     {formatMetric(metrics.fcp)}
                   </span>
                 </div>
-                
+
                 <div>
                   <span className="text-text-muted">CLS:</span>
-                  <span className={`ml-1 font-mono ${getMetricStatus(metrics.cls, { good: 0.1, poor: 0.25 })}`}>
+                  <span
+                    className={`ml-1 font-mono ${getMetricStatus(metrics.cls, { good: 0.1, poor: 0.25 })}`}
+                  >
                     {formatMetric(metrics.cls, '')}
                   </span>
                 </div>
-                
+
                 <div>
                   <span className="text-text-muted">TTFB:</span>
-                  <span className={`ml-1 font-mono ${getMetricStatus(metrics.ttfb, { good: 800, poor: 1800 })}`}>
+                  <span
+                    className={`ml-1 font-mono ${getMetricStatus(metrics.ttfb, { good: 800, poor: 1800 })}`}
+                  >
                     {formatMetric(metrics.ttfb)}
                   </span>
                 </div>
@@ -209,26 +210,20 @@ export const PerformanceMonitor: React.FC = () => {
 
             {/* Runtime Metrics */}
             <div>
-              <h4 className="mb-1 font-medium text-text">
-                Runtime
-              </h4>
-              
+              <h4 className="text-text mb-1 font-medium">Runtime</h4>
+
               <div className="space-y-1">
                 {metrics.memoryUsage && (
                   <div>
                     <span className="text-text-muted">Memory:</span>
-                    <span className="ml-1 font-mono text-data-viz-4">
-                      {metrics.memoryUsage}MB
-                    </span>
+                    <span className="text-data-viz-4 ml-1 font-mono">{metrics.memoryUsage}MB</span>
                   </div>
                 )}
-                
+
                 {metrics.bundleSize && (
                   <div>
                     <span className="text-text-muted">Bundle:</span>
-                    <span className="ml-1 font-mono text-data-viz-3">
-                      {metrics.bundleSize}
-                    </span>
+                    <span className="text-data-viz-3 ml-1 font-mono">{metrics.bundleSize}</span>
                   </div>
                 )}
               </div>
@@ -236,7 +231,7 @@ export const PerformanceMonitor: React.FC = () => {
           </div>
 
           {/* Thresholds Legend */}
-          <div className="mt-3 border-t border-border pt-2">
+          <div className="border-border mt-3 border-t pt-2">
             <div className="flex items-center justify-between text-xs">
               <span className="text-data-viz-2">Good</span>
               <span className="text-data-viz-3">Needs Improvement</span>

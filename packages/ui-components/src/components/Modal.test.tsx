@@ -34,7 +34,7 @@ describe('Modal Component', () => {
         <div>Modal content</div>
       </Modal>
     );
-    
+
     expect(screen.getByText('Modal content')).toBeInTheDocument();
   });
 
@@ -44,7 +44,7 @@ describe('Modal Component', () => {
         <div>Modal content</div>
       </Modal>
     );
-    
+
     expect(screen.queryByText('Modal content')).not.toBeInTheDocument();
   });
 
@@ -54,7 +54,7 @@ describe('Modal Component', () => {
         <div>Modal content</div>
       </Modal>
     );
-    
+
     expect(screen.getByText('Test Modal')).toBeInTheDocument();
     expect(screen.getByText('Test Modal')).toHaveClass('text-lg', 'font-semibold');
   });
@@ -65,7 +65,7 @@ describe('Modal Component', () => {
         <div>Modal content</div>
       </Modal>
     );
-    
+
     expect(screen.getByLabelText('Close modal')).toBeInTheDocument();
   });
 
@@ -75,7 +75,7 @@ describe('Modal Component', () => {
         <div>Modal content</div>
       </Modal>
     );
-    
+
     expect(screen.queryByLabelText('Close modal')).not.toBeInTheDocument();
   });
 
@@ -85,7 +85,7 @@ describe('Modal Component', () => {
         <div>Modal content</div>
       </Modal>
     );
-    
+
     fireEvent.click(screen.getByLabelText('Close modal'));
     expect(mockOnClose).toHaveBeenCalledOnce();
   });
@@ -96,7 +96,7 @@ describe('Modal Component', () => {
         <div>Modal content</div>
       </Modal>
     );
-    
+
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(mockOnClose).toHaveBeenCalledOnce();
   });
@@ -107,7 +107,7 @@ describe('Modal Component', () => {
         <div>Modal content</div>
       </Modal>
     );
-    
+
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(mockOnClose).not.toHaveBeenCalled();
   });
@@ -118,7 +118,7 @@ describe('Modal Component', () => {
         <div>Modal content</div>
       </Modal>
     );
-    
+
     // Click on the overlay (the flex container, not the modal content)
     const overlay = screen.getByText('Modal content').closest('.flex');
     if (overlay) {
@@ -133,7 +133,7 @@ describe('Modal Component', () => {
         <div>Modal content</div>
       </Modal>
     );
-    
+
     const overlay = screen.getByText('Modal content').closest('.flex');
     if (overlay) {
       fireEvent.click(overlay);
@@ -147,7 +147,7 @@ describe('Modal Component', () => {
         <div>Modal content</div>
       </Modal>
     );
-    
+
     fireEvent.click(screen.getByText('Modal content'));
     expect(mockOnClose).not.toHaveBeenCalled();
   });
@@ -158,23 +158,23 @@ describe('Modal Component', () => {
         <div>Modal content</div>
       </Modal>
     );
-    
+
     expect(screen.getByText('Modal content').closest('.relative')).toHaveClass('max-w-md');
-    
+
     rerender(
       <Modal isOpen={true} onClose={mockOnClose} size="lg">
         <div>Modal content</div>
       </Modal>
     );
     expect(screen.getByText('Modal content').closest('.relative')).toHaveClass('max-w-2xl');
-    
+
     rerender(
       <Modal isOpen={true} onClose={mockOnClose} size="xl">
         <div>Modal content</div>
       </Modal>
     );
     expect(screen.getByText('Modal content').closest('.relative')).toHaveClass('max-w-4xl');
-    
+
     rerender(
       <Modal isOpen={true} onClose={mockOnClose} size="full">
         <div>Modal content</div>
@@ -189,7 +189,7 @@ describe('Modal Component', () => {
         <div>Modal content</div>
       </Modal>
     );
-    
+
     expect(screen.getByText('Modal content').closest('.relative')).toHaveClass('max-w-lg');
   });
 
@@ -199,8 +199,10 @@ describe('Modal Component', () => {
         <div>Modal content</div>
       </Modal>
     );
-    
-    expect(screen.getByText('Modal content').closest('.relative')).toHaveClass('custom-modal-class');
+
+    expect(screen.getByText('Modal content').closest('.relative')).toHaveClass(
+      'custom-modal-class'
+    );
   });
 
   it('sets body overflow to hidden when open', () => {
@@ -209,7 +211,7 @@ describe('Modal Component', () => {
         <div>Modal content</div>
       </Modal>
     );
-    
+
     expect(document.body.style.overflow).toBe('hidden');
   });
 
@@ -219,15 +221,15 @@ describe('Modal Component', () => {
         <div>Modal content</div>
       </Modal>
     );
-    
+
     expect(document.body.style.overflow).toBe('hidden');
-    
+
     rerender(
       <Modal isOpen={false} onClose={mockOnClose}>
         <div>Modal content</div>
       </Modal>
     );
-    
+
     expect(document.body.style.overflow).toBe('unset');
   });
 
@@ -237,11 +239,11 @@ describe('Modal Component', () => {
         <div>Modal content</div>
       </Modal>
     );
-    
+
     expect(document.body.style.overflow).toBe('hidden');
-    
+
     unmount();
-    
+
     expect(document.body.style.overflow).toBe('unset');
   });
 
@@ -251,11 +253,11 @@ describe('Modal Component', () => {
         <div>Modal content</div>
       </Modal>
     );
-    
+
     fireEvent.keyDown(document, { key: 'Enter' });
     fireEvent.keyDown(document, { key: 'Tab' });
     fireEvent.keyDown(document, { key: 'Space' });
-    
+
     expect(mockOnClose).not.toHaveBeenCalled();
   });
 
@@ -265,7 +267,7 @@ describe('Modal Component', () => {
         <div>Modal content</div>
       </Modal>
     );
-    
+
     expect(screen.getByText('Modal content').closest('.fixed')).toHaveClass('z-50');
   });
 
@@ -275,7 +277,7 @@ describe('Modal Component', () => {
         <div>Modal content</div>
       </Modal>
     );
-    
+
     const backdrop = document.querySelector('[class*="bg-[color:var(--modal-overlay)]"]');
     expect(backdrop).toBeInTheDocument();
     expect(backdrop).toHaveClass('fixed', 'inset-0');
@@ -351,7 +353,7 @@ describe('ModalHeader Component', () => {
         <button>Action Button</button>
       </ModalHeader>
     );
-    
+
     expect(screen.getByText('Main Title')).toBeInTheDocument();
     expect(screen.getByText('Subtitle text')).toBeInTheDocument();
     expect(screen.getByText('Action Button')).toBeInTheDocument();
@@ -406,7 +408,7 @@ describe('ModalContent Component', () => {
         </ul>
       </ModalContent>
     );
-    
+
     expect(screen.getByText('Section Title')).toBeInTheDocument();
     expect(screen.getByText('Paragraph content')).toBeInTheDocument();
     expect(screen.getByText('List item 1')).toBeInTheDocument();
@@ -432,7 +434,7 @@ describe('ModalFooter Component', () => {
         <button>Button</button>
       </ModalFooter>
     );
-    
+
     const footer = screen.getByText('Button').closest('div');
     expect(footer).toHaveClass(
       'flex',
@@ -472,7 +474,7 @@ describe('ModalFooter Component', () => {
         <button>Save</button>
       </ModalFooter>
     );
-    
+
     expect(screen.getByText('Cancel')).toBeInTheDocument();
     expect(screen.getByText('Delete')).toBeInTheDocument();
     expect(screen.getByText('Save')).toBeInTheDocument();
@@ -486,7 +488,7 @@ describe('ModalFooter Component', () => {
         <button>Submit</button>
       </ModalFooter>
     );
-    
+
     expect(screen.getByRole('checkbox')).toBeInTheDocument();
     expect(screen.getByText('I agree')).toBeInTheDocument();
     expect(screen.getByText('Submit')).toBeInTheDocument();
@@ -500,10 +502,10 @@ describe('X Icon Component (Internal)', () => {
         <div>Content</div>
       </Modal>
     );
-    
+
     const closeButton = screen.getByLabelText('Close modal');
     const svg = closeButton.querySelector('svg');
-    
+
     expect(svg).toBeInTheDocument();
     expect(svg).toHaveAttribute('width', '20');
     expect(svg).toHaveAttribute('height', '20');
@@ -518,10 +520,10 @@ describe('X Icon Component (Internal)', () => {
         <div>Content</div>
       </Modal>
     );
-    
+
     const closeButton = screen.getByLabelText('Close modal');
     const paths = closeButton.querySelectorAll('path');
-    
+
     expect(paths).toHaveLength(2);
     expect(paths[0]).toHaveAttribute('d', 'm18 6-12 12');
     expect(paths[1]).toHaveAttribute('d', 'm6 6 12 12');

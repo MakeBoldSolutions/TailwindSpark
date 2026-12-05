@@ -1,6 +1,6 @@
 /**
  * Weather API Contract
- * 
+ *
  * TypeScript types and Zod schemas for WebSpark Weather API
  * Source: web.makeboldspark.com OpenWeatherApi endpoint
  */
@@ -13,7 +13,7 @@ import { z } from 'zod';
 export interface Coordinates {
   /** Latitude (-90 to 90) */
   lat: number;
-  
+
   /** Longitude (-180 to 180) */
   lon: number;
 }
@@ -25,13 +25,13 @@ export interface Coordinates {
 export interface WeatherCondition {
   /** Weather condition ID */
   id: number;
-  
+
   /** Main weather category (e.g., "Clear", "Rain", "Clouds") */
   main: string;
-  
+
   /** Detailed weather description (e.g., "light rain", "clear sky") */
   description: string;
-  
+
   /** Weather icon code (e.g., "10d", "01n") */
   icon: string;
 }
@@ -43,31 +43,31 @@ export interface WeatherCondition {
 export interface WeatherData {
   /** City name */
   city_name: string;
-  
+
   /** ISO 3166 country code (e.g., "US", "GB") */
   country_code: string;
-  
+
   /** Geographic coordinates */
   coordinates: Coordinates;
-  
+
   /** Temperature in Fahrenheit */
   temperature: number;
-  
+
   /** "Feels like" temperature in Fahrenheit */
   feels_like: number;
-  
+
   /** Humidity percentage (0-100) */
   humidity: number;
-  
+
   /** Wind speed in mph */
   wind_speed: number;
-  
+
   /** Cloud coverage percentage (0-100) */
   clouds: number;
-  
+
   /** Weather condition details */
   weather: WeatherCondition;
-  
+
   /** Data timestamp (Unix timestamp) */
   timestamp: number;
 }
@@ -164,25 +164,25 @@ export interface WeatherAPIResponse {
 export const WEATHER_API_CONFIG = {
   /** WebSpark Weather API base URL */
   BASE_URL: 'https://web.makeboldspark.com/api/AsyncSpark/OpenWeatherApi',
-  
+
   /** Current weather endpoint */
   CURRENT_ENDPOINT: '/weather',
-  
+
   /** Cache key prefix for localStorage */
   CACHE_KEY_PREFIX: 'weather_',
-  
+
   /** Cache TTL in milliseconds */
   CACHE_TTL: {
-    DEV: 5 * 60 * 1000,    // 5 minutes in dev
-    PROD: 60 * 60 * 1000,  // 1 hour in prod
+    DEV: 5 * 60 * 1000, // 5 minutes in dev
+    PROD: 60 * 60 * 1000, // 1 hour in prod
   },
-  
+
   /** Default cities to display on page load */
   DEFAULT_CITIES: ['Dallas', 'Wichita'],
-  
+
   /** Maximum recent searches to store */
   MAX_RECENT_SEARCHES: 5,
-  
+
   /** Recent searches localStorage key */
   RECENT_SEARCHES_KEY: 'weather_recent_searches',
 } as const;
@@ -260,7 +260,7 @@ export const TemperatureUtils = {
   fahrenheitToCelsius(fahrenheit: number): number {
     return (fahrenheit - 32) * (5 / 9);
   },
-  
+
   /**
    * Converts Celsius to Fahrenheit.
    *
@@ -270,7 +270,7 @@ export const TemperatureUtils = {
   celsiusToFahrenheit(celsius: number): number {
     return (celsius * 9) / 5 + 32;
   },
-  
+
   /**
    * Formats a temperature for display.
    *
@@ -286,7 +286,7 @@ export const TemperatureUtils = {
 /**
  * Wind Speed Conversion Helpers
  */
-export const WindUtils = {  
+export const WindUtils = {
   /**
    * Converts miles per hour to kilometers per hour.
    *
@@ -296,7 +296,7 @@ export const WindUtils = {
   mphToKmh(mph: number): number {
     return mph * 1.60934;
   },
-  
+
   /**
    * Converts meters per second to miles per hour.
    *
@@ -306,7 +306,7 @@ export const WindUtils = {
   msToMph(ms: number): number {
     return ms * 2.23694;
   },
-  
+
   /**
    * Converts wind direction degrees to a cardinal label.
    *
@@ -326,13 +326,14 @@ export const WindUtils = {
 export const WEATHER_MAP_CONFIG = {
   /** Default zoom level */
   DEFAULT_ZOOM: 10,
-  
+
   /** Tile layer URL (OpenStreetMap) */
   TILE_URL: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-  
+
   /** Tile attribution */
-  TILE_ATTRIBUTION: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-  
+  TILE_ATTRIBUTION:
+    '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+
   /** Map container style */
   CONTAINER_STYLE: {
     height: '400px',

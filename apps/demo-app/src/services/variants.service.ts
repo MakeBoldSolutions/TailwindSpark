@@ -21,7 +21,7 @@ function setCache(data: AIVariant[]): void {
   try {
     localStorage.setItem(
       AI_VARIANTS_API_CONFIG.CACHE_KEY,
-      JSON.stringify({ data, ts: Date.now() }),
+      JSON.stringify({ data, ts: Date.now() })
     );
   } catch {
     // quota exceeded

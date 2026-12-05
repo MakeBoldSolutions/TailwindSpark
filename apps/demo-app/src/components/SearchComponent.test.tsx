@@ -29,20 +29,20 @@ describe('SearchComponent', () => {
   it('handles search input changes', async () => {
     const user = userEvent.setup();
     render(<SearchComponent isOpen={true} onClose={mockOnClose} />);
-    
+
     const searchInput = screen.getByPlaceholderText(/Search/i);
     await user.type(searchInput, 'button');
-    
+
     expect(searchInput).toHaveValue('button');
   });
 
   it('displays search results when typing', async () => {
     const user = userEvent.setup();
     render(<SearchComponent isOpen={true} onClose={mockOnClose} />);
-    
+
     const searchInput = screen.getByPlaceholderText(/Search/i);
     await user.type(searchInput, 'button');
-    
+
     // Results should appear
     const hasButton = screen.queryAllByText(/Button/i).length > 0;
     const hasResult = screen.queryAllByText(/result/i).length > 0;
@@ -52,10 +52,10 @@ describe('SearchComponent', () => {
   it('filters results by category', async () => {
     const user = userEvent.setup();
     render(<SearchComponent isOpen={true} onClose={mockOnClose} />);
-    
+
     const searchInput = screen.getByPlaceholderText(/Search/i);
     await user.type(searchInput, 'component');
-    
+
     // Should show results (links or buttons)
     const links = screen.queryAllByRole('link');
     const buttons = screen.queryAllByRole('button');
@@ -65,10 +65,10 @@ describe('SearchComponent', () => {
   it('shows categories in search results', async () => {
     const user = userEvent.setup();
     render(<SearchComponent isOpen={true} onClose={mockOnClose} />);
-    
+
     const searchInput = screen.getByPlaceholderText(/Search/i);
     await user.type(searchInput, 'form');
-    
+
     // Category labels should appear - check for any
     const hasCategory = screen.queryAllByText(/component|demo|animation|page/i).length > 0;
     expect(hasCategory).toBe(true);
@@ -83,10 +83,10 @@ describe('SearchComponent', () => {
   it('shows clear button when input has value', async () => {
     const user = userEvent.setup();
     render(<SearchComponent isOpen={true} onClose={mockOnClose} />);
-    
+
     const searchInput = screen.getByPlaceholderText(/Search/i);
     await user.type(searchInput, 'test');
-    
+
     // Buttons should be present
     const buttons = screen.queryAllByRole('button');
     expect(buttons.length).toBeGreaterThan(0);
@@ -95,10 +95,10 @@ describe('SearchComponent', () => {
   it('clears search input when clear button is clicked', async () => {
     const user = userEvent.setup();
     render(<SearchComponent isOpen={true} onClose={mockOnClose} />);
-    
+
     const searchInput = screen.getByPlaceholderText(/Search/i);
     await user.type(searchInput, 'test');
-    
+
     const buttons = screen.getAllByRole('button');
     if (buttons.length > 0) {
       await user.click(buttons[0]);
@@ -108,19 +108,19 @@ describe('SearchComponent', () => {
   it('calls onClose when ESC key is pressed', async () => {
     const user = userEvent.setup();
     render(<SearchComponent isOpen={true} onClose={mockOnClose} />);
-    
+
     await user.keyboard('{Escape}');
-    
+
     expect(mockOnClose).toHaveBeenCalled();
   });
 
   it('displays empty state when no results found', async () => {
     const user = userEvent.setup();
     render(<SearchComponent isOpen={true} onClose={mockOnClose} />);
-    
+
     const searchInput = screen.getByPlaceholderText(/Search/i);
     await user.type(searchInput, 'xyznonexistent');
-    
+
     // Should show no results or empty state
     expect(screen.queryByText(/No results|not found/i) || searchInput).toBeTruthy();
   });
@@ -128,10 +128,10 @@ describe('SearchComponent', () => {
   it('navigates to result on click', async () => {
     const user = userEvent.setup();
     render(<SearchComponent isOpen={true} onClose={mockOnClose} />);
-    
+
     const searchInput = screen.getByPlaceholderText(/Search/i);
     await user.type(searchInput, 'button');
-    
+
     // Click on a result
     const links = screen.queryAllByRole('link');
     if (links.length > 0) {

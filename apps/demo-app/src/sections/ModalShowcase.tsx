@@ -4,12 +4,12 @@ import React from 'react';
 
 /**
  * Modal component showcase section.
- * 
+ *
  * Demonstrates modal variants including basic, confirmation, alert, form,
  * and large modals with keyboard navigation and accessibility.
- * 
+ *
  * @returns Modal showcase section component
- * 
+ *
  * @example
  * ```tsx
  * <ModalShowcase />
@@ -25,9 +25,7 @@ export const ModalShowcase: React.FC = () => {
   return (
     <section className="space-y-8">
       <div>
-        <h2 className="text-text mb-4 text-2xl font-bold">
-          Modal Components
-        </h2>
+        <h2 className="text-text mb-4 text-2xl font-bold">Modal Components</h2>
         <p className="text-text-muted mb-6">
           Accessible modals with various sizes and configurations.
         </p>
@@ -35,9 +33,7 @@ export const ModalShowcase: React.FC = () => {
 
       {/* Modal Triggers */}
       <div className="space-y-4">
-        <h3 className="text-text text-lg font-semibold">
-          Modal Types
-        </h3>
+        <h3 className="text-text text-lg font-semibold">Modal Types</h3>
         <div className="flex flex-wrap gap-3">
           <Button onClick={() => setBasicModal(true)}>Basic Modal</Button>
           <Button variant="secondary" onClick={() => setConfirmModal(true)}>
@@ -63,9 +59,7 @@ export const ModalShowcase: React.FC = () => {
             provides a clean, accessible interface for user interactions.
           </p>
           <div className="bg-surface-alt mt-4 rounded-lg p-4">
-            <h4 className="text-text mb-2 font-semibold">
-              Features:
-            </h4>
+            <h4 className="text-text mb-2 font-semibold">Features:</h4>
             <ul className="text-text-muted space-y-1 text-sm">
               <li>• Keyboard navigation (ESC to close)</li>
               <li>• Click outside to close</li>
@@ -91,16 +85,12 @@ export const ModalShowcase: React.FC = () => {
       >
         <ModalContent>
           <div className="mb-4 flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full border border-warning/30 bg-warning/10">
+            <div className="border-warning/30 bg-warning/10 flex h-10 w-10 items-center justify-center rounded-full border">
               <AlertCircle className="text-warning h-5 w-5" />
             </div>
             <div>
-              <h3 className="text-text font-semibold">
-                Confirm Action
-              </h3>
-              <p className="text-text-muted text-sm">
-                Are you sure you want to delete this item?
-              </p>
+              <h3 className="text-text font-semibold">Confirm Action</h3>
+              <p className="text-text-muted text-sm">Are you sure you want to delete this item?</p>
             </div>
           </div>
           <p className="text-text-muted">
@@ -121,12 +111,10 @@ export const ModalShowcase: React.FC = () => {
       <Modal isOpen={alertModal} onClose={() => setAlertModal(false)} size="md">
         <ModalContent>
           <div className="text-center">
-            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-success/30 bg-success/10">
+            <div className="border-success/30 bg-success/10 mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border">
               <CheckCircle className="text-success h-8 w-8" />
             </div>
-            <h3 className="text-text mb-2 text-lg font-semibold">
-              Success!
-            </h3>
+            <h3 className="text-text mb-2 text-lg font-semibold">Success!</h3>
             <p className="text-text-muted">
               Your changes have been saved successfully. You can now continue with your workflow.
             </p>
@@ -150,32 +138,26 @@ export const ModalShowcase: React.FC = () => {
           <form className="space-y-4">
             <div>
               {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
-              <label className="text-text mb-2 block text-sm font-medium">
-                Project Name
-              </label>
+              <label className="text-text mb-2 block text-sm font-medium">Project Name</label>
               <input
                 type="text"
-                className="w-full rounded-control border border-border bg-surface px-3 py-2 text-text focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
+                className="rounded-control border-border bg-surface text-text focus:border-brand focus:ring-brand/30 w-full border px-3 py-2 focus:ring-2 focus:outline-none"
                 placeholder="Enter project name"
               />
             </div>
             <div>
               {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
-              <label className="text-text mb-2 block text-sm font-medium">
-                Description
-              </label>
+              <label className="text-text mb-2 block text-sm font-medium">Description</label>
               <textarea
                 rows={3}
-                className="w-full rounded-control border border-border bg-surface px-3 py-2 text-text focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
+                className="rounded-control border-border bg-surface text-text focus:border-brand focus:ring-brand/30 w-full border px-3 py-2 focus:ring-2 focus:outline-none"
                 placeholder="Describe your project"
               />
             </div>
             <div>
               {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
-              <label className="text-text mb-2 block text-sm font-medium">
-                Category
-              </label>
-              <select className="w-full rounded-control border border-border bg-surface px-3 py-2 text-text focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30">
+              <label className="text-text mb-2 block text-sm font-medium">Category</label>
+              <select className="rounded-control border-border bg-surface text-text focus:border-brand focus:ring-brand/30 w-full border px-3 py-2 focus:ring-2 focus:outline-none">
                 <option value="">Select a category</option>
                 <option value="web">Web Development</option>
                 <option value="mobile">Mobile App</option>
@@ -205,9 +187,7 @@ export const ModalShowcase: React.FC = () => {
             <div className="flex items-start gap-3">
               <Info className="text-brand mt-0.5 h-5 w-5" />
               <div>
-                <h4 className="text-text mb-2 font-semibold">
-                  About This Demo
-                </h4>
+                <h4 className="text-text mb-2 font-semibold">About This Demo</h4>
                 <p className="text-text-muted">
                   This modal demonstrates how larger content can be displayed effectively. The modal
                   scales appropriately and maintains good usability even with substantial content.
@@ -216,19 +196,15 @@ export const ModalShowcase: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <div className="rounded-panel border border-border bg-surface-alt p-4">
-                <h5 className="mb-2 font-semibold text-text">
-                  Responsive Design
-                </h5>
-                <p className="text-sm text-text-muted">
+              <div className="rounded-panel border-border bg-surface-alt border p-4">
+                <h5 className="text-text mb-2 font-semibold">Responsive Design</h5>
+                <p className="text-text-muted text-sm">
                   Modals adapt to different screen sizes while maintaining usability.
                 </p>
               </div>
-              <div className="rounded-panel border border-success/30 bg-success/10 p-4">
-                <h5 className="mb-2 font-semibold text-success">
-                  Accessibility
-                </h5>
-                <p className="text-sm text-success">
+              <div className="rounded-panel border-success/30 bg-success/10 border p-4">
+                <h5 className="text-success mb-2 font-semibold">Accessibility</h5>
+                <p className="text-success text-sm">
                   Built with keyboard navigation and screen reader support.
                 </p>
               </div>

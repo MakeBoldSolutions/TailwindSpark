@@ -20,15 +20,15 @@ interface KeyboardShortcutsProps {
 
 /**
  * Hook for managing keyboard shortcuts.
- * 
+ *
  * Registers global keyboard shortcuts for search (Cmd/Ctrl+K),
  * theme toggle (Cmd/Ctrl+Shift+T), and escape key functionality.
- * 
+ *
  * @param root0 - Keyboard shortcut handlers
  * @param root0.onSearch - Search activation handler
  * @param root0.onThemeToggle - Theme toggle handler
  * @param root0.onEscape - Escape key handler
- * 
+ *
  * @example
  * ```tsx
  * useKeyboardShortcuts({

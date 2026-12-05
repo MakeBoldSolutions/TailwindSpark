@@ -1,6 +1,11 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { vi } from 'vitest';
-import { renderWithA11yTest, testA11y, testAriaAttributes, testKeyboardNavigation } from '../test/a11y-utils';
+import {
+  renderWithA11yTest,
+  testA11y,
+  testAriaAttributes,
+  testKeyboardNavigation,
+} from '../test/a11y-utils';
 import { Button } from './Button';
 
 const themeMatrix = [
@@ -68,25 +73,22 @@ describe('Button', () => {
     expect(handleClick).not.toHaveBeenCalled();
   });
 
-  it.each(themeMatrix)(
-    'uses semantic theme token classes for %s %s mode',
-    (themeId, mode) => {
-      document.documentElement.dataset.theme = themeId;
-      document.documentElement.dataset.themeMode = mode;
-      document.documentElement.classList.toggle('dark', mode === 'dark');
+  it.each(themeMatrix)('uses semantic theme token classes for %s %s mode', (themeId, mode) => {
+    document.documentElement.dataset.theme = themeId;
+    document.documentElement.dataset.themeMode = mode;
+    document.documentElement.classList.toggle('dark', mode === 'dark');
 
-      render(<Button variant="primary">Themed Button</Button>);
-      const button = screen.getByRole('button', { name: 'Themed Button' });
+    render(<Button variant="primary">Themed Button</Button>);
+    const button = screen.getByRole('button', { name: 'Themed Button' });
 
-      expect(button).toHaveClass(
-        'rounded-control',
-        'bg-[var(--button-primary-bg)]',
-        'text-[var(--button-primary-fg)]',
-        'hover:bg-[var(--button-primary-bg-hover)]',
-        'shadow-button'
-      );
-    }
-  );
+    expect(button).toHaveClass(
+      'rounded-control',
+      'bg-[var(--button-primary-bg)]',
+      'text-[var(--button-primary-fg)]',
+      'hover:bg-[var(--button-primary-bg-hover)]',
+      'shadow-button'
+    );
+  });
 
   // Accessibility Tests
   describe('Accessibility', () => {
@@ -97,11 +99,11 @@ describe('Button', () => {
     it('should have correct ARIA attributes when disabled', async () => {
       const { container } = render(<Button disabled>Disabled Button</Button>);
       const button = screen.getByRole('button');
-      
+
       testAriaAttributes(button, {
         'aria-disabled': 'true',
       });
-      
+
       await testA11y(container);
     });
 
@@ -109,29 +111,27 @@ describe('Button', () => {
       const handleClick = vi.fn();
       render(<Button onClick={handleClick}>Keyboard Test</Button>);
       const button = screen.getByRole('button');
-      
+
       // Test that button is focusable
       button.focus();
       expect(button).toHaveFocus();
-      
+
       // Test keyboard activation
       fireEvent.keyDown(button, { key: 'Enter', code: 'Enter' });
       fireEvent.keyDown(button, { key: ' ', code: 'Space' });
-      
+
       // Button should respond to Enter and Space keys when clicked via keyboard
       expect(handleClick).toHaveBeenCalledTimes(2);
     });
 
     it('should support custom aria-label', async () => {
-      const { container } = render(
-        <Button aria-label="Close dialog">×</Button>
-      );
+      const { container } = render(<Button aria-label="Close dialog">×</Button>);
       const button = screen.getByRole('button');
-      
+
       testAriaAttributes(button, {
         'aria-label': 'Close dialog',
       });
-      
+
       await testA11y(container);
     });
 
@@ -143,10 +143,10 @@ describe('Button', () => {
           <Button disabled>Disabled</Button>
         </div>
       );
-      
+
       const focusableElements = testKeyboardNavigation(container, 3);
       expect(focusableElements).toHaveLength(3);
-      
+
       // Disabled button should still be in tab order but not clickable
       expect(focusableElements[2]).toBeDisabled();
     });

@@ -59,11 +59,7 @@ describe('FilterPanel', () => {
 
   it('renders without crashing', () => {
     render(
-      <FilterPanel
-        products={mockProducts}
-        filters={initialFilters}
-        setFilters={mockSetFilters}
-      />
+      <FilterPanel products={mockProducts} filters={initialFilters} setFilters={mockSetFilters} />
     );
     // Check for the main heading
     expect(screen.getByRole('heading', { name: /Filters/i })).toBeInTheDocument();
@@ -71,11 +67,7 @@ describe('FilterPanel', () => {
 
   it('displays category filters', () => {
     render(
-      <FilterPanel
-        products={mockProducts}
-        filters={initialFilters}
-        setFilters={mockSetFilters}
-      />
+      <FilterPanel products={mockProducts} filters={initialFilters} setFilters={mockSetFilters} />
     );
     // Check for the Category heading
     expect(screen.getByRole('heading', { name: /Category/i })).toBeInTheDocument();
@@ -83,11 +75,7 @@ describe('FilterPanel', () => {
 
   it('shows all unique categories from products', () => {
     render(
-      <FilterPanel
-        products={mockProducts}
-        filters={initialFilters}
-        setFilters={mockSetFilters}
-      />
+      <FilterPanel products={mockProducts} filters={initialFilters} setFilters={mockSetFilters} />
     );
     expect(screen.getByText(/Electronics/i)).toBeInTheDocument();
     expect(screen.getByText(/Clothing/i)).toBeInTheDocument();
@@ -95,11 +83,7 @@ describe('FilterPanel', () => {
 
   it('displays brand filters', () => {
     render(
-      <FilterPanel
-        products={mockProducts}
-        filters={initialFilters}
-        setFilters={mockSetFilters}
-      />
+      <FilterPanel products={mockProducts} filters={initialFilters} setFilters={mockSetFilters} />
     );
     // Check for the Brand heading
     expect(screen.getByRole('heading', { name: /Brand/i })).toBeInTheDocument();
@@ -109,44 +93,28 @@ describe('FilterPanel', () => {
 
   it('shows color filter options', () => {
     render(
-      <FilterPanel
-        products={mockProducts}
-        filters={initialFilters}
-        setFilters={mockSetFilters}
-      />
+      <FilterPanel products={mockProducts} filters={initialFilters} setFilters={mockSetFilters} />
     );
     expect(screen.getByText(/Color/i)).toBeInTheDocument();
   });
 
   it('displays size filter options', () => {
     render(
-      <FilterPanel
-        products={mockProducts}
-        filters={initialFilters}
-        setFilters={mockSetFilters}
-      />
+      <FilterPanel products={mockProducts} filters={initialFilters} setFilters={mockSetFilters} />
     );
     expect(screen.getByText(/Size/i)).toBeInTheDocument();
   });
 
   it('shows price range filter', () => {
     render(
-      <FilterPanel
-        products={mockProducts}
-        filters={initialFilters}
-        setFilters={mockSetFilters}
-      />
+      <FilterPanel products={mockProducts} filters={initialFilters} setFilters={mockSetFilters} />
     );
     expect(screen.getByText(/Price/i)).toBeInTheDocument();
   });
 
   it('displays in stock filter checkbox', () => {
     render(
-      <FilterPanel
-        products={mockProducts}
-        filters={initialFilters}
-        setFilters={mockSetFilters}
-      />
+      <FilterPanel products={mockProducts} filters={initialFilters} setFilters={mockSetFilters} />
     );
     expect(screen.getByText(/In Stock|Stock/i)).toBeInTheDocument();
   });
@@ -154,33 +122,25 @@ describe('FilterPanel', () => {
   it('handles category selection', async () => {
     const user = userEvent.setup();
     render(
-      <FilterPanel
-        products={mockProducts}
-        filters={initialFilters}
-        setFilters={mockSetFilters}
-      />
+      <FilterPanel products={mockProducts} filters={initialFilters} setFilters={mockSetFilters} />
     );
-    
-    const electronicsCheckbox = screen.getByLabelText(/Electronics/i) ||
-                                screen.getByText(/Electronics/i);
-    
+
+    const electronicsCheckbox =
+      screen.getByLabelText(/Electronics/i) || screen.getByText(/Electronics/i);
+
     if (electronicsCheckbox.tagName === 'INPUT') {
       await user.click(electronicsCheckbox);
     } else {
       const checkbox = electronicsCheckbox.closest('label')?.querySelector('input');
       if (checkbox) await user.click(checkbox);
     }
-    
+
     expect(mockSetFilters).toHaveBeenCalled();
   });
 
   it('shows clear all filters button', () => {
     render(
-      <FilterPanel
-        products={mockProducts}
-        filters={initialFilters}
-        setFilters={mockSetFilters}
-      />
+      <FilterPanel products={mockProducts} filters={initialFilters} setFilters={mockSetFilters} />
     );
     expect(screen.getByText(/Clear All|Reset/i)).toBeInTheDocument();
   });
@@ -188,41 +148,29 @@ describe('FilterPanel', () => {
   it('clears all filters when clear button is clicked', async () => {
     const user = userEvent.setup();
     render(
-      <FilterPanel
-        products={mockProducts}
-        filters={initialFilters}
-        setFilters={mockSetFilters}
-      />
+      <FilterPanel products={mockProducts} filters={initialFilters} setFilters={mockSetFilters} />
     );
-    
+
     const clearButton = screen.getByRole('button', { name: /Clear All|Reset/i });
     await user.click(clearButton);
-    
+
     expect(mockSetFilters).toHaveBeenCalled();
   });
 
   it('renders checkboxes for filter options', () => {
     render(
-      <FilterPanel
-        products={mockProducts}
-        filters={initialFilters}
-        setFilters={mockSetFilters}
-      />
+      <FilterPanel products={mockProducts} filters={initialFilters} setFilters={mockSetFilters} />
     );
-    
+
     const checkboxes = screen.getAllByRole('checkbox');
     expect(checkboxes.length).toBeGreaterThan(0);
   });
 
   it('extracts unique values from products', () => {
     render(
-      <FilterPanel
-        products={mockProducts}
-        filters={initialFilters}
-        setFilters={mockSetFilters}
-      />
+      <FilterPanel products={mockProducts} filters={initialFilters} setFilters={mockSetFilters} />
     );
-    
+
     // Should show unique categories, brands, colors, sizes
     expect(screen.getByText(/Electronics/i)).toBeInTheDocument();
     expect(screen.getByText(/Clothing/i)).toBeInTheDocument();

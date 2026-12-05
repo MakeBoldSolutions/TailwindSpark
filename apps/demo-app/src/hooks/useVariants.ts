@@ -36,13 +36,12 @@ export function useVariants(): UseVariantsReturn {
       .finally(() => {
         if (!cancelled) setLoading(false);
       });
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
-  const categories = useMemo(
-    () => [...new Set(variants.map(v => v.definitionType))],
-    [variants],
-  );
+  const categories = useMemo(() => [...new Set(variants.map(v => v.definitionType))], [variants]);
 
   const filteredVariants = useMemo(() => {
     let result = variants;
@@ -53,7 +52,7 @@ export function useVariants(): UseVariantsReturn {
         v =>
           v.name.toLowerCase().includes(lower) ||
           v.description.toLowerCase().includes(lower) ||
-          v.definitionType.toLowerCase().includes(lower),
+          v.definitionType.toLowerCase().includes(lower)
       );
     }
     return result;
@@ -62,5 +61,13 @@ export function useVariants(): UseVariantsReturn {
   const filterByCategory = useCallback((cat: string | null) => setCategoryFilter(cat), []);
   const searchVariants = useCallback((term: string) => setSearchTerm(term), []);
 
-  return { variants, categories, loading, error, filterByCategory, searchVariants, filteredVariants };
+  return {
+    variants,
+    categories,
+    loading,
+    error,
+    filterByCategory,
+    searchVariants,
+    filteredVariants,
+  };
 }

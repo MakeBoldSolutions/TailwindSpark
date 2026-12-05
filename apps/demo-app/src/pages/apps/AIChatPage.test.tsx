@@ -61,7 +61,13 @@ vi.mock('../../sections/ChatInterface', () => ({
 }));
 
 vi.mock('../../sections/VariantCard', () => ({
-  default: ({ variant, onSelect }: { variant: { name: string; definitionId: string }; onSelect: (v: unknown) => void }) => (
+  default: ({
+    variant,
+    onSelect,
+  }: {
+    variant: { name: string; definitionId: string };
+    onSelect: (v: unknown) => void;
+  }) => (
     <button onClick={() => onSelect(variant)} data-testid={`variant-${variant.definitionId}`}>
       {variant.name}
     </button>
@@ -74,7 +80,7 @@ const renderPage = () =>
       <SEOProvider>
         <AIChatPage />
       </SEOProvider>
-    </BrowserRouter>,
+    </BrowserRouter>
   );
 
 describe('AIChatPage', () => {
@@ -120,15 +126,18 @@ describe('AIChatPage', () => {
     expect(results).toHaveNoViolations();
   });
 
-  it.each(themeMatrix)('keeps ai chat route content available under %s %s mode', (themeId, mode) => {
-    document.documentElement.dataset.theme = themeId;
-    document.documentElement.dataset.themeMode = mode;
-    document.documentElement.classList.toggle('dark', mode === 'dark');
+  it.each(themeMatrix)(
+    'keeps ai chat route content available under %s %s mode',
+    (themeId, mode) => {
+      document.documentElement.dataset.theme = themeId;
+      document.documentElement.dataset.themeMode = mode;
+      document.documentElement.classList.toggle('dark', mode === 'dark');
 
-    renderPage();
+      renderPage();
 
-    expect(screen.getByRole('heading', { level: 1, name: /AI Chat/i })).toBeInTheDocument();
-    expect(screen.getByLabelText('Search AI variants')).toBeInTheDocument();
-    expect(screen.getByText('Creative Writer')).toBeInTheDocument();
-  });
+      expect(screen.getByRole('heading', { level: 1, name: /AI Chat/i })).toBeInTheDocument();
+      expect(screen.getByLabelText('Search AI variants')).toBeInTheDocument();
+      expect(screen.getByText('Creative Writer')).toBeInTheDocument();
+    }
+  );
 });

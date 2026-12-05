@@ -38,7 +38,7 @@ interface BundleInfo {
 /**
  * Development-only bundle analyzer component
  * Shows real-time bundle information during development
- * 
+ *
  * @returns Bundle analyzer component
  */
 export const BundleAnalyzer: React.FC = () => {
@@ -46,7 +46,11 @@ export const BundleAnalyzer: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
 
   const openBundleReport = (): void => {
-    const reportWindow = window.open('/reports/bundle-analysis.html', '_blank', 'noopener,noreferrer');
+    const reportWindow = window.open(
+      '/reports/bundle-analysis.html',
+      '_blank',
+      'noopener,noreferrer'
+    );
     if (reportWindow) {
       reportWindow.opener = null;
     }
@@ -87,7 +91,7 @@ export const BundleAnalyzer: React.FC = () => {
       });
 
       const allChunks = [...jsChunks, ...cssChunks];
-      
+
       setBundleInfo({
         jsSize: jsChunks.length * 100, // Rough estimate
         cssSize: cssChunks.length * 50, // Rough estimate
@@ -104,14 +108,12 @@ export const BundleAnalyzer: React.FC = () => {
       mutations.forEach(mutation => {
         if (mutation.type === 'childList') {
           const addedNodes = Array.from(mutation.addedNodes);
-          const hasNewResources = addedNodes.some(node => 
-            node.nodeType === Node.ELEMENT_NODE &&
-            (
-              (node as Element).tagName === 'SCRIPT' ||
-              (node as Element).tagName === 'LINK'
-            )
+          const hasNewResources = addedNodes.some(
+            node =>
+              node.nodeType === Node.ELEMENT_NODE &&
+              ((node as Element).tagName === 'SCRIPT' || (node as Element).tagName === 'LINK')
           );
-          
+
           if (hasNewResources) {
             setTimeout(analyzeBundleInfo, 100);
           }
@@ -139,20 +141,15 @@ export const BundleAnalyzer: React.FC = () => {
   }
 
   return (
-    <div className="fixed bottom-20 right-4 z-40">
+    <div className="fixed right-4 bottom-20 z-40">
       {/* Toggle Button */}
       <button
         onClick={() => setIsVisible(!isVisible)}
-        className="mb-2 rounded-full bg-brand p-3 text-white shadow-lg transition-all hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-focus-ring focus:ring-offset-2"
+        className="bg-brand hover:bg-brand-hover focus:ring-focus-ring mb-2 rounded-full p-3 text-white shadow-lg transition-all focus:ring-2 focus:ring-offset-2 focus:outline-none"
         aria-label={isVisible ? 'Hide bundle analyzer' : 'Show bundle analyzer'}
         title="Bundle Analyzer"
       >
-        <svg
-          className="h-5 w-5"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
+        <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -164,12 +161,10 @@ export const BundleAnalyzer: React.FC = () => {
 
       {/* Bundle Info Panel */}
       {isVisible && (
-        <div className="min-w-80 rounded-lg border border-border bg-surface p-4 shadow-lg">
+        <div className="border-border bg-surface min-w-80 rounded-lg border p-4 shadow-lg">
           <div className="mb-3 flex items-center justify-between">
-            <h3 className="text-sm font-semibold text-text">
-              Bundle Analyzer
-            </h3>
-            <span className="rounded-full bg-brand/10 px-2 py-1 text-xs font-medium text-brand">
+            <h3 className="text-text text-sm font-semibold">Bundle Analyzer</h3>
+            <span className="bg-brand/10 text-brand rounded-full px-2 py-1 text-xs font-medium">
               DEV
             </span>
           </div>
@@ -178,48 +173,38 @@ export const BundleAnalyzer: React.FC = () => {
           <div className="mb-4 space-y-2 text-sm">
             <div className="flex justify-between">
               <span className="text-text-muted">JavaScript:</span>
-              <span className="font-mono text-data-viz-1">
-                {bundleInfo.jsSize}KB
-              </span>
+              <span className="text-data-viz-1 font-mono">{bundleInfo.jsSize}KB</span>
             </div>
-            
+
             <div className="flex justify-between">
               <span className="text-text-muted">CSS:</span>
-              <span className="font-mono text-data-viz-2">
-                {bundleInfo.cssSize}KB
-              </span>
+              <span className="text-data-viz-2 font-mono">{bundleInfo.cssSize}KB</span>
             </div>
-            
-            <div className="border-t border-border pt-2">
+
+            <div className="border-border border-t pt-2">
               <div className="flex justify-between font-medium">
                 <span className="text-text">Total:</span>
-                <span className="font-mono text-brand">
-                  {bundleInfo.totalSize}KB
-                </span>
+                <span className="text-brand font-mono">{bundleInfo.totalSize}KB</span>
               </div>
             </div>
           </div>
 
           {/* Chunk List */}
           <div>
-            <h4 className="mb-2 text-xs font-medium text-text">
+            <h4 className="text-text mb-2 text-xs font-medium">
               Loaded Resources ({bundleInfo.chunks.length})
             </h4>
-            
+
             <div className="max-h-40 space-y-1 overflow-y-auto text-xs">
               {bundleInfo.chunks.map((chunk, index) => (
                 <div
                   key={index}
-                  className="flex items-center justify-between rounded px-2 py-1 bg-surface-alt"
+                  className="bg-surface-alt flex items-center justify-between rounded px-2 py-1"
                 >
-                  <span className="truncate text-text">
-                    {chunk.name}
-                  </span>
+                  <span className="text-text truncate">{chunk.name}</span>
                   <span
                     className={`font-mono ${
-                      chunk.type === 'js' 
-                        ? 'text-data-viz-1' 
-                        : 'text-data-viz-2'
+                      chunk.type === 'js' ? 'text-data-viz-1' : 'text-data-viz-2'
                     }`}
                   >
                     {chunk.type.toUpperCase()}
@@ -230,20 +215,20 @@ export const BundleAnalyzer: React.FC = () => {
           </div>
 
           {/* Actions */}
-          <div className="mt-3 border-t border-border pt-3">
+          <div className="border-border mt-3 border-t pt-3">
             <div className="flex space-x-2 text-xs">
               <button
                 onClick={openBundleReport}
-                className="rounded bg-brand px-2 py-1 text-white hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-focus-ring"
+                className="bg-brand hover:bg-brand-hover focus:ring-focus-ring rounded px-2 py-1 text-white focus:ring-2 focus:outline-none"
               >
                 View Report
               </button>
-              
+
               <button
                 onClick={() => {
                   console.warn('Bundle Info:', bundleInfo);
                 }}
-                className="rounded bg-surface-alt px-2 py-1 text-text hover:bg-surface-alt/80 focus:outline-none focus:ring-2 focus:ring-focus-ring"
+                className="bg-surface-alt text-text hover:bg-surface-alt/80 focus:ring-focus-ring rounded px-2 py-1 focus:ring-2 focus:outline-none"
               >
                 Log Info
               </button>

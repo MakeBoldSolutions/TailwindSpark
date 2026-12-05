@@ -7,9 +7,7 @@ import { MarketingLayout } from './MarketingLayout';
 const renderWithProviders = (component: React.ReactElement) => {
   return render(
     <ThemeProvider>
-      <BrowserRouter>
-        {component}
-      </BrowserRouter>
+      <BrowserRouter>{component}</BrowserRouter>
     </ThemeProvider>
   );
 };
@@ -39,10 +37,9 @@ describe('MarketingLayout', () => {
         <div>Content</div>
       </MarketingLayout>
     );
-    
+
     // Header should be present
-    const header = document.querySelector('header') ||
-                  document.querySelector('nav');
+    const header = document.querySelector('header') || document.querySelector('nav');
     expect(header).toBeInTheDocument();
   });
 
@@ -52,7 +49,7 @@ describe('MarketingLayout', () => {
         <div>Content</div>
       </MarketingLayout>
     );
-    
+
     // Navigation links
     const links = screen.getAllByRole('link');
     expect(links.length).toBeGreaterThan(0);
@@ -64,7 +61,7 @@ describe('MarketingLayout', () => {
         <div>Content</div>
       </MarketingLayout>
     );
-    
+
     // Logo should be present (SVG, image, or TailwindSpark text)
     const svgs = document.querySelectorAll('svg');
     const brandText = screen.queryAllByText(/TailwindSpark/i);
@@ -77,7 +74,7 @@ describe('MarketingLayout', () => {
         <div>Content</div>
       </MarketingLayout>
     );
-    
+
     // CTA buttons
     const buttons = screen.getAllByRole('button');
     expect(buttons.length).toBeGreaterThanOrEqual(0);
@@ -89,10 +86,9 @@ describe('MarketingLayout', () => {
         <div>Content</div>
       </MarketingLayout>
     );
-    
+
     // Footer
-    const footer = document.querySelector('footer') ||
-                  document.querySelector('[class*="footer"]');
+    const footer = document.querySelector('footer') || document.querySelector('[class*="footer"]');
     expect(footer).toBeTruthy();
   });
 
@@ -102,7 +98,7 @@ describe('MarketingLayout', () => {
         <div>Content</div>
       </MarketingLayout>
     );
-    
+
     // Footer should have links
     const allLinks = screen.getAllByRole('link');
     expect(allLinks.length).toBeGreaterThan(0);
@@ -114,9 +110,11 @@ describe('MarketingLayout', () => {
         <div>Content</div>
       </MarketingLayout>
     );
-    
+
     // Social media links or icons
-    const socialLinks = screen.queryAllByRole('link', { name: /twitter|facebook|linkedin|github/i });
+    const socialLinks = screen.queryAllByRole('link', {
+      name: /twitter|facebook|linkedin|github/i,
+    });
     expect(socialLinks.length).toBeGreaterThanOrEqual(0);
   });
 
@@ -126,7 +124,7 @@ describe('MarketingLayout', () => {
         <div>Content</div>
       </MarketingLayout>
     );
-    
+
     // Responsive classes
     const responsiveElements = document.querySelectorAll('[class*="md:"], [class*="lg:"]');
     expect(responsiveElements.length).toBeGreaterThan(0);
@@ -138,10 +136,9 @@ describe('MarketingLayout', () => {
         <div>Main Content</div>
       </MarketingLayout>
     );
-    
+
     // Main content
-    const main = document.querySelector('main') ||
-                document.querySelector('[role="main"]');
+    const main = document.querySelector('main') || document.querySelector('[role="main"]');
     expect(main).toBeTruthy();
   });
 
@@ -151,7 +148,7 @@ describe('MarketingLayout', () => {
         <div>Content</div>
       </MarketingLayout>
     );
-    
+
     // Copyright or year
     const copyright = screen.queryByText(/©|Copyright|\d{4}/);
     expect(copyright).toBeTruthy();

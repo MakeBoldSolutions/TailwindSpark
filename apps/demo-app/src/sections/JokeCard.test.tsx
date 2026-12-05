@@ -10,7 +10,14 @@ const singleJoke: Joke = {
   joke: 'Why do programmers prefer dark mode?',
   category: 'Programming',
   safe: true,
-  flags: { nsfw: false, religious: false, political: false, racist: false, sexist: false, explicit: false },
+  flags: {
+    nsfw: false,
+    religious: false,
+    political: false,
+    racist: false,
+    sexist: false,
+    explicit: false,
+  },
 };
 
 const twoPartJoke: Joke = {
@@ -20,7 +27,14 @@ const twoPartJoke: Joke = {
   delivery: "Because they can't C#",
   category: 'Programming',
   safe: true,
-  flags: { nsfw: false, religious: false, political: false, racist: false, sexist: false, explicit: false },
+  flags: {
+    nsfw: false,
+    religious: false,
+    political: false,
+    racist: false,
+    sexist: false,
+    explicit: false,
+  },
 };
 
 const defaultProps = {

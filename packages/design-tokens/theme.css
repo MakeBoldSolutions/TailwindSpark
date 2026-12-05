@@ -91,14 +91,14 @@
   --color-focus-ring: var(--color-primary-500);
 
   /* Data Visualization Colors - Chart/Graph Segments */
-  --color-data-viz-1: light-dark(#2563eb, #3b82f6);  /* Blue - Primary series */
-  --color-data-viz-2: light-dark(#059669, #10b981);  /* Green - Secondary */
-  --color-data-viz-3: light-dark(#7c3aed, #a78bfa);  /* Purple - Tertiary */
-  --color-data-viz-4: light-dark(#db2777, #f472b6);  /* Pink - Quaternary */
-  --color-data-viz-5: light-dark(#ea580c, #fb923c);  /* Orange - Accent */
-  --color-data-viz-6: light-dark(#0891b2, #22d3ee);  /* Cyan - Supporting */
-  --color-data-viz-7: light-dark(#ca8a04, #facc15);  /* Yellow - Highlight */
-  --color-data-viz-8: light-dark(#e11d48, #fb7185);  /* Rose - Emphasis */
+  --color-data-viz-1: light-dark(#2563eb, #3b82f6); /* Blue - Primary series */
+  --color-data-viz-2: light-dark(#059669, #10b981); /* Green - Secondary */
+  --color-data-viz-3: light-dark(#7c3aed, #a78bfa); /* Purple - Tertiary */
+  --color-data-viz-4: light-dark(#db2777, #f472b6); /* Pink - Quaternary */
+  --color-data-viz-5: light-dark(#ea580c, #fb923c); /* Orange - Accent */
+  --color-data-viz-6: light-dark(#0891b2, #22d3ee); /* Cyan - Supporting */
+  --color-data-viz-7: light-dark(#ca8a04, #facc15); /* Yellow - Highlight */
+  --color-data-viz-8: light-dark(#e11d48, #fb7185); /* Rose - Emphasis */
 
   /* Radii */
   --radius-sm: 0.125rem;
@@ -478,8 +478,16 @@ html[data-theme='brutalist'][data-theme-mode='dark'] {
   html {
     font-family: var(--font-body);
     background:
-      radial-gradient(circle at top right, color-mix(in srgb, var(--color-brand) 16%, transparent), transparent 32%),
-      radial-gradient(circle at bottom left, color-mix(in srgb, var(--color-surface-alt) 72%, transparent), transparent 28%),
+      radial-gradient(
+        circle at top right,
+        color-mix(in srgb, var(--color-brand) 16%, transparent),
+        transparent 32%
+      ),
+      radial-gradient(
+        circle at bottom left,
+        color-mix(in srgb, var(--color-surface-alt) 72%, transparent),
+        transparent 28%
+      ),
       var(--color-surface);
   }
 

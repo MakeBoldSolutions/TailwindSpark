@@ -3,7 +3,7 @@ import * as React from 'react';
 
 /**
  * Button component properties.
- * 
+ *
  * Extends standard HTML button attributes with additional styling and loading state options.
  */
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -42,10 +42,10 @@ const buttonSizes = {
 
 /**
  * Accessible button component with multiple variants, sizes, and loading states.
- * 
+ *
  * Supports keyboard navigation, loading indicators, and icon placement.
  * Follows semantic design token patterns for consistent theming and dark mode support.
- * 
+ *
  * @example
  * ```tsx
  * <Button variant="primary" size="md" onClick={handleClick}>
@@ -76,7 +76,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const handleKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
       // Call any existing onKeyDown handler first
       onKeyDown?.(event);
-      
+
       // Handle Enter and Space keys for accessibility
       if ((event.key === 'Enter' || event.key === ' ') && onClick && !isDisabled) {
         event.preventDefault();
@@ -89,8 +89,8 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         className={clsx(
-          'inline-flex items-center justify-center gap-2 rounded-control font-medium transition-all duration-200',
-          'focus:outline-none focus:ring-2 focus:ring-offset-2',
+          'rounded-control inline-flex items-center justify-center gap-2 font-medium transition-all duration-200',
+          'focus:ring-2 focus:ring-offset-2 focus:outline-none',
           'disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none',
           'active:translate-y-px',
           buttonVariants[variant],

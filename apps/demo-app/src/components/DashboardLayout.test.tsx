@@ -32,7 +32,7 @@ describe('DashboardLayout', () => {
         <div>Content</div>
       </DashboardLayout>
     );
-    
+
     // Sidebar contains navigation links
     const nav = document.querySelector('nav');
     expect(nav).toBeTruthy();
@@ -44,7 +44,7 @@ describe('DashboardLayout', () => {
         <div>Content</div>
       </DashboardLayout>
     );
-    
+
     // Dashboard link
     expect(screen.getByRole('link', { name: /Dashboard/i })).toBeInTheDocument();
   });
@@ -55,7 +55,7 @@ describe('DashboardLayout', () => {
         <div>Content</div>
       </DashboardLayout>
     );
-    
+
     // Analytics link
     expect(screen.getByRole('link', { name: /Analytics/i })).toBeInTheDocument();
   });
@@ -66,7 +66,7 @@ describe('DashboardLayout', () => {
         <div>Content</div>
       </DashboardLayout>
     );
-    
+
     // Users link
     expect(screen.getByRole('link', { name: /Users/i })).toBeInTheDocument();
   });
@@ -77,7 +77,7 @@ describe('DashboardLayout', () => {
         <div>Content</div>
       </DashboardLayout>
     );
-    
+
     // Settings link
     expect(screen.getByRole('link', { name: /Settings/i })).toBeInTheDocument();
   });
@@ -88,10 +88,9 @@ describe('DashboardLayout', () => {
         <div>Main Content Area</div>
       </DashboardLayout>
     );
-    
+
     // Main content
-    const mainArea = document.querySelector('main') ||
-                    document.querySelector('[role="main"]');
+    const mainArea = document.querySelector('main') || document.querySelector('[role="main"]');
     expect(mainArea).toBeInTheDocument();
   });
 
@@ -101,7 +100,7 @@ describe('DashboardLayout', () => {
         <div>Content</div>
       </DashboardLayout>
     );
-    
+
     // Responsive classes
     const responsiveElements = document.querySelectorAll('[class*="md:"], [class*="lg:"]');
     expect(responsiveElements.length).toBeGreaterThan(0);
@@ -113,7 +112,7 @@ describe('DashboardLayout', () => {
         <div>Content</div>
       </DashboardLayout>
     );
-    
+
     // Navigation has icon elements (emoji in spans)
     const navLinks = screen.getAllByRole('link');
     expect(navLinks.length).toBeGreaterThan(0);
@@ -125,7 +124,7 @@ describe('DashboardLayout', () => {
         <div>Content</div>
       </DashboardLayout>
     );
-    
+
     // Active link should have special styling
     const links = screen.getAllByRole('link');
     expect(links.length).toBeGreaterThan(0);
@@ -137,9 +136,11 @@ describe('DashboardLayout', () => {
         <div>Content</div>
       </DashboardLayout>
     );
-    
+
     // Proper spacing classes
-    const spacedElements = document.querySelectorAll('[class*="space"], [class*="gap"], [class*="p-"]');
+    const spacedElements = document.querySelectorAll(
+      '[class*="space"], [class*="gap"], [class*="p-"]'
+    );
     expect(spacedElements.length).toBeGreaterThan(0);
   });
 });

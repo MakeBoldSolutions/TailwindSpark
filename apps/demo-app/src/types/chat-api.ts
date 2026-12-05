@@ -1,6 +1,6 @@
 /**
  * AI Chat API Contract
- * 
+ *
  * TypeScript types and Zod schemas for PromptSpark AI Variants and SignalR Chat
  * Sources:
  * - PromptSpark Variants API
@@ -102,10 +102,10 @@ export const AIVariantsResponseSchema = z.array(AIVariantSchema);
 export const AI_VARIANTS_API_CONFIG = {
   /** PromptSpark variants endpoint */
   VARIANTS_URL: 'https://web.makeboldspark.com/api/PromptSpark/Variant',
-  
+
   /** Cache key for localStorage */
   CACHE_KEY: 'ai_variants_v1',
-  
+
   /** Cache TTL in milliseconds */
   CACHE_TTL: {
     DEV: 5 * 60 * 1000,
@@ -125,22 +125,22 @@ export type ChatMessageRole = 'user' | 'assistant' | 'system';
 export interface ChatMessage {
   /** Unique message identifier (UUID) */
   id: string;
-  
+
   /** AIVariant ID this chat is with */
   variant_id: string;
-  
+
   /** Message sender role */
   role: ChatMessageRole;
-  
+
   /** Message text content (Markdown for assistant messages) */
   content: string;
-  
+
   /** Message timestamp (Unix timestamp) */
   timestamp: number;
-  
+
   /** Whether message is still streaming (for assistant responses) */
   streaming?: boolean;
-  
+
   /** Error message if message failed to send/receive */
   error?: string;
 }
@@ -149,11 +149,7 @@ export interface ChatMessage {
  * SignalR Hub Connection Status
  */
 export type SignalRConnectionStatus =
-  | 'disconnected'
-  | 'connecting'
-  | 'connected'
-  | 'reconnecting'
-  | 'disconnecting';
+  'disconnected' | 'connecting' | 'connected' | 'reconnecting' | 'disconnecting';
 
 /**
  * SignalR Configuration
@@ -161,33 +157,33 @@ export type SignalRConnectionStatus =
 export const SIGNALR_CONFIG = {
   /** Chat hub URL */
   HUB_URL: 'https://web.makeboldspark.com/chatHub',
-  
+
   /** Connection retry delays (exponential backoff) */
   RETRY_DELAYS: [0, 2000, 10000, 30000] as number[], // 0s, 2s, 10s, 30s, then give up
-  
+
   /** Maximum message length */
   MAX_MESSAGE_LENGTH: 2000,
-  
+
   /** Chat user name localStorage key */
   USER_NAME_KEY: 'chat_user_name',
-  
+
   /** Default user name if not set */
   DEFAULT_USER_NAME: 'Anonymous',
-  
+
   /** Hub methods */
   METHODS: {
     /** Client → Server: Send message to variant */
     SEND_MESSAGE: 'SendMessage',
-    
+
     /** Server → Client: Receive complete message */
     RECEIVE_MESSAGE: 'ReceiveMessage',
-    
+
     /** Server → Client: Receive streaming chunk */
     RECEIVE_CHUNK: 'ReceiveChunk',
-    
+
     /** Server → Client: Streaming complete */
     STREAM_COMPLETE: 'StreamComplete',
-    
+
     /** Server → Client: Error occurred */
     ERROR: 'Error',
   },
@@ -204,10 +200,7 @@ export const SIGNALR_CONFIG = {
  * @param content - Message content entered by the user
  * @returns User chat message payload
  */
-export function createUserMessage(
-  variantId: number | string,
-  content: string
-): ChatMessage {
+export function createUserMessage(variantId: number | string, content: string): ChatMessage {
   return {
     id: crypto.randomUUID(),
     variant_id: String(variantId),
@@ -235,10 +228,7 @@ export function sanitizeMessageContent(content: string): string {
  */
 export function isMessageValid(content: string): boolean {
   const trimmed = content.trim();
-  return (
-    trimmed.length > 0 &&
-    trimmed.length <= SIGNALR_CONFIG.MAX_MESSAGE_LENGTH
-  );
+  return trimmed.length > 0 && trimmed.length <= SIGNALR_CONFIG.MAX_MESSAGE_LENGTH;
 }
 
 /**
@@ -251,7 +241,7 @@ export function formatMessageTime(timestamp: number): string {
   const date = new Date(timestamp);
   const now = new Date();
   const isToday = date.toDateString() === now.toDateString();
-  
+
   if (isToday) {
     return date.toLocaleTimeString('en-US', {
       hour: 'numeric',
@@ -259,7 +249,7 @@ export function formatMessageTime(timestamp: number): string {
       hour12: true,
     });
   }
-  
+
   return date.toLocaleString('en-US', {
     month: 'short',
     day: 'numeric',

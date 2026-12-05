@@ -33,14 +33,14 @@ describe('TailwindSparkBrand', () => {
 
   it('shows logo and title together when logoTitleTogether is true', () => {
     render(<TailwindSparkBrand logoTitleTogether={true} />);
-    
+
     // Logo and title should both be present
     expect(screen.getByText(/TailwindSpark/i)).toBeInTheDocument();
   });
 
   it('displays logo component', () => {
     render(<TailwindSparkBrand />);
-    
+
     // Logo should be present (SVG or img)
     const svgs = document.querySelectorAll('svg');
     const imgs = document.querySelectorAll('img');
@@ -49,14 +49,14 @@ describe('TailwindSparkBrand', () => {
 
   it('shows tagline or description', () => {
     render(<TailwindSparkBrand variant="hero" />);
-    
+
     // Component renders
     expect(screen.getByText(/TailwindSpark/i)).toBeInTheDocument();
   });
 
   it('has proper text styling', () => {
     render(<TailwindSparkBrand />);
-    
+
     // Text should have styling classes
     const brandText = screen.getByText(/TailwindSpark/i);
     expect(brandText.className).toBeTruthy();
@@ -65,14 +65,14 @@ describe('TailwindSparkBrand', () => {
   it('renders with different sizes', () => {
     const { rerender } = render(<TailwindSparkBrand variant="hero" />);
     expect(screen.getByText(/TailwindSpark/i)).toBeInTheDocument();
-    
+
     rerender(<TailwindSparkBrand variant="footer" />);
     expect(screen.getByText(/TailwindSpark/i)).toBeInTheDocument();
   });
 
   it('displays spark icon or emblem', () => {
     render(<TailwindSparkBrand />);
-    
+
     // Brand should have visual elements
     const brandElement = screen.getByText(/TailwindSpark/i);
     expect(brandElement).toBeInTheDocument();
@@ -80,7 +80,7 @@ describe('TailwindSparkBrand', () => {
 
   it('shows brand colors', () => {
     render(<TailwindSparkBrand />);
-    
+
     // Brand styling with colors
     const brandElement = document.querySelector('[class*="brand"], [class*="gradient"]');
     expect(brandElement || screen.getByText(/TailwindSpark/i)).toBeTruthy();
@@ -88,7 +88,7 @@ describe('TailwindSparkBrand', () => {
 
   it('renders with responsive classes', () => {
     render(<TailwindSparkBrand variant="hero" />);
-    
+
     // Responsive sizing
     const responsiveElements = document.querySelectorAll('[class*="md:"], [class*="lg:"]');
     expect(responsiveElements.length).toBeGreaterThanOrEqual(0);

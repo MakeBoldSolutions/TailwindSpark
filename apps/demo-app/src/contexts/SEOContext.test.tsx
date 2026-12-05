@@ -15,7 +15,7 @@ describe('SEOContext', () => {
   it('provides default description', () => {
     const { result } = renderHook(() => useSEO(), { wrapper });
     expect(result.current.seo.description).toBe(
-      'Interactive showcase of Tailwind CSS components and design system',
+      'Interactive showcase of Tailwind CSS components and design system'
     );
   });
 

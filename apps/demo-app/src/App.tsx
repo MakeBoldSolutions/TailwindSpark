@@ -12,15 +12,27 @@ import { cdnOptimizer } from './utils/cdnOptimizer';
 import { setupCdnPreconnections } from './utils/resourceHints';
 
 // Lazy load page components for better performance
-const AnalyticsPage = lazy(() => import('./pages/AnalyticsPage').then(m => ({ default: m.AnalyticsPage })));
-const AnimationPage = lazy(() => import('./pages/AnimationPage').then(m => ({ default: m.AnimationPage })));
-const DashboardPage = lazy(() => import('./pages/DashboardPage').then(m => ({ default: m.DashboardPage })));
+const AnalyticsPage = lazy(() =>
+  import('./pages/AnalyticsPage').then(m => ({ default: m.AnalyticsPage }))
+);
+const AnimationPage = lazy(() =>
+  import('./pages/AnimationPage').then(m => ({ default: m.AnimationPage }))
+);
+const DashboardPage = lazy(() =>
+  import('./pages/DashboardPage').then(m => ({ default: m.DashboardPage }))
+);
 const DemosPage = lazy(() => import('./pages/DemosPage').then(m => ({ default: m.DemosPage })));
-const DesignSystemShowcase = lazy(() => import('./pages/DesignSystemPage').then(m => ({ default: m.DesignSystemShowcase })));
+const DesignSystemShowcase = lazy(() =>
+  import('./pages/DesignSystemPage').then(m => ({ default: m.DesignSystemShowcase }))
+);
 const EcommercePage = lazy(() => import('./pages/EcommercePage'));
 const HomePage = lazy(() => import('./pages/HomePage').then(m => ({ default: m.HomePage })));
-const MarketingPage = lazy(() => import('./pages/MarketingPage').then(m => ({ default: m.MarketingPage })));
-const SettingsPage = lazy(() => import('./pages/SettingsPage').then(m => ({ default: m.SettingsPage })));
+const MarketingPage = lazy(() =>
+  import('./pages/MarketingPage').then(m => ({ default: m.MarketingPage }))
+);
+const SettingsPage = lazy(() =>
+  import('./pages/SettingsPage').then(m => ({ default: m.SettingsPage }))
+);
 const UsersPage = lazy(() => import('./pages/UsersPage').then(m => ({ default: m.UsersPage })));
 const AboutPage = lazy(() => import('./pages/AboutPage').then(m => ({ default: m.AboutPage })));
 
@@ -51,61 +63,60 @@ function AppContent() {
     // and the lazy-loaded chunks are already optimized with code splitting
   }, []);
 
-  const basename = import.meta.env.BASE_URL === '/'
-    ? ''
-    : import.meta.env.BASE_URL.replace(/\/$/, '');
+  const basename =
+    import.meta.env.BASE_URL === '/' ? '' : import.meta.env.BASE_URL.replace(/\/$/, '');
 
   return (
     <ErrorBoundary>
       <Router basename={basename}>
         <Routes>
-          <Route 
-            path="/dashboard" 
+          <Route
+            path="/dashboard"
             element={
               <Suspense fallback={<PageLoadingSpinner message="Loading Dashboard..." />}>
                 <DashboardPage />
               </Suspense>
-            } 
+            }
           />
-          <Route 
-            path="/analytics" 
+          <Route
+            path="/analytics"
             element={
               <Suspense fallback={<PageLoadingSpinner message="Loading Analytics..." />}>
                 <AnalyticsPage />
               </Suspense>
-            } 
+            }
           />
-          <Route 
-            path="/users" 
+          <Route
+            path="/users"
             element={
               <Suspense fallback={<PageLoadingSpinner message="Loading Users..." />}>
                 <UsersPage />
               </Suspense>
-            } 
+            }
           />
-          <Route 
-            path="/settings" 
+          <Route
+            path="/settings"
             element={
               <Suspense fallback={<PageLoadingSpinner message="Loading Settings..." />}>
                 <SettingsPage />
               </Suspense>
-            } 
+            }
           />
-          <Route 
-            path="/ecommerce" 
+          <Route
+            path="/ecommerce"
             element={
               <Suspense fallback={<PageLoadingSpinner message="Loading E-commerce..." />}>
                 <EcommercePage />
               </Suspense>
-            } 
+            }
           />
-          <Route 
-            path="/marketing" 
+          <Route
+            path="/marketing"
             element={
               <Suspense fallback={<PageLoadingSpinner message="Loading Marketing..." />}>
                 <MarketingPage />
               </Suspense>
-            } 
+            }
           />
           <Route
             path="*"
@@ -118,37 +129,39 @@ function AppContent() {
                 onModeToggle={toggleTheme}
               >
                 <Routes>
-                  <Route 
-                    path="/" 
+                  <Route
+                    path="/"
                     element={
                       <Suspense fallback={<PageLoadingSpinner message="Loading Home..." />}>
                         <HomePage />
                       </Suspense>
-                    } 
+                    }
                   />
-                  <Route 
-                    path="/demos" 
+                  <Route
+                    path="/demos"
                     element={
                       <Suspense fallback={<PageLoadingSpinner message="Loading Demos..." />}>
                         <DemosPage />
                       </Suspense>
-                    } 
+                    }
                   />
-                  <Route 
-                    path="/design-system" 
+                  <Route
+                    path="/design-system"
                     element={
-                      <Suspense fallback={<PageLoadingSpinner message="Loading Design System..." />}>
+                      <Suspense
+                        fallback={<PageLoadingSpinner message="Loading Design System..." />}
+                      >
                         <DesignSystemShowcase />
                       </Suspense>
-                    } 
+                    }
                   />
-                  <Route 
-                    path="/animations" 
+                  <Route
+                    path="/animations"
                     element={
                       <Suspense fallback={<PageLoadingSpinner message="Loading Animations..." />}>
                         <AnimationPage />
                       </Suspense>
-                    } 
+                    }
                   />
                   <Route
                     path="/about"
@@ -237,20 +250,20 @@ function AppContent() {
 
 /**
  * Main application component providing routing, theme management, and layout.
- * 
+ *
  * Implements lazy-loaded routes with Suspense boundaries for code splitting,
  * dark mode toggle with localStorage persistence, and automatic basename
  * configuration for GitHub Pages deployment.
- * 
+ *
  * Features:
  * - Route-based code splitting with lazy loading
  * - Theme toggle (light/dark mode) with system preference detection
  * - Error boundary wrapper for graceful error handling
  * - Performance monitoring via PerformanceMonitor component
  * - Persistent theme preference in localStorage
- * 
+ *
  * @returns The complete application with routing and theme support
- * 
+ *
  * @example
  * ```tsx
  * // App is the root component rendered in main.tsx

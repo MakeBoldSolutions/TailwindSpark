@@ -65,60 +65,56 @@ const UserRow: React.FC<{
   };
 
   return (
-    <tr className="transition-colors hover:bg-surface-alt">
-      <td className="whitespace-nowrap px-6 py-4">
+    <tr className="hover:bg-surface-alt transition-colors">
+      <td className="px-6 py-4 whitespace-nowrap">
         <div className="flex items-center">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface-alt font-medium text-brand">
+          <div className="border-border bg-surface-alt text-brand flex h-10 w-10 items-center justify-center rounded-full border font-medium">
             {user.name
               .split(' ')
               .map(n => n.charAt(0))
               .join('')}
           </div>
           <div className="ml-4">
-            <div className="text-sm font-medium text-text">{user.name}</div>
-            <div className="text-sm text-text-muted">{user.email}</div>
+            <div className="text-text text-sm font-medium">{user.name}</div>
+            <div className="text-text-muted text-sm">{user.email}</div>
           </div>
         </div>
       </td>
-      <td className="whitespace-nowrap px-6 py-4">
+      <td className="px-6 py-4 whitespace-nowrap">
         <span
           className={`inline-flex rounded-full px-2 py-1 text-xs font-semibold ${roleColors[user.role]}`}
         >
           {user.role}
         </span>
       </td>
-      <td className="whitespace-nowrap px-6 py-4">
+      <td className="px-6 py-4 whitespace-nowrap">
         <span
           className={`inline-flex rounded-full px-2 py-1 text-xs font-semibold ${statusColors[user.status]}`}
         >
           {user.status}
         </span>
       </td>
-      <td className="whitespace-nowrap px-6 py-4 text-sm text-text-muted">
-        {user.lastActive}
-      </td>
-      <td className="whitespace-nowrap px-6 py-4 text-sm text-text-muted">
-        {user.signupDate}
-      </td>
-      <td className="whitespace-nowrap px-6 py-4 text-right text-sm font-medium">
+      <td className="text-text-muted px-6 py-4 text-sm whitespace-nowrap">{user.lastActive}</td>
+      <td className="text-text-muted px-6 py-4 text-sm whitespace-nowrap">{user.signupDate}</td>
+      <td className="px-6 py-4 text-right text-sm font-medium whitespace-nowrap">
         <div className="relative">
           <button
             onClick={() => setShowActions(!showActions)}
-            className="rounded-control p-2 text-text-muted transition-colors hover:bg-surface-alt hover:text-text"
+            className="rounded-control text-text-muted hover:bg-surface-alt hover:text-text p-2 transition-colors"
             aria-label="User actions"
             title="User actions"
           >
             <IconMore />
           </button>
           {showActions && (
-            <div className="absolute right-0 z-10 mt-2 w-48 rounded-panel border border-border bg-[var(--card-bg)] shadow-card">
+            <div className="rounded-panel border-border shadow-card absolute right-0 z-10 mt-2 w-48 border bg-[var(--card-bg)]">
               <div className="py-1">
                 <button
                   onClick={() => {
                     onEdit(user);
                     setShowActions(false);
                   }}
-                  className="flex w-full items-center gap-2 px-4 py-2 text-left text-sm text-text transition-colors hover:bg-surface-alt"
+                  className="text-text hover:bg-surface-alt flex w-full items-center gap-2 px-4 py-2 text-left text-sm transition-colors"
                 >
                   <IconEdit /> Edit User
                 </button>
@@ -127,7 +123,7 @@ const UserRow: React.FC<{
                     onDelete(user);
                     setShowActions(false);
                   }}
-                  className="flex w-full items-center gap-2 px-4 py-2 text-left text-sm text-error transition-colors hover:bg-error/10"
+                  className="text-error hover:bg-error/10 flex w-full items-center gap-2 px-4 py-2 text-left text-sm transition-colors"
                 >
                   <IconDelete /> Delete User
                 </button>
@@ -142,12 +138,12 @@ const UserRow: React.FC<{
 
 /**
  * User management page with filtering, search, and role-based actions.
- * 
+ *
  * Displays user list with status indicators, role management, search and filter
  * capabilities, and bulk action support for admin functions.
- * 
+ *
  * @returns Users page component
- * 
+ *
  * @example
  * ```tsx
  * <UsersPage />
@@ -253,20 +249,17 @@ export const UsersPage: React.FC = () => {
       headerActions={
         <button
           onClick={handleInviteUser}
-          className="rounded-control bg-[var(--button-primary-bg)] px-4 py-2 text-sm font-medium text-[var(--button-primary-fg)] shadow-button transition-colors hover:bg-[var(--button-primary-bg-hover)]"
+          className="rounded-control shadow-button bg-[var(--button-primary-bg)] px-4 py-2 text-sm font-medium text-[var(--button-primary-fg)] transition-colors hover:bg-[var(--button-primary-bg-hover)]"
         >
           Invite User
         </button>
       }
     >
       {/* Filters */}
-      <div className="mb-6 rounded-panel border border-border bg-[var(--card-bg)] p-6 shadow-card">
+      <div className="rounded-panel border-border shadow-card mb-6 border bg-[var(--card-bg)] p-6">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <div>
-            <label
-              htmlFor="search"
-              className="mb-2 block text-sm font-medium text-text"
-            >
+            <label htmlFor="search" className="text-text mb-2 block text-sm font-medium">
               Search Users
             </label>
             <input
@@ -275,22 +268,19 @@ export const UsersPage: React.FC = () => {
               placeholder="Search by name or email..."
               value={searchTerm}
               onChange={e => setSearchTerm(e.target.value)}
-              className="w-full rounded-control border border-border bg-surface px-3 py-2 text-text focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
+              className="rounded-control border-border bg-surface text-text focus:border-brand focus:ring-brand/30 w-full border px-3 py-2 focus:ring-2 focus:outline-none"
             />
           </div>
 
           <div>
-            <label
-              htmlFor="role-filter"
-              className="mb-2 block text-sm font-medium text-text"
-            >
+            <label htmlFor="role-filter" className="text-text mb-2 block text-sm font-medium">
               Filter by Role
             </label>
             <select
               id="role-filter"
               value={roleFilter}
               onChange={e => setRoleFilter(e.target.value)}
-              className="w-full rounded-control border border-border bg-surface px-3 py-2 text-text focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
+              className="rounded-control border-border bg-surface text-text focus:border-brand focus:ring-brand/30 w-full border px-3 py-2 focus:ring-2 focus:outline-none"
             >
               <option value="all">All Roles</option>
               <option value="Admin">Admin</option>
@@ -301,17 +291,14 @@ export const UsersPage: React.FC = () => {
           </div>
 
           <div>
-            <label
-              htmlFor="status-filter"
-              className="mb-2 block text-sm font-medium text-text"
-            >
+            <label htmlFor="status-filter" className="text-text mb-2 block text-sm font-medium">
               Filter by Status
             </label>
             <select
               id="status-filter"
               value={statusFilter}
               onChange={e => setStatusFilter(e.target.value)}
-              className="w-full rounded-control border border-border bg-surface px-3 py-2 text-text focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
+              className="rounded-control border-border bg-surface text-text focus:border-brand focus:ring-brand/30 w-full border px-3 py-2 focus:ring-2 focus:outline-none"
             >
               <option value="all">All Status</option>
               <option value="active">Active</option>
@@ -323,33 +310,33 @@ export const UsersPage: React.FC = () => {
       </div>
 
       {/* Users Table */}
-      <div className="overflow-hidden rounded-panel border border-border bg-[var(--card-bg)] shadow-card">
-        <div className="border-b border-border px-6 py-4">
+      <div className="rounded-panel border-border shadow-card overflow-hidden border bg-[var(--card-bg)]">
+        <div className="border-border border-b px-6 py-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-lg font-semibold text-text">Team Members</h3>
-            <span className="text-sm text-text-muted">
+            <h3 className="text-text text-lg font-semibold">Team Members</h3>
+            <span className="text-text-muted text-sm">
               {filteredUsers.length} of {users.length} users
             </span>
           </div>
         </div>
 
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-border">
+          <table className="divide-border min-w-full divide-y">
             <thead className="bg-surface-alt">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-text-muted">
+                <th className="text-text-muted px-6 py-3 text-left text-xs font-medium tracking-wider uppercase">
                   User
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-text-muted">
+                <th className="text-text-muted px-6 py-3 text-left text-xs font-medium tracking-wider uppercase">
                   Role
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-text-muted">
+                <th className="text-text-muted px-6 py-3 text-left text-xs font-medium tracking-wider uppercase">
                   Status
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-text-muted">
+                <th className="text-text-muted px-6 py-3 text-left text-xs font-medium tracking-wider uppercase">
                   Last Active
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-text-muted">
+                <th className="text-text-muted px-6 py-3 text-left text-xs font-medium tracking-wider uppercase">
                   Joined
                 </th>
                 <th className="relative px-6 py-3">
@@ -357,7 +344,7 @@ export const UsersPage: React.FC = () => {
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border bg-surface">
+            <tbody className="divide-border bg-surface divide-y">
               {filteredUsers.map(user => (
                 <UserRow
                   key={user.id}

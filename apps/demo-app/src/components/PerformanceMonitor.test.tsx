@@ -3,10 +3,46 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // Mock web-vitals module before importing component
 vi.mock('web-vitals', () => ({
-  onCLS: vi.fn((callback) => callback({ name: 'CLS', value: 0.1, delta: 0.1, entries: [], id: 'test', navigationType: 'navigate' as const })),
-  onFCP: vi.fn((callback) => callback({ name: 'FCP', value: 1200, delta: 1200, entries: [], id: 'test', navigationType: 'navigate' as const })),
-  onLCP: vi.fn((callback) => callback({ name: 'LCP', value: 2500, delta: 2500, entries: [], id: 'test', navigationType: 'navigate' as const })),
-  onTTFB: vi.fn((callback) => callback({ name: 'TTFB', value: 500, delta: 500, entries: [], id: 'test', navigationType: 'navigate' as const })),
+  onCLS: vi.fn(callback =>
+    callback({
+      name: 'CLS',
+      value: 0.1,
+      delta: 0.1,
+      entries: [],
+      id: 'test',
+      navigationType: 'navigate' as const,
+    })
+  ),
+  onFCP: vi.fn(callback =>
+    callback({
+      name: 'FCP',
+      value: 1200,
+      delta: 1200,
+      entries: [],
+      id: 'test',
+      navigationType: 'navigate' as const,
+    })
+  ),
+  onLCP: vi.fn(callback =>
+    callback({
+      name: 'LCP',
+      value: 2500,
+      delta: 2500,
+      entries: [],
+      id: 'test',
+      navigationType: 'navigate' as const,
+    })
+  ),
+  onTTFB: vi.fn(callback =>
+    callback({
+      name: 'TTFB',
+      value: 500,
+      delta: 500,
+      entries: [],
+      id: 'test',
+      navigationType: 'navigate' as const,
+    })
+  ),
 }));
 
 import { PerformanceMonitor } from './PerformanceMonitor';
@@ -22,10 +58,12 @@ describe('PerformanceMonitor', () => {
     // Set NODE_ENV to development for testing
     process.env.NODE_ENV = 'development';
     vi.clearAllMocks();
-    
+
     // Mock performance.getEntriesByType
-    global.performance.getEntriesByType = vi.fn(() => []) as unknown as Performance['getEntriesByType'];
-    
+    global.performance.getEntriesByType = vi.fn(
+      () => []
+    ) as unknown as Performance['getEntriesByType'];
+
     // Mock performance.memory
     Object.defineProperty(global.performance, 'memory', {
       writable: true,
@@ -51,16 +89,16 @@ describe('PerformanceMonitor', () => {
 
   it('displays performance metrics', () => {
     render(<PerformanceMonitor />);
-    
+
     // Performance metrics should be displayed
-    const metricsContainer = document.querySelector('[class*="performance"]') ||
-                            document.querySelector('div');
+    const metricsContainer =
+      document.querySelector('[class*="performance"]') || document.querySelector('div');
     expect(metricsContainer).toBeInTheDocument();
   });
 
   it('shows memory usage if available', () => {
     render(<PerformanceMonitor />);
-    
+
     // Memory metrics might be displayed
     const memoryText = screen.queryByText(/Memory|MB|Heap/i);
     expect(memoryText || document.querySelector('div')).toBeTruthy();
@@ -68,7 +106,7 @@ describe('PerformanceMonitor', () => {
 
   it('renders performance indicators', () => {
     render(<PerformanceMonitor />);
-    
+
     // Check for performance indicator elements
     const indicators = document.querySelectorAll('[class*="metric"], [class*="stat"]');
     expect(indicators.length).toBeGreaterThanOrEqual(0);
@@ -76,7 +114,7 @@ describe('PerformanceMonitor', () => {
 
   it('displays FPS or frame rate', () => {
     render(<PerformanceMonitor />);
-    
+
     // FPS counter might be present
     const fpsText = screen.queryByText(/FPS|Frame/i);
     expect(fpsText || document.querySelector('div')).toBeTruthy();
@@ -84,11 +122,9 @@ describe('PerformanceMonitor', () => {
 
   it('shows loading time metrics', () => {
     render(<PerformanceMonitor />);
-    
+
     // Load time metrics
     const loadingMetrics = screen.queryByText(/Load|Time|ms/i);
     expect(loadingMetrics || document.querySelector('div')).toBeTruthy();
   });
-
-
 });

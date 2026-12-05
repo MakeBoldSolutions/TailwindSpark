@@ -15,7 +15,7 @@ vi.mock('../services/weather.service', () => ({
       clouds: 60,
       weather: { id: 0, main: 'Clouds', description: 'overcast', icon: '04d' },
       timestamp: 1705330800,
-    }),
+    })
   ),
   getRecentSearches: vi.fn(() => []),
 }));

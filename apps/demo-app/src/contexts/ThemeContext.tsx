@@ -3,9 +3,9 @@ import type { ThemeId, ThemeMode, ThemePreference, ThemeProfile } from '../types
 import { applyThemeToDocument, readThemeFromDocument } from '../utils/themeBoot';
 import { getThemeProfile, getThemeProfiles } from '../utils/themeRegistry';
 import {
-    createThemePreference,
-    resolveInitialThemePreference,
-    writeThemePreference,
+  createThemePreference,
+  resolveInitialThemePreference,
+  writeThemePreference,
 } from '../utils/themeStorage';
 
 /**
@@ -42,13 +42,13 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 /**
  * Hook to access theme context.
- * 
+ *
  * Provides access to current theme state and toggle function.
  * Must be used within a ThemeProvider.
- * 
+ *
  * @returns Theme context with named theme state and runtime helpers
  * @throws Error if used outside ThemeProvider
- * 
+ *
  * @example
  * ```tsx
  * const { themeId, mode, setTheme, toggleTheme } = useTheme();
@@ -75,14 +75,14 @@ interface ThemeProviderProps {
 
 /**
  * Theme provider component.
- * 
+ *
  * Provides theme context to child components with named theme persistence,
  * legacy preference migration, and DOM synchronization through the theme boot utilities.
- * 
+ *
  * @param root0 - Component props
  * @param root0.children - Child components to wrap
  * @returns Theme provider component
- * 
+ *
  * @example
  * ```tsx
  * <ThemeProvider>

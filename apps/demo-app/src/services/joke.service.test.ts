@@ -1,14 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Joke } from '../types/joke-api';
 import {
-    addToJokeHistory,
-    deleteSavedJoke,
-    getJokeHistory,
-    getLikedJokes,
-    getRandomJoke,
-    getSavedJokes,
-    saveJoke,
-    toggleLikeJoke,
+  addToJokeHistory,
+  deleteSavedJoke,
+  getJokeHistory,
+  getLikedJokes,
+  getRandomJoke,
+  getSavedJokes,
+  saveJoke,
+  toggleLikeJoke,
 } from './joke.service';
 
 const mockJoke: Joke = {
@@ -17,7 +17,14 @@ const mockJoke: Joke = {
   joke: 'Why do programmers prefer dark mode?',
   category: 'Programming',
   safe: true,
-  flags: { nsfw: false, religious: false, political: false, racist: false, sexist: false, explicit: false },
+  flags: {
+    nsfw: false,
+    religious: false,
+    political: false,
+    racist: false,
+    sexist: false,
+    explicit: false,
+  },
 };
 
 describe('joke.service', () => {
@@ -29,9 +36,15 @@ describe('joke.service', () => {
     // Create a working localStorage mock since setup.ts replaces it with vi.fn()
     store = {};
     vi.mocked(localStorage.getItem).mockImplementation((key: string) => store[key] ?? null);
-    vi.mocked(localStorage.setItem).mockImplementation((key: string, value: string) => { store[key] = value; });
-    vi.mocked(localStorage.removeItem).mockImplementation((key: string) => { delete store[key]; });
-    vi.mocked(localStorage.clear).mockImplementation(() => { store = {}; });
+    vi.mocked(localStorage.setItem).mockImplementation((key: string, value: string) => {
+      store[key] = value;
+    });
+    vi.mocked(localStorage.removeItem).mockImplementation((key: string) => {
+      delete store[key];
+    });
+    vi.mocked(localStorage.clear).mockImplementation(() => {
+      store = {};
+    });
   });
 
   afterEach(() => {

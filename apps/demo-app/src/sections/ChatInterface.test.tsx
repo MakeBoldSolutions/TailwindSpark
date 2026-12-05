@@ -118,15 +118,18 @@ describe('ChatInterface', () => {
     expect(screen.getByLabelText('Your display name')).toBeTruthy();
   });
 
-  it.each(themeMatrix)('keeps chat interface content available under %s %s mode', (themeId, mode) => {
-    document.documentElement.dataset.theme = themeId;
-    document.documentElement.dataset.themeMode = mode;
-    document.documentElement.classList.toggle('dark', mode === 'dark');
+  it.each(themeMatrix)(
+    'keeps chat interface content available under %s %s mode',
+    (themeId, mode) => {
+      document.documentElement.dataset.theme = themeId;
+      document.documentElement.dataset.themeMode = mode;
+      document.documentElement.classList.toggle('dark', mode === 'dark');
 
-    render(<ChatInterface variant={mockVariant} onBack={vi.fn()} />);
+      render(<ChatInterface variant={mockVariant} onBack={vi.fn()} />);
 
-    expect(screen.getByText('Test Bot')).toBeTruthy();
-    expect(screen.getByLabelText('Chat message')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Send' })).toBeTruthy();
-  });
+      expect(screen.getByText('Test Bot')).toBeTruthy();
+      expect(screen.getByLabelText('Chat message')).toBeTruthy();
+      expect(screen.getByRole('button', { name: 'Send' })).toBeTruthy();
+    }
+  );
 });

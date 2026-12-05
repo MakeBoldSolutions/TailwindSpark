@@ -26,7 +26,7 @@ describe('BundleAnalyzer', () => {
 
   it('displays bundle size metrics', () => {
     render(<BundleAnalyzer />);
-    
+
     // Bundle size information
     const sizeText = screen.queryByText(/Size|KB|MB|Bundle/i);
     expect(sizeText || document.querySelector('div')).toBeTruthy();
@@ -34,7 +34,7 @@ describe('BundleAnalyzer', () => {
 
   it('shows module breakdown', () => {
     render(<BundleAnalyzer />);
-    
+
     // Module or package information
     const moduleInfo = screen.queryByText(/Module|Package|Dependencies/i);
     expect(moduleInfo || document.querySelector('div')).toBeTruthy();
@@ -42,7 +42,7 @@ describe('BundleAnalyzer', () => {
 
   it('displays bundle visualization', () => {
     render(<BundleAnalyzer />);
-    
+
     // Chart or visual representation
     const visualElements = document.querySelectorAll('svg, canvas, [class*="chart"]');
     expect(visualElements.length).toBeGreaterThanOrEqual(0);
@@ -50,7 +50,7 @@ describe('BundleAnalyzer', () => {
 
   it('shows total bundle size', () => {
     render(<BundleAnalyzer />);
-    
+
     // Total size metric
     const totalSize = screen.queryByText(/Total|Size/i);
     expect(totalSize || document.querySelector('div')).toBeTruthy();
@@ -58,7 +58,7 @@ describe('BundleAnalyzer', () => {
 
   it('displays largest modules or chunks', () => {
     render(<BundleAnalyzer />);
-    
+
     // Largest dependencies
     const moduleList = document.querySelectorAll('li, [class*="module"]');
     expect(moduleList.length).toBeGreaterThanOrEqual(0);
@@ -66,7 +66,7 @@ describe('BundleAnalyzer', () => {
 
   it('shows optimization suggestions', () => {
     render(<BundleAnalyzer />);
-    
+
     // Optimization tips
     const suggestions = screen.queryByText(/Optimize|Reduce|Suggestion/i);
     expect(suggestions || document.querySelector('div')).toBeTruthy();
@@ -74,7 +74,7 @@ describe('BundleAnalyzer', () => {
 
   it('renders performance metrics', () => {
     render(<BundleAnalyzer />);
-    
+
     // Performance indicators
     const metrics = screen.queryAllByText(/KB|MB|%/);
     expect(metrics.length).toBeGreaterThanOrEqual(0);
@@ -82,7 +82,7 @@ describe('BundleAnalyzer', () => {
 
   it('displays bundle composition', () => {
     render(<BundleAnalyzer />);
-    
+
     // Code vs dependencies breakdown
     const composition = document.querySelector('[class*="composition"], [class*="breakdown"]');
     expect(composition || document.querySelector('div')).toBeTruthy();
@@ -90,16 +90,17 @@ describe('BundleAnalyzer', () => {
 
   it('shows file size warnings', () => {
     render(<BundleAnalyzer />);
-    
+
     // Warnings for large files
-    const warnings = screen.queryByText(/Warning|Large|Excessive/i) ||
-                    document.querySelector('[class*="warning"]');
+    const warnings =
+      screen.queryByText(/Warning|Large|Excessive/i) ||
+      document.querySelector('[class*="warning"]');
     expect(warnings || document.querySelector('div')).toBeTruthy();
   });
 
   it('renders with proper layout', () => {
     render(<BundleAnalyzer />);
-    
+
     // Layout structure
     const container = document.querySelector('[class*="container"], [class*="grid"]');
     expect(container || document.querySelector('div')).toBeTruthy();
@@ -107,10 +108,11 @@ describe('BundleAnalyzer', () => {
 
   it('displays treemap or chart visualization', () => {
     render(<BundleAnalyzer />);
-    
+
     // Treemap or chart elements
-    const visualization = document.querySelector('svg, canvas') ||
-                         document.querySelector('[class*="treemap"], [class*="chart"]');
+    const visualization =
+      document.querySelector('svg, canvas') ||
+      document.querySelector('[class*="treemap"], [class*="chart"]');
     expect(visualization || document.querySelector('div')).toBeTruthy();
   });
 
@@ -124,7 +126,11 @@ describe('BundleAnalyzer', () => {
     await user.click(screen.getByRole('button', { name: /show bundle analyzer/i }));
     await user.click(screen.getByRole('button', { name: 'View Report' }));
 
-    expect(openSpy).toHaveBeenCalledWith('/reports/bundle-analysis.html', '_blank', 'noopener,noreferrer');
+    expect(openSpy).toHaveBeenCalledWith(
+      '/reports/bundle-analysis.html',
+      '_blank',
+      'noopener,noreferrer'
+    );
     expect(reportWindow.opener).toBeNull();
   });
 });

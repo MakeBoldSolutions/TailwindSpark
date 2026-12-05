@@ -1,10 +1,10 @@
 # Implementation Gaps
 
 > **TL;DR for the Product Owner**
-> *What*: Known gaps against the coding standards, carried forward from the DevSpark constitution as of migration.
-> *Why*: These were tracked as active technical debt before migration — they don't go away just because the tooling changed.
-> *Status*: Current as of migration; re-verify before treating as up to date.
-> *Decision needed*: none.
+> _What_: Known gaps against the coding standards, carried forward from the DevSpark constitution as of migration.
+> _Why_: These were tracked as active technical debt before migration — they don't go away just because the tooling changed.
+> _Status_: Current as of migration; re-verify before treating as up to date.
+> _Decision needed_: none.
 
 ## Critical gaps (must implement)
 

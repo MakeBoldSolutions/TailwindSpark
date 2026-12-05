@@ -9,9 +9,15 @@ describe('variants.service', () => {
     global.fetch = vi.fn();
     store = {};
     vi.mocked(localStorage.getItem).mockImplementation((key: string) => store[key] ?? null);
-    vi.mocked(localStorage.setItem).mockImplementation((key: string, value: string) => { store[key] = value; });
-    vi.mocked(localStorage.removeItem).mockImplementation((key: string) => { delete store[key]; });
-    vi.mocked(localStorage.clear).mockImplementation(() => { store = {}; });
+    vi.mocked(localStorage.setItem).mockImplementation((key: string, value: string) => {
+      store[key] = value;
+    });
+    vi.mocked(localStorage.removeItem).mockImplementation((key: string) => {
+      delete store[key];
+    });
+    vi.mocked(localStorage.clear).mockImplementation(() => {
+      store = {};
+    });
   });
 
   afterEach(() => {

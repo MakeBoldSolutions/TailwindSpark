@@ -13,8 +13,24 @@ const themeMatrix = [
 ] as const;
 
 const mockArticles = [
-  { id: '1', title: 'First Article', description: 'Desc', link: 'https://example.com/1', category: 'Tech', pub_date: '2025-01-15', author: 'Author' },
-  { id: '2', title: 'Second Article', description: 'Desc 2', link: 'https://example.com/2', category: 'Science', pub_date: '2025-01-10', author: 'Author' },
+  {
+    id: '1',
+    title: 'First Article',
+    description: 'Desc',
+    link: 'https://example.com/1',
+    category: 'Tech',
+    pub_date: '2025-01-15',
+    author: 'Author',
+  },
+  {
+    id: '2',
+    title: 'Second Article',
+    description: 'Desc 2',
+    link: 'https://example.com/2',
+    category: 'Science',
+    pub_date: '2025-01-10',
+    author: 'Author',
+  },
 ];
 
 vi.mock('../../hooks/useArticles', () => ({
@@ -32,7 +48,7 @@ const renderPage = () =>
       <SEOProvider>
         <ArticlesPage />
       </SEOProvider>
-    </BrowserRouter>,
+    </BrowserRouter>
   );
 
 describe('ArticlesPage', () => {
@@ -80,15 +96,18 @@ describe('ArticlesPage', () => {
     expect(results).toHaveNoViolations();
   });
 
-  it.each(themeMatrix)('keeps articles route content available under %s %s mode', (themeId, mode) => {
-    document.documentElement.dataset.theme = themeId;
-    document.documentElement.dataset.themeMode = mode;
-    document.documentElement.classList.toggle('dark', mode === 'dark');
+  it.each(themeMatrix)(
+    'keeps articles route content available under %s %s mode',
+    (themeId, mode) => {
+      document.documentElement.dataset.theme = themeId;
+      document.documentElement.dataset.themeMode = mode;
+      document.documentElement.classList.toggle('dark', mode === 'dark');
 
-    renderPage();
+      renderPage();
 
-    expect(screen.getByRole('heading', { level: 1, name: /Articles/i })).toBeInTheDocument();
-    expect(screen.getByDisplayValue('All')).toBeInTheDocument();
-    expect(screen.getByText(/Showing \d+ of \d+ article/i)).toBeInTheDocument();
-  });
+      expect(screen.getByRole('heading', { level: 1, name: /Articles/i })).toBeInTheDocument();
+      expect(screen.getByDisplayValue('All')).toBeInTheDocument();
+      expect(screen.getByText(/Showing \d+ of \d+ article/i)).toBeInTheDocument();
+    }
+  );
 });

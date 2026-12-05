@@ -1,11 +1,11 @@
 import {
-    DEFAULT_THEME_ID,
-    DEFAULT_THEME_MODE,
-    THEME_MODES,
-    THEME_STORAGE_VERSION,
-    type ThemeMode,
-    type ThemePreference,
-    type ThemePreferenceSource,
+  DEFAULT_THEME_ID,
+  DEFAULT_THEME_MODE,
+  THEME_MODES,
+  THEME_STORAGE_VERSION,
+  type ThemeMode,
+  type ThemePreference,
+  type ThemePreferenceSource,
 } from '../types/theme';
 import { getThemeProfile, resolveThemeId } from './themeRegistry';
 
@@ -19,8 +19,7 @@ export const THEME_STORAGE_KEY = 'tailwindspark:theme-preference';
  */
 export const LEGACY_THEME_STORAGE_KEY = 'theme';
 
-const isThemeMode = (value: string): value is ThemeMode =>
-  THEME_MODES.includes(value as ThemeMode);
+const isThemeMode = (value: string): value is ThemeMode => THEME_MODES.includes(value as ThemeMode);
 
 const supportsMode = (themeId: string, mode: ThemeMode): boolean =>
   getThemeProfile(resolveThemeId(themeId)).supportedModes.includes(mode);
@@ -48,8 +47,11 @@ export const createThemePreference = (
   overrides: Partial<ThemePreference> = {}
 ): ThemePreference => {
   const themeId = resolveThemeId(overrides.themeId);
-  const requestedMode = overrides.mode ?? getThemeProfile(themeId).defaultMode ?? DEFAULT_THEME_MODE;
-  const mode = supportsMode(themeId, requestedMode) ? requestedMode : getThemeProfile(themeId).defaultMode;
+  const requestedMode =
+    overrides.mode ?? getThemeProfile(themeId).defaultMode ?? DEFAULT_THEME_MODE;
+  const mode = supportsMode(themeId, requestedMode)
+    ? requestedMode
+    : getThemeProfile(themeId).defaultMode;
 
   return {
     themeId,
@@ -138,7 +140,9 @@ export const readStoredThemePreference = (): ThemePreference | null => {
  * @returns The best available theme preference for the current browser context.
  */
 export const resolveInitialThemePreference = (): ThemePreference =>
-  readStoredThemePreference() ?? migrateLegacyThemePreference() ?? getDefaultThemePreference('system');
+  readStoredThemePreference() ??
+  migrateLegacyThemePreference() ??
+  getDefaultThemePreference('system');
 
 /**
  * Persists a theme preference in localStorage.

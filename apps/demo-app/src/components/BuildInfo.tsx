@@ -17,15 +17,15 @@ interface BuildInfoProps {
 
 /**
  * Displays build version and date information.
- * 
+ *
  * Shows application build metadata with configurable display variants.
  * Useful for footer or debug information.
- * 
+ *
  * @param root0 - Component props
  * @param root0.className - Additional CSS classes
  * @param root0.variant - Display variant (full, version-only, or date-only)
  * @returns Build info display component
- * 
+ *
  * @example
  * ```tsx
  * <BuildInfo variant="full" />
@@ -68,7 +68,7 @@ export const BuildInfo: React.FC<BuildInfoProps> = ({ className = '', variant = 
 
   return (
     <div
-      className={`text-xs text-muted ${className}`}
+      className={`text-muted text-xs ${className}`}
       title={`Build version ${buildVersion}, built on ${formatDate(buildDate)}`}
     >
       {renderContent()}

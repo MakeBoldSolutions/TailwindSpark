@@ -30,24 +30,48 @@ describe('Card', () => {
   });
 
   it('applies variant classes correctly', () => {
-    const { rerender } = render(<Card variant="bordered" data-testid="card">Content</Card>);
+    const { rerender } = render(
+      <Card variant="bordered" data-testid="card">
+        Content
+      </Card>
+    );
     expect(screen.getByTestId('card')).toHaveClass('border', 'border-[color:var(--card-border)]');
 
-    rerender(<Card variant="elevated" data-testid="card">Content</Card>);
+    rerender(
+      <Card variant="elevated" data-testid="card">
+        Content
+      </Card>
+    );
     expect(screen.getByTestId('card')).toHaveClass('shadow-card');
 
-    rerender(<Card variant="default" data-testid="card">Content</Card>);
+    rerender(
+      <Card variant="default" data-testid="card">
+        Content
+      </Card>
+    );
     expect(screen.getByTestId('card')).toHaveClass('bg-[var(--card-bg)]');
   });
 
   it('applies padding classes correctly', () => {
-    const { rerender } = render(<Card padding="sm" data-testid="card">Content</Card>);
+    const { rerender } = render(
+      <Card padding="sm" data-testid="card">
+        Content
+      </Card>
+    );
     expect(screen.getByTestId('card')).toHaveClass('p-4');
 
-    rerender(<Card padding="lg" data-testid="card">Content</Card>);
+    rerender(
+      <Card padding="lg" data-testid="card">
+        Content
+      </Card>
+    );
     expect(screen.getByTestId('card')).toHaveClass('p-8');
 
-    rerender(<Card padding="none" data-testid="card">Content</Card>);
+    rerender(
+      <Card padding="none" data-testid="card">
+        Content
+      </Card>
+    );
     expect(screen.getByTestId('card')).not.toHaveClass('p-4', 'p-6', 'p-8');
   });
 
@@ -79,13 +103,21 @@ describe('Card', () => {
   });
 
   it('spreads additional props to the div element', () => {
-    render(<Card data-custom="test" aria-label="test card">Content</Card>);
+    render(
+      <Card data-custom="test" aria-label="test card">
+        Content
+      </Card>
+    );
     const card = screen.getByLabelText('test card');
     expect(card).toHaveAttribute('data-custom', 'test');
   });
 
   it('applies custom className alongside default classes', () => {
-    render(<Card className="custom-class" data-testid="card">Content</Card>);
+    render(
+      <Card className="custom-class" data-testid="card">
+        Content
+      </Card>
+    );
     const card = screen.getByTestId('card');
     expect(card).toHaveClass('custom-class', 'rounded-panel', 'bg-[var(--card-bg)]');
   });
@@ -95,7 +127,11 @@ describe('Card', () => {
     document.documentElement.dataset.themeMode = mode;
     document.documentElement.classList.toggle('dark', mode === 'dark');
 
-    render(<Card variant="elevated" data-testid="card">Theme Card</Card>);
+    render(
+      <Card variant="elevated" data-testid="card">
+        Theme Card
+      </Card>
+    );
 
     expect(screen.getByTestId('card')).toHaveClass(
       'rounded-panel',
@@ -124,7 +160,11 @@ describe('CardHeader', () => {
   });
 
   it('applies custom className', () => {
-    render(<CardHeader className="custom-header" data-testid="header">Header</CardHeader>);
+    render(
+      <CardHeader className="custom-header" data-testid="header">
+        Header
+      </CardHeader>
+    );
     expect(screen.getByTestId('header')).toHaveClass('custom-header');
   });
 });
@@ -136,7 +176,11 @@ describe('CardContent', () => {
   });
 
   it('applies custom className', () => {
-    render(<CardContent className="custom-content" data-testid="content">Content</CardContent>);
+    render(
+      <CardContent className="custom-content" data-testid="content">
+        Content
+      </CardContent>
+    );
     expect(screen.getByTestId('content')).toHaveClass('custom-content');
   });
 
@@ -154,7 +198,11 @@ describe('CardFooter', () => {
   });
 
   it('applies custom className', () => {
-    render(<CardFooter className="custom-footer" data-testid="footer">Footer</CardFooter>);
+    render(
+      <CardFooter className="custom-footer" data-testid="footer">
+        Footer
+      </CardFooter>
+    );
     expect(screen.getByTestId('footer')).toHaveClass('custom-footer');
   });
 

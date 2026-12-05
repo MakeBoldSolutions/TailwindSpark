@@ -28,7 +28,7 @@ describe('AnalyticsPage', () => {
 
   it('renders data visualization sections', () => {
     renderWithRouter(<AnalyticsPage />);
-    
+
     // Check for common analytics sections
     const analyticsElements = screen.queryAllByText(/Analytics/i);
     expect(analyticsElements.length).toBeGreaterThan(0);
@@ -36,14 +36,14 @@ describe('AnalyticsPage', () => {
 
   it('displays chart placeholders or actual charts', () => {
     const { container } = renderWithRouter(<AnalyticsPage />);
-    
+
     // Analytics page should render
     expect(container.firstChild).toBeTruthy();
   });
 
   it('shows metric cards', () => {
     renderWithRouter(<AnalyticsPage />);
-    
+
     // Look for metric-related content
     const metricsSection = document.querySelector('[class*="grid"]');
     expect(metricsSection).toBeInTheDocument();
@@ -51,14 +51,14 @@ describe('AnalyticsPage', () => {
 
   it('renders with dashboard layout', () => {
     renderWithRouter(<AnalyticsPage />);
-    
+
     // Should have navigation elements from DashboardLayout
     expect(screen.getByRole('link', { name: /Dashboard/i })).toBeInTheDocument();
   });
 
   it('displays time period selectors or filters', () => {
     renderWithRouter(<AnalyticsPage />);
-    
+
     // Common analytics page elements
     const pageContainer = document.querySelector('main') || document.querySelector('[role="main"]');
     expect(pageContainer).toBeInTheDocument();
@@ -66,7 +66,7 @@ describe('AnalyticsPage', () => {
 
   it('has proper responsive layout classes', () => {
     renderWithRouter(<AnalyticsPage />);
-    
+
     // Check for responsive grid/flex layouts
     const responsiveElements = document.querySelectorAll('[class*="grid"], [class*="flex"]');
     expect(responsiveElements.length).toBeGreaterThan(0);
@@ -74,7 +74,7 @@ describe('AnalyticsPage', () => {
 
   it('displays analytics navigation', () => {
     renderWithRouter(<AnalyticsPage />);
-    
+
     // Check for Analytics link in navigation
     const analyticsLink = screen.getByRole('link', { name: /Analytics/i });
     expect(analyticsLink).toBeInTheDocument();
@@ -82,21 +82,24 @@ describe('AnalyticsPage', () => {
 
   it('renders data tables or lists', () => {
     renderWithRouter(<AnalyticsPage />);
-    
+
     // Analytics typically includes data tables
     const mainContent = document.querySelector('main');
     expect(mainContent).toBeInTheDocument();
   });
 
-  it.each(themeMatrix)('keeps analytics route content available under %s %s mode', (themeId, mode) => {
-    document.documentElement.dataset.theme = themeId;
-    document.documentElement.dataset.themeMode = mode;
-    document.documentElement.classList.toggle('dark', mode === 'dark');
+  it.each(themeMatrix)(
+    'keeps analytics route content available under %s %s mode',
+    (themeId, mode) => {
+      document.documentElement.dataset.theme = themeId;
+      document.documentElement.dataset.themeMode = mode;
+      document.documentElement.classList.toggle('dark', mode === 'dark');
 
-    renderWithRouter(<AnalyticsPage />);
+      renderWithRouter(<AnalyticsPage />);
 
-    expect(screen.getByRole('link', { name: /Analytics/i })).toBeInTheDocument();
-    expect(screen.getAllByText(/Analytics/i).length).toBeGreaterThan(0);
-    expect(document.querySelector('main')).toBeInTheDocument();
-  });
+      expect(screen.getByRole('link', { name: /Analytics/i })).toBeInTheDocument();
+      expect(screen.getAllByText(/Analytics/i).length).toBeGreaterThan(0);
+      expect(document.querySelector('main')).toBeInTheDocument();
+    }
+  );
 });

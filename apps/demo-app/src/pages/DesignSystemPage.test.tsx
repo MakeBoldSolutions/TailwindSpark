@@ -29,7 +29,7 @@ describe('DesignSystemPage', () => {
 
   it('shows component showcases', () => {
     renderWithRouter(<DesignSystemShowcase />);
-    
+
     // Design system pages showcase components
     const showcaseSections = document.querySelectorAll('section');
     expect(showcaseSections.length).toBeGreaterThan(0);
@@ -65,15 +65,17 @@ describe('DesignSystemPage', () => {
 
   it('displays color palette or design tokens', () => {
     renderWithRouter(<DesignSystemShowcase />);
-    
+
     // Design systems show color palettes - just check sections exist
-    const sections = document.querySelectorAll('section, div[class*="color"], div[class*="palette"]');
+    const sections = document.querySelectorAll(
+      'section, div[class*="color"], div[class*="palette"]'
+    );
     expect(sections.length).toBeGreaterThan(0);
   });
 
   it('shows typography examples', () => {
     renderWithRouter(<DesignSystemShowcase />);
-    
+
     // Check for headings which indicate typography examples
     const headings = screen.getAllByRole('heading');
     expect(headings.length).toBeGreaterThan(0);
@@ -81,7 +83,7 @@ describe('DesignSystemPage', () => {
 
   it('has navigation between component sections', () => {
     renderWithRouter(<DesignSystemShowcase />);
-    
+
     // Should have navigation or links
     const links = screen.getAllByRole('link');
     expect(links.length).toBeGreaterThan(0);
@@ -89,7 +91,7 @@ describe('DesignSystemPage', () => {
 
   it('renders with proper layout structure', () => {
     renderWithRouter(<DesignSystemShowcase />);
-    
+
     // Proper page structure - check for any container element
     const container = document.querySelector('main, div, section');
     expect(container).toBeTruthy();
@@ -97,21 +99,26 @@ describe('DesignSystemPage', () => {
 
   it('displays component variants', () => {
     renderWithRouter(<DesignSystemShowcase />);
-    
+
     // Showcases should display component variants
     const buttons = screen.getAllByRole('button');
     expect(buttons.length).toBeGreaterThan(0);
   });
 
-  it.each(themeMatrix)('keeps design system route content available under %s %s mode', (themeId, mode) => {
-    document.documentElement.dataset.theme = themeId;
-    document.documentElement.dataset.themeMode = mode;
-    document.documentElement.classList.toggle('dark', mode === 'dark');
+  it.each(themeMatrix)(
+    'keeps design system route content available under %s %s mode',
+    (themeId, mode) => {
+      document.documentElement.dataset.theme = themeId;
+      document.documentElement.dataset.themeMode = mode;
+      document.documentElement.classList.toggle('dark', mode === 'dark');
 
-    renderWithRouter(<DesignSystemShowcase />);
+      renderWithRouter(<DesignSystemShowcase />);
 
-    expect(screen.getByRole('heading', { level: 1, name: /TailwindSpark Component Library/i })).toBeInTheDocument();
-    expect(screen.getAllByRole('button').length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/Button/i).length).toBeGreaterThan(0);
-  });
+      expect(
+        screen.getByRole('heading', { level: 1, name: /TailwindSpark Component Library/i })
+      ).toBeInTheDocument();
+      expect(screen.getAllByRole('button').length).toBeGreaterThan(0);
+      expect(screen.getAllByText(/Button/i).length).toBeGreaterThan(0);
+    }
+  );
 });

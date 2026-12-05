@@ -53,10 +53,9 @@ describe('EcommerceLayout', () => {
         <div>Content</div>
       </EcommerceLayout>
     );
-    
+
     // Header should be present
-    const header = document.querySelector('header') ||
-                  document.querySelector('nav');
+    const header = document.querySelector('header') || document.querySelector('nav');
     expect(header).toBeInTheDocument();
   });
 
@@ -71,12 +70,10 @@ describe('EcommerceLayout', () => {
         <div>Content</div>
       </EcommerceLayout>
     );
-    
+
     // Cart button with SVG icon
     const cartButtons = screen.getAllByRole('button');
-    const hasCartButton = cartButtons.some(button => 
-      button.querySelector('svg') !== null
-    );
+    const hasCartButton = cartButtons.some(button => button.querySelector('svg') !== null);
     expect(hasCartButton).toBeTruthy();
   });
 
@@ -91,7 +88,7 @@ describe('EcommerceLayout', () => {
         <div>Content</div>
       </EcommerceLayout>
     );
-    
+
     // Category navigation
     const nav = screen.getAllByRole('link');
     expect(nav.length).toBeGreaterThan(0);
@@ -108,10 +105,10 @@ describe('EcommerceLayout', () => {
         <div>Content</div>
       </EcommerceLayout>
     );
-    
+
     // Search input or button
-    const search = screen.queryByPlaceholderText(/Search/i) ||
-                  screen.queryByRole('button', { name: /search/i });
+    const search =
+      screen.queryByPlaceholderText(/Search/i) || screen.queryByRole('button', { name: /search/i });
     expect(search).toBeTruthy();
   });
 
@@ -126,7 +123,7 @@ describe('EcommerceLayout', () => {
         <div>Content</div>
       </EcommerceLayout>
     );
-    
+
     // Layout renders main container (no footer in current implementation)
     const mainContainer = document.querySelector('.min-h-screen');
     expect(mainContainer).toBeTruthy();
@@ -143,10 +140,10 @@ describe('EcommerceLayout', () => {
         <div>Content</div>
       </EcommerceLayout>
     );
-    
+
     // Logo or brand name
-    const logo = document.querySelector('[data-testid="logo"]') ||
-                screen.queryByText(/TailwindSpark/i);
+    const logo =
+      document.querySelector('[data-testid="logo"]') || screen.queryByText(/TailwindSpark/i);
     expect(logo).toBeTruthy();
   });
 
@@ -161,7 +158,7 @@ describe('EcommerceLayout', () => {
         <div>Content</div>
       </EcommerceLayout>
     );
-    
+
     // Account button with title attribute
     const accountButton = document.querySelector('[title*="Account"]');
     expect(accountButton).toBeTruthy();
@@ -178,7 +175,7 @@ describe('EcommerceLayout', () => {
         <div>Content</div>
       </EcommerceLayout>
     );
-    
+
     // Responsive classes
     const responsiveElements = document.querySelectorAll('[class*="md:"], [class*="lg:"]');
     expect(responsiveElements.length).toBeGreaterThan(0);
@@ -195,10 +192,9 @@ describe('EcommerceLayout', () => {
         <div>Main Content</div>
       </EcommerceLayout>
     );
-    
+
     // Main content wrapper
-    const main = document.querySelector('main') ||
-                document.querySelector('[role="main"]');
+    const main = document.querySelector('main') || document.querySelector('[role="main"]');
     expect(main).toBeTruthy();
   });
 });

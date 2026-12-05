@@ -3,7 +3,7 @@ import * as React from 'react';
 
 /**
  * Input component properties.
- * 
+ *
  * Extends standard HTML input attributes with label, error handling, and icon support.
  */
 export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
@@ -29,10 +29,10 @@ const inputVariants = {
 
 /**
  * Accessible text input component with label, error states, and icon support.
- * 
+ *
  * Provides consistent styling, error handling, and helper text display.
  * Supports left and right icons for enhanced UX. Automatically generates IDs for accessibility.
- * 
+ *
  * @example
  * ```tsx
  * <Input
@@ -57,10 +57,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="space-y-2">
         {label && (
-          <label
-            htmlFor={inputId}
-            className="text-text block text-sm font-medium"
-          >
+          <label htmlFor={inputId} className="text-text block text-sm font-medium">
             {label}
           </label>
         )}
@@ -76,8 +73,8 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             aria-invalid={!!error}
             aria-describedby={hasDescription ? descriptionId : undefined}
             className={clsx(
-              'text-text block w-full rounded-control border bg-[var(--field-bg)] px-3 py-2 placeholder-text-muted',
-              'transition-colors focus:outline-none focus:ring-2 focus:ring-offset-0',
+              'text-text rounded-control placeholder-text-muted block w-full border bg-[var(--field-bg)] px-3 py-2',
+              'transition-colors focus:ring-2 focus:ring-offset-0 focus:outline-none',
               'disabled:bg-surface-alt disabled:text-text-muted disabled:cursor-not-allowed',
               inputVariants[actualVariant],
               leftIcon && 'pl-10',
@@ -98,9 +95,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             role={error ? 'alert' : undefined}
             className={clsx(
               'text-sm',
-              error
-                ? 'text-error-600 dark:text-error-400'
-                : 'text-text-muted'
+              error ? 'text-error-600 dark:text-error-400' : 'text-text-muted'
             )}
           >
             {error || helperText}
@@ -115,7 +110,7 @@ Input.displayName = 'Input';
 
 /**
  * Textarea component properties.
- * 
+ *
  * Extends standard HTML textarea attributes with label and error handling.
  */
 export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
@@ -131,10 +126,10 @@ export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextArea
 
 /**
  * Accessible multi-line text input component with label and error states.
- * 
+ *
  * Provides vertically resizable text area with consistent styling and error handling.
  * Automatically generates IDs for accessibility.
- * 
+ *
  * @example
  * ```tsx
  * <Textarea
@@ -156,10 +151,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     return (
       <div className="space-y-2">
         {label && (
-          <label
-            htmlFor={textareaId}
-            className="text-text block text-sm font-medium"
-          >
+          <label htmlFor={textareaId} className="text-text block text-sm font-medium">
             {label}
           </label>
         )}
@@ -169,8 +161,8 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           aria-invalid={!!error}
           aria-describedby={hasDescription ? descriptionId : undefined}
           className={clsx(
-            'text-text block w-full rounded-control border bg-[var(--field-bg)] px-3 py-2 placeholder-text-muted',
-            'resize-vertical transition-colors focus:outline-none focus:ring-2 focus:ring-offset-0',
+            'text-text rounded-control placeholder-text-muted block w-full border bg-[var(--field-bg)] px-3 py-2',
+            'resize-vertical transition-colors focus:ring-2 focus:ring-offset-0 focus:outline-none',
             'disabled:bg-surface-alt disabled:text-text-muted disabled:cursor-not-allowed',
             inputVariants[actualVariant],
             className
@@ -183,9 +175,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
             role={error ? 'alert' : undefined}
             className={clsx(
               'text-sm',
-              error
-                ? 'text-error-600 dark:text-error-400'
-                : 'text-text-muted'
+              error ? 'text-error-600 dark:text-error-400' : 'text-text-muted'
             )}
           >
             {error || helperText}
@@ -200,7 +190,7 @@ Textarea.displayName = 'Textarea';
 
 /**
  * Select dropdown component properties.
- * 
+ *
  * Extends standard HTML select attributes with label, error handling, and options.
  */
 export interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
@@ -218,10 +208,10 @@ export interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElemen
 
 /**
  * Accessible select dropdown component with label and error states.
- * 
+ *
  * Renders a native select element with options from an array of value/label pairs.
  * Provides consistent styling and error handling. Automatically generates IDs for accessibility.
- * 
+ *
  * @example
  * ```tsx
  * <Select
@@ -245,10 +235,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
     return (
       <div className="space-y-2">
         {label && (
-          <label
-            htmlFor={selectId}
-            className="text-text block text-sm font-medium"
-          >
+          <label htmlFor={selectId} className="text-text block text-sm font-medium">
             {label}
           </label>
         )}
@@ -258,8 +245,8 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
           aria-invalid={!!error}
           aria-describedby={hasDescription ? descriptionId : undefined}
           className={clsx(
-            'text-text block w-full rounded-control border bg-[var(--field-bg)] px-3 py-2',
-            'transition-colors focus:outline-none focus:ring-2 focus:ring-offset-0',
+            'text-text rounded-control block w-full border bg-[var(--field-bg)] px-3 py-2',
+            'transition-colors focus:ring-2 focus:ring-offset-0 focus:outline-none',
             'disabled:bg-surface-alt disabled:text-text-muted disabled:cursor-not-allowed',
             inputVariants[actualVariant],
             className
@@ -278,9 +265,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
             role={error ? 'alert' : undefined}
             className={clsx(
               'text-sm',
-              error
-                ? 'text-error-600 dark:text-error-400'
-                : 'text-text-muted'
+              error ? 'text-error-600 dark:text-error-400' : 'text-text-muted'
             )}
           >
             {error || helperText}
@@ -295,7 +280,7 @@ Select.displayName = 'Select';
 
 /**
  * Checkbox component properties.
- * 
+ *
  * Extends standard HTML input attributes (excludes type) with label and error handling.
  */
 export interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type'> {
@@ -309,10 +294,10 @@ export interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputE
 
 /**
  * Accessible checkbox component with label and error states.
- * 
+ *
  * Provides consistent styling for checkbox inputs with optional label and helper text.
  * Automatically generates IDs for proper label association.
- * 
+ *
  * @example
  * ```tsx
  * <Checkbox
@@ -340,17 +325,14 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
             aria-invalid={!!error}
             aria-describedby={hasDescription ? descriptionId : undefined}
             className={clsx(
-              'h-4 w-4 rounded border-[color:var(--field-border-strong)] text-brand focus:ring-brand focus:ring-offset-0',
+              'text-brand focus:ring-brand h-4 w-4 rounded border-[color:var(--field-border-strong)] focus:ring-offset-0',
               'disabled:cursor-not-allowed disabled:opacity-50',
               className
             )}
             {...props}
           />
           {label && (
-            <label
-              htmlFor={checkboxId}
-              className="text-text ml-2 block text-sm"
-            >
+            <label htmlFor={checkboxId} className="text-text ml-2 block text-sm">
               {label}
             </label>
           )}
@@ -361,9 +343,7 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
             role={error ? 'alert' : undefined}
             className={clsx(
               'text-sm',
-              error
-                ? 'text-error-600 dark:text-error-400'
-                : 'text-text-muted'
+              error ? 'text-error-600 dark:text-error-400' : 'text-text-muted'
             )}
           >
             {error || helperText}
@@ -378,7 +358,7 @@ Checkbox.displayName = 'Checkbox';
 
 /**
  * Radio button component properties.
- * 
+ *
  * Extends standard HTML input attributes (excludes type) with label support.
  */
 export interface RadioProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type'> {
@@ -388,10 +368,10 @@ export interface RadioProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
 
 /**
  * Accessible radio button component with label.
- * 
+ *
  * Provides consistent styling for radio button inputs as part of a radio group.
  * Automatically generates IDs for proper label association.
- * 
+ *
  * @example
  * ```tsx
  * <div>
@@ -412,17 +392,14 @@ export const Radio = React.forwardRef<HTMLInputElement, RadioProps>(
           id={radioId}
           type="radio"
           className={clsx(
-            'h-4 w-4 border-[color:var(--field-border-strong)] text-brand focus:ring-brand focus:ring-offset-0',
+            'text-brand focus:ring-brand h-4 w-4 border-[color:var(--field-border-strong)] focus:ring-offset-0',
             'disabled:cursor-not-allowed disabled:opacity-50',
             className
           )}
           {...props}
         />
         {label && (
-          <label
-            htmlFor={radioId}
-            className="text-text ml-2 block text-sm"
-          >
+          <label htmlFor={radioId} className="text-text ml-2 block text-sm">
             {label}
           </label>
         )}

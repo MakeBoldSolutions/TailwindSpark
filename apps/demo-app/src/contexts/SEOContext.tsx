@@ -49,7 +49,7 @@ interface SEOProviderProps {
  * @param props.children - Descendant elements that consume SEO state
  * @returns SEO provider wrapper
  */
-export const SEOProvider: React.FC<SEOProviderProps> = (props) => {
+export const SEOProvider: React.FC<SEOProviderProps> = props => {
   const { children } = props;
   const [seo, setSEOState] = useState<SEOData>(defaultSEO);
 
@@ -62,7 +62,9 @@ export const SEOProvider: React.FC<SEOProviderProps> = (props) => {
 
     const setMeta = (name: string, content: string | undefined) => {
       if (!content) return;
-      let el = document.querySelector(`meta[name="${name}"]`) || document.querySelector(`meta[property="${name}"]`);
+      let el =
+        document.querySelector(`meta[name="${name}"]`) ||
+        document.querySelector(`meta[property="${name}"]`);
       if (!el) {
         el = document.createElement('meta');
         if (name.startsWith('og:')) {
@@ -108,9 +110,5 @@ export const SEOProvider: React.FC<SEOProviderProps> = (props) => {
     }
   }, [seo]);
 
-  return (
-    <SEOContext.Provider value={{ seo, setSEO }}>
-      {children}
-    </SEOContext.Provider>
-  );
+  return <SEOContext.Provider value={{ seo, setSEO }}>{children}</SEOContext.Provider>;
 };

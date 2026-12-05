@@ -56,14 +56,17 @@ TailwindSpark/
 ## 📚 Documentation
 
 **Getting Started**
+
 - [Setup & Development Guide](./.knowledge/guides/GETTING_STARTED.md)
 - [Architecture Overview](./.knowledge/guides/ARCHITECTURE.md)
 - [Testing Standards](./.knowledge/guides/TESTING.md)
 
 **Project Governance**
+
 - [Constitution](./.knowledge/governance/constitution.md) - Formal coding standards and principles
 
 **Resources**
+
 - [Deployment Guide](./.knowledge/guides/DEPLOYMENT.md)
 - [Branding Guidelines](./.knowledge/guides/BRANDING.md)
 - [Changelog](./.knowledge/guides/CHANGELOG.md)

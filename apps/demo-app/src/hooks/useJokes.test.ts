@@ -8,7 +8,14 @@ const mockJoke = {
   joke: 'Why do programmers prefer dark mode?',
   category: 'Programming',
   safe: true,
-  flags: { nsfw: false, religious: false, political: false, racist: false, sexist: false, explicit: false },
+  flags: {
+    nsfw: false,
+    religious: false,
+    political: false,
+    racist: false,
+    sexist: false,
+    explicit: false,
+  },
 };
 
 vi.mock('../services/joke.service', () => ({

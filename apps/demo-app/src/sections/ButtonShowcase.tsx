@@ -4,12 +4,12 @@ import React from 'react';
 
 /**
  * Button component showcase section.
- * 
+ *
  * Demonstrates button variants, sizes, states, and icon usage with
  * interactive examples and code snippets.
- * 
+ *
  * @returns Button showcase section component
- * 
+ *
  * @example
  * ```tsx
  * <ButtonShowcase />
@@ -27,9 +27,7 @@ export const ButtonShowcase: React.FC = () => {
   return (
     <section className="space-y-8">
       <div>
-        <h2 className="text-text mb-4 text-2xl font-bold">
-          Button Components
-        </h2>
+        <h2 className="text-text mb-4 text-2xl font-bold">Button Components</h2>
         <p className="text-text-muted mb-6">
           Interactive buttons with multiple variants, sizes, and states.
         </p>
@@ -37,9 +35,7 @@ export const ButtonShowcase: React.FC = () => {
 
       {/* Variants */}
       <div className="space-y-4">
-        <h3 className="text-text text-lg font-semibold">
-          Variants
-        </h3>
+        <h3 className="text-text text-lg font-semibold">Variants</h3>
         <div className="flex flex-wrap gap-3">
           <Button variant="primary">Primary</Button>
           <Button variant="secondary">Secondary</Button>
@@ -63,9 +59,7 @@ export const ButtonShowcase: React.FC = () => {
 
       {/* With Icons */}
       <div className="space-y-4">
-        <h3 className="text-text text-lg font-semibold">
-          With Icons
-        </h3>
+        <h3 className="text-text text-lg font-semibold">With Icons</h3>
         <div className="flex flex-wrap gap-3">
           <Button leftIcon={<Download size={16} />}>Download</Button>
           <Button variant="secondary" rightIcon={<Star size={16} />}>
@@ -91,9 +85,7 @@ export const ButtonShowcase: React.FC = () => {
 
       {/* Responsive Grid */}
       <div className="space-y-4">
-        <h3 className="text-text text-lg font-semibold">
-          Responsive Layout
-        </h3>
+        <h3 className="text-text text-lg font-semibold">Responsive Layout</h3>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <Button variant="primary">Button 1</Button>
           <Button variant="secondary">Button 2</Button>

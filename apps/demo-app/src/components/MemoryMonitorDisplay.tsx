@@ -68,12 +68,12 @@ interface MemoryMetrics {
 
 /**
  * Development-only memory monitor with leak detection.
- * 
+ *
  * Displays real-time memory usage, peak usage, growth rate, and potential
  * memory leaks. Only renders in development mode when memory API is available.
- * 
+ *
  * @returns Memory monitor display component
- * 
+ *
  * @example
  * ```tsx
  * <MemoryMonitorDisplay />
@@ -110,7 +110,7 @@ export const MemoryMonitorDisplay: React.FC = () => {
 
   if (!isSupported) {
     return (
-      <div className="fixed bottom-4 right-4 bg-data-viz-3/10 text-data-viz-3 p-2 rounded text-xs">
+      <div className="bg-data-viz-3/10 text-data-viz-3 fixed right-4 bottom-4 rounded p-2 text-xs">
         Memory monitoring not supported
       </div>
     );
@@ -120,7 +120,7 @@ export const MemoryMonitorDisplay: React.FC = () => {
     return (
       <button
         onClick={() => setIsVisible(true)}
-        className="fixed bottom-4 right-4 bg-brand text-white p-2 rounded text-xs hover:bg-brand-hover transition-colors"
+        className="bg-brand hover:bg-brand-hover fixed right-4 bottom-4 rounded p-2 text-xs text-white transition-colors"
         aria-label="Show memory monitor"
       >
         Memory
@@ -130,7 +130,7 @@ export const MemoryMonitorDisplay: React.FC = () => {
 
   if (!metrics) {
     return (
-      <div className="fixed bottom-4 right-4 bg-surface-alt text-text p-2 rounded text-xs">
+      <div className="bg-surface-alt text-text fixed right-4 bottom-4 rounded p-2 text-xs">
         Loading memory data...
       </div>
     );
@@ -151,7 +151,7 @@ export const MemoryMonitorDisplay: React.FC = () => {
 
   const getMemoryStatus = (): { color: string; status: string } => {
     const usagePercent = (metrics.current.usedJSHeapSize / metrics.current.jsHeapSizeLimit) * 100;
-    
+
     if (usagePercent > 80) return { color: 'text-destructive', status: 'High' };
     if (usagePercent > 60) return { color: 'text-data-viz-3', status: 'Medium' };
     return { color: 'text-data-viz-2', status: 'Low' };
@@ -161,9 +161,9 @@ export const MemoryMonitorDisplay: React.FC = () => {
   const usagePercent = (metrics.current.usedJSHeapSize / metrics.current.jsHeapSizeLimit) * 100;
 
   return (
-    <div className="fixed bottom-4 right-4 bg-surface shadow-lg rounded-lg p-4 text-xs max-w-sm z-50 border border-border">
-      <div className="flex justify-between items-center mb-2">
-        <h3 className="font-semibold text-text">Memory Monitor</h3>
+    <div className="bg-surface border-border fixed right-4 bottom-4 z-50 max-w-sm rounded-lg border p-4 text-xs shadow-lg">
+      <div className="mb-2 flex items-center justify-between">
+        <h3 className="text-text font-semibold">Memory Monitor</h3>
         <button
           onClick={() => setIsVisible(false)}
           className="text-text-muted hover:text-text"
@@ -177,18 +177,25 @@ export const MemoryMonitorDisplay: React.FC = () => {
         <div>
           <div className="flex justify-between">
             <span>Usage:</span>
-            <span className={color}>{formatBytes(metrics.current.usedJSHeapSize)} ({status})</span>
+            <span className={color}>
+              {formatBytes(metrics.current.usedJSHeapSize)} ({status})
+            </span>
           </div>
-          <div className="w-full bg-surface-hover rounded-full h-1 mt-1">
-            <div 
+          <div className="bg-surface-hover mt-1 h-1 w-full rounded-full">
+            <div
               className={`h-1 rounded-full transition-all duration-300 ${
-                usagePercent > 80 ? 'bg-destructive' : 
-                usagePercent > 60 ? 'bg-data-viz-3' : 'bg-data-viz-2'
+                usagePercent > 80
+                  ? 'bg-destructive'
+                  : usagePercent > 60
+                    ? 'bg-data-viz-3'
+                    : 'bg-data-viz-2'
               }`}
               data-width={Math.min(usagePercent, 100)}
-              style={{
-                width: `${Math.min(usagePercent, 100)}%`
-              } as React.CSSProperties}
+              style={
+                {
+                  width: `${Math.min(usagePercent, 100)}%`,
+                } as React.CSSProperties
+              }
             />
           </div>
         </div>
@@ -231,10 +238,10 @@ export const MemoryMonitorDisplay: React.FC = () => {
           </div>
         )}
 
-        <div className="border-t pt-2 flex space-x-2">
+        <div className="flex space-x-2 border-t pt-2">
           <button
             onClick={() => memoryMonitor.clearData()}
-            className="text-xs text-brand hover:text-brand-hover"
+            className="text-brand hover:text-brand-hover text-xs"
           >
             Clear Data
           </button>
@@ -242,7 +249,7 @@ export const MemoryMonitorDisplay: React.FC = () => {
             onClick={() => {
               console.warn(memoryMonitor.generateReport());
             }}
-            className="text-xs text-brand hover:text-brand-hover"
+            className="text-brand hover:text-brand-hover text-xs"
           >
             Log Report
           </button>

@@ -3,8 +3,24 @@ import { describe, expect, it, vi } from 'vitest';
 import { useProjects } from './useProjects';
 
 const mockProjects = [
-  { id: 1, name: 'Project A', description: 'Desc A', image_url: '', project_url: '', status: 'Active' as const, technologies: [] },
-  { id: 2, name: 'Project B', description: 'Desc B', image_url: '', project_url: '', status: 'Completed' as const, technologies: [] },
+  {
+    id: 1,
+    name: 'Project A',
+    description: 'Desc A',
+    image_url: '',
+    project_url: '',
+    status: 'Active' as const,
+    technologies: [],
+  },
+  {
+    id: 2,
+    name: 'Project B',
+    description: 'Desc B',
+    image_url: '',
+    project_url: '',
+    status: 'Completed' as const,
+    technologies: [],
+  },
 ];
 
 vi.mock('../services/projects.service', () => ({

@@ -32,23 +32,19 @@ interface MetricCardProps {
 }
 
 const MetricCard: React.FC<MetricCardProps> = ({ title, value, change, trend, icon, color }) => (
-  <div className="rounded-panel border border-border bg-[var(--card-bg)] p-6 shadow-card transition-all duration-200 hover:shadow-lg">
+  <div className="rounded-panel border-border shadow-card border bg-[var(--card-bg)] p-6 transition-all duration-200 hover:shadow-lg">
     <div className="mb-4 flex items-center justify-between">
       <div
         className={`h-12 w-12 ${color} flex items-center justify-center rounded-lg text-xl text-white`}
       >
         {icon}
       </div>
-      <span
-        className={`text-sm font-medium ${
-          trend === 'up' ? 'text-success' : 'text-error'
-        }`}
-      >
+      <span className={`text-sm font-medium ${trend === 'up' ? 'text-success' : 'text-error'}`}>
         {change}
       </span>
     </div>
-    <h3 className="mb-1 text-sm font-medium text-text-muted">{title}</h3>
-    <p className="text-2xl font-bold text-text">{value}</p>
+    <h3 className="text-text-muted mb-1 text-sm font-medium">{title}</h3>
+    <p className="text-text text-2xl font-bold">{value}</p>
   </div>
 );
 
@@ -58,19 +54,19 @@ const TrafficSourceItem: React.FC<{
   percentage: number;
   color: string;
 }> = ({ source, visitors, percentage, color }) => (
-  <div className="flex items-center justify-between rounded-panel p-4 transition-colors hover:bg-surface-alt">
+  <div className="rounded-panel hover:bg-surface-alt flex items-center justify-between p-4 transition-colors">
     <div className="flex items-center gap-3">
       <div className={`h-3 w-3 rounded-full ${color}`}></div>
       <div>
-        <p className="text-sm font-medium text-text">{source}</p>
-        <p className="text-xs text-text-muted">{visitors} visitors</p>
+        <p className="text-text text-sm font-medium">{source}</p>
+        <p className="text-text-muted text-xs">{visitors} visitors</p>
       </div>
     </div>
     <div className="text-right">
-      <p className="text-sm font-medium text-text">{percentage}%</p>
-      <div className="relative mt-1 h-2 w-16 rounded-full bg-surface-alt">
+      <p className="text-text text-sm font-medium">{percentage}%</p>
+      <div className="bg-surface-alt relative mt-1 h-2 w-16 rounded-full">
         <div
-          className={`h-full ${color} absolute left-0 top-0 rounded-full`}
+          className={`h-full ${color} absolute top-0 left-0 rounded-full`}
           data-width={`${percentage}%`}
         ></div>
       </div>
@@ -80,12 +76,12 @@ const TrafficSourceItem: React.FC<{
 
 /**
  * Analytics page with metrics, charts, and traffic data.
- * 
+ *
  * Comprehensive analytics dashboard displaying page views, visitors, bounce rate,
  * traffic sources, and conversion metrics with interactive visualizations.
- * 
+ *
  * @returns Analytics page component
- * 
+ *
  * @example
  * ```tsx
  * <AnalyticsPage />
@@ -153,7 +149,7 @@ export const AnalyticsPage: React.FC = () => {
         <select
           value={timeRange}
           onChange={e => setTimeRange(e.target.value)}
-          className="rounded-control border border-border bg-surface px-3 py-2 text-sm text-text focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
+          className="rounded-control border-border bg-surface text-text focus:border-brand focus:ring-brand/30 border px-3 py-2 text-sm focus:ring-2 focus:outline-none"
           aria-label="Select time range"
           title="Select time range"
         >
@@ -182,18 +178,16 @@ export const AnalyticsPage: React.FC = () => {
       {/* Charts and Data */}
       <div className="mb-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Traffic Trend Chart */}
-        <div className="rounded-panel border border-border bg-[var(--card-bg)] p-6 shadow-card lg:col-span-2">
+        <div className="rounded-panel border-border shadow-card border bg-[var(--card-bg)] p-6 lg:col-span-2">
           <div className="mb-6 flex items-center justify-between">
-            <h3 className="text-lg font-semibold text-text">
-              Traffic Trend
-            </h3>
+            <h3 className="text-text text-lg font-semibold">Traffic Trend</h3>
             <div className="flex items-center gap-4 text-sm">
               <div className="flex items-center gap-2">
-                <span className="h-3 w-3 rounded-full bg-data-viz-1"></span>
+                <span className="bg-data-viz-1 h-3 w-3 rounded-full"></span>
                 <span className="text-muted">Page Views</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="h-3 w-3 rounded-full bg-data-viz-2"></span>
+                <span className="bg-data-viz-2 h-3 w-3 rounded-full"></span>
                 <span className="text-muted">Unique Visitors</span>
               </div>
             </div>
@@ -216,15 +210,15 @@ export const AnalyticsPage: React.FC = () => {
             ].map((bar, index) => (
               <div key={index} className="flex flex-1 items-end gap-1">
                 <div
-                  className={`w-full rounded-t-sm bg-data-viz-1 ${bar.views} transition-all duration-300 hover:bg-brand-hover`}
+                  className={`bg-data-viz-1 w-full rounded-t-sm ${bar.views} hover:bg-brand-hover transition-all duration-300`}
                 ></div>
                 <div
-                  className={`w-full rounded-t-sm bg-data-viz-2 ${bar.visitors} transition-all duration-300 hover:bg-success-700`}
+                  className={`bg-data-viz-2 w-full rounded-t-sm ${bar.visitors} hover:bg-success-700 transition-all duration-300`}
                 ></div>
               </div>
             ))}
           </div>
-          <div className="mt-4 flex justify-between text-xs text-muted">
+          <div className="text-muted mt-4 flex justify-between text-xs">
             <span>Mon</span>
             <span>Tue</span>
             <span>Wed</span>
@@ -236,26 +230,26 @@ export const AnalyticsPage: React.FC = () => {
         </div>
 
         {/* Real-time Stats */}
-        <div className="rounded-panel border border-border bg-[var(--card-bg)] p-6 shadow-card">
-          <h3 className="mb-4 text-lg font-semibold text-text">Real-time</h3>
+        <div className="rounded-panel border-border shadow-card border bg-[var(--card-bg)] p-6">
+          <h3 className="text-text mb-4 text-lg font-semibold">Real-time</h3>
           <div className="space-y-4">
             <div className="text-center">
-              <div className="mb-1 text-3xl font-bold text-success">847</div>
-              <div className="text-sm text-muted">Active Users</div>
+              <div className="text-success mb-1 text-3xl font-bold">847</div>
+              <div className="text-muted text-sm">Active Users</div>
             </div>
-            <div className="border-t border-border pt-4">
+            <div className="border-border border-t pt-4">
               <div className="space-y-3">
                 <div className="flex justify-between text-sm">
                   <span className="text-muted">Top Active Page</span>
-                  <span className="font-medium text-text">/dashboard</span>
+                  <span className="text-text font-medium">/dashboard</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted">Active Sessions</span>
-                  <span className="font-medium text-text">1,234</span>
+                  <span className="text-text font-medium">1,234</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted">Page Views/min</span>
-                  <span className="font-medium text-text">156</span>
+                  <span className="text-text font-medium">156</span>
                 </div>
               </div>
             </div>
@@ -266,10 +260,8 @@ export const AnalyticsPage: React.FC = () => {
       {/* Traffic Sources and Top Pages */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Traffic Sources */}
-        <div className="rounded-panel border border-border bg-[var(--card-bg)] p-6 shadow-card">
-          <h3 className="mb-4 text-lg font-semibold text-text">
-            Traffic Sources
-          </h3>
+        <div className="rounded-panel border-border shadow-card border bg-[var(--card-bg)] p-6">
+          <h3 className="text-text mb-4 text-lg font-semibold">Traffic Sources</h3>
           <div className="space-y-2">
             {trafficSources.map((source, index) => (
               <TrafficSourceItem
@@ -284,43 +276,34 @@ export const AnalyticsPage: React.FC = () => {
         </div>
 
         {/* Top Pages */}
-        <div className="overflow-hidden rounded-panel border border-border bg-[var(--card-bg)] shadow-card">
-          <div className="border-b border-border px-6 py-4">
-            <h3 className="text-lg font-semibold text-text">Top Pages</h3>
+        <div className="rounded-panel border-border shadow-card overflow-hidden border bg-[var(--card-bg)]">
+          <div className="border-border border-b px-6 py-4">
+            <h3 className="text-text text-lg font-semibold">Top Pages</h3>
           </div>
           <div className="overflow-x-auto">
             <table className="min-w-full">
               <thead className="bg-surface-alt">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-muted">
+                  <th className="text-muted px-6 py-3 text-left text-xs font-medium tracking-wider uppercase">
                     Page
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-muted">
+                  <th className="text-muted px-6 py-3 text-left text-xs font-medium tracking-wider uppercase">
                     Views
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-muted">
+                  <th className="text-muted px-6 py-3 text-left text-xs font-medium tracking-wider uppercase">
                     Bounce Rate
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border bg-surface">
+              <tbody className="divide-border bg-surface divide-y">
                 {topPages.map((page, index) => (
-                  <tr
-                    key={index}
-                    className="transition-colors hover:bg-surface-alt"
-                  >
-                    <td className="whitespace-nowrap px-6 py-4">
-                      <div className="text-sm font-medium text-text">
-                        {page.page}
-                      </div>
-                      <div className="text-sm text-muted">
-                        {page.uniqueViews} unique
-                      </div>
+                  <tr key={index} className="hover:bg-surface-alt transition-colors">
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <div className="text-text text-sm font-medium">{page.page}</div>
+                      <div className="text-muted text-sm">{page.uniqueViews} unique</div>
                     </td>
-                    <td className="whitespace-nowrap px-6 py-4 text-sm text-text">
-                      {page.views}
-                    </td>
-                    <td className="whitespace-nowrap px-6 py-4 text-sm text-text">
+                    <td className="text-text px-6 py-4 text-sm whitespace-nowrap">{page.views}</td>
+                    <td className="text-text px-6 py-4 text-sm whitespace-nowrap">
                       {page.bounceRate}
                     </td>
                   </tr>
