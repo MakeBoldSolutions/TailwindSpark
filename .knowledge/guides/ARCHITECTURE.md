@@ -15,7 +15,7 @@ TailwindSpark is built as a modern monorepo using cutting-edge web development p
 
 - **Turborepo** - High-performance build system
 - **npm Workspaces** - Package management
-- **ESLint** - Code linting and formatting
+- **Oxlint** - Type-aware linting (TypeScript, React, jsx-a11y, JSDoc, custom `no-raw-primary-class` rule)
 - **Prettier** - Code formatting
 - **Vitest** - Testing framework
 
@@ -109,7 +109,7 @@ The monorepo uses Turborepo for efficient task execution with caching:
    - Coverage reporting
 
 3. **Code quality**: `npm run lint`
-   - ESLint for code consistency
+   - Oxlint for code consistency
    - TypeScript for type safety
    - Prettier for formatting
 

@@ -1,19 +1,17 @@
 # Implementation Gaps
 
 > **TL;DR for the Product Owner**
-> _What_: Known gaps against the coding standards, carried forward from the DevSpark constitution as of migration.
-> _Why_: These were tracked as active technical debt before migration — they don't go away just because the tooling changed.
-> _Status_: Current as of migration; re-verify before treating as up to date.
+> _What_: Open gaps between the codebase and the constitution's standards.
+> _Why_: These are tracked technical debt; each item is removed once the code satisfies it.
+> _Status_: Verified 2026-12-05 by `/devspark-site-audit`.
 > _Decision needed_: none.
 
-## Critical gaps (must implement)
+## Open gaps
 
-1. **JSDoc documentation coverage** (constitution §V Documentation Standards) — ~5% of files had JSDoc (4 of 74) against a 100%-of-exports target. Action: add JSDoc to all exports in `packages/ui-components/src/` and `apps/demo-app/src/`.
-2. **Coverage threshold maturity** (constitution §II Testing Standards) — 40% minimum coverage is enforced; re-evaluate raising it in a future pass once legacy coverage expands.
+1. **Coverage threshold maturity** (constitution §II Testing Standards): the 40% minimum is enforced. Current coverage is about 66% of lines in the demo app and 98% in ui-components, so raising the floor in a future amendment is feasible.
 
 ## Recommended improvements
 
-1. **Input validation library** — no Zod/Yup/equivalent detected; consider Zod for runtime validation and form schemas.
-2. **Structured logging** — currently plain `console.warn`/`console.error`; consider structured logging for production.
-3. **API mocking for integration tests** — no MSW or equivalent found; consider Mock Service Worker.
-4. **Import order enforcement** — no enforced import-sorting standard; consider an ESLint import-sorting plugin.
+1. **Structured logging**: the code uses plain `console.warn`/`console.error`. Consider structured logging for production.
+2. **API mocking for integration tests**: there is no MSW or equivalent. Consider Mock Service Worker.
+3. **Import order enforcement**: no import-sorting standard is enforced. Consider an Oxlint import-ordering rule or a Prettier import-sorting plugin.

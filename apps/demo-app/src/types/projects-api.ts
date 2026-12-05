@@ -115,6 +115,11 @@ export const RawProjectSchema = z
   })
   .passthrough();
 
+/**
+ * Raw API Subsite Schema
+ * Validates one entry of the Make Bold Spark `subsites` feed before `mapRawSubsite`
+ * converts it into a `Project`. Unknown fields pass through untouched.
+ */
 export const RawSubsiteSchema = z
   .object({
     id: z.string().min(1),

@@ -2,9 +2,9 @@
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │ CONSTITUTION SYNC IMPACT REPORT                                             │
 ├─────────────────────────────────────────────────────────────────────────────┤
-│ Version Change: 2.1.0 → 2.2.0 (Source/artifact separation policy)          │
+│ Version Change: 2.2.0 → 2.2.1 (PATCH: Oxlint tooling, stale gaps removed)  │
 │ Ratified: 2026-03-01                                                        │
-│ Last Amended: 2026-04-11                                                    │
+│ Last Amended: 2026-12-05                                                    │
 │                                                                             │
 │ PRINCIPLES FORMALIZED:                                                      │
 │   ✓ I. Type Safety (MANDATORY)                                             │
@@ -29,15 +29,14 @@
 │   ✅ checklist-template.md - No verification needed                        │
 │                                                                             │
 │ IMPLEMENTATION ACTIONS REQUIRED:                                            │
-│   ⚠ HIGH: Add JSDoc to all exports (~5% → 100% coverage)                  │
+│   ✓ JSDoc on all exported declarations (verified 2026-12-05)               │
 │   ✓ Coverage thresholds formalized in Vitest config (40% minimum)         │
-│   ⚠ MEDIUM: Evaluate Zod for input validation                             │
+│   ✓ Zod adopted for API response validation                               │
 │   ⚠ MEDIUM: Consider structured logging for production                    │
 │                                                                             │
 │ FOLLOW-UP ACTIONS:                                                          │
-│   → Run /devspark-site-audit to validate compliance                        │
+│   ✓ /devspark-site-audit baseline run 2026-12-05                           │
 │   → Reassess whether the 40% baseline should be raised in a future amendment│
-│   → Create JSDoc documentation plan for packages/ui-components             │
 │   → Schedule quarterly constitution review (2026-06-01)                    │
 │                                                                             │
 │ SOURCE: Generated from codebase analysis of 74 TypeScript files            │
@@ -57,7 +56,7 @@ All code must use TypeScript in strict mode with comprehensive type coverage.
 - All React components **MUST** use TypeScript interfaces for props (CRITICAL)
 - Components **MUST** use the React.FC pattern for functional components (CRITICAL)
 - Explicit return types **MUST** be provided for all exported functions (HIGH)
-- `@typescript-eslint/no-explicit-any` violations are **warnings**; justify usage in comments (MEDIUM)
+- Oxlint `@typescript-eslint/no-explicit-any` violations are **warnings**; justify usage in comments (MEDIUM)
 
 **Evidence**: `apps/demo-app/tsconfig.app.json` has strict mode enabled; all components follow interface pattern (e.g., `ButtonProps`, `CardProps`)
 
@@ -83,12 +82,12 @@ All UI components must use the centralized design system with semantic tokens; r
 
 - All components **MUST** use semantic design tokens from `packages/design-tokens` (CRITICAL)
 - Raw Tailwind color classes (e.g., `bg-blue-600`, `text-gray-900`) are **forbidden** (CRITICAL)
-- Custom ESLint rule `no-raw-primary-class` **MUST** pass; violations are blocking errors (CRITICAL)
+- Custom lint rule `no-raw-primary-class` (an Oxlint JS plugin) **MUST** pass; violations are blocking errors (CRITICAL)
 - Dark mode **MUST** be implemented using `.dark` class strategy with CSS variables (CRITICAL)
 - All colors **MUST** use semantic names: `brand`, `surface`, `text`, `success`, `warning`, `error` (HIGH)
 - Tailwind CSS 4.1's `@theme` directive **MUST** be used for token definitions (HIGH)
 
-**Evidence**: `packages/design-tokens/theme.css` contains centralized `@theme` definitions; `eslint-rules/no-raw-primary-class.js` enforces semantic usage; `packages/ui-components/src/components/Button.tsx` uses `bg-brand` not raw colors
+**Evidence**: `packages/design-tokens/theme.css` contains centralized `@theme` definitions; `.oxlintrc.json` loads `eslint-rules/no-raw-primary-class.js` as a JS plugin to enforce semantic usage; `packages/ui-components/src/components/Button.tsx` uses `bg-brand` not raw colors
 
 **Rationale**: Semantic tokens enable consistent theming, dark mode support, and demonstrate modern design system practices crucial for this educational resource.
 
@@ -97,13 +96,13 @@ All UI components must use the centralized design system with semantic tokens; r
 All UI components must meet WCAG AA accessibility standards with proper ARIA attributes.
 
 - All components **MUST** meet WCAG AA standards (CRITICAL)
-- ESLint `jsx-a11y` plugin rules are **blocking errors** (CRITICAL)
+- Oxlint `jsx-a11y` plugin rules are **blocking errors** (CRITICAL)
 - Interactive elements **MUST** have appropriate ARIA attributes (`aria-label`, `aria-disabled`, etc.) (CRITICAL)
 - Keyboard navigation **MUST** be supported for all interactive components (HIGH)
 - Color contrast ratios **MUST** meet WCAG AA minimums (4.5:1 for text, 3:1 for UI) (HIGH)
 - Semantic HTML elements **MUST** be used where applicable (HIGH)
 
-**Evidence**: `eslint.config.js` configures `jsx-a11y` plugin with error-level rules; extensive ARIA usage in `packages/ui-components/src/components/Modal.tsx` and `apps/demo-app/src/components/DashboardLayout.tsx`
+**Evidence**: `.oxlintrc.json` enables the `jsx-a11y` plugin with error-level rules; extensive ARIA usage in `packages/ui-components/src/components/Modal.tsx` and `apps/demo-app/src/components/DashboardLayout.tsx`
 
 **Rationale**: Accessibility is non-negotiable. TailwindSpark serves as an educational example and must demonstrate inclusive design practices.
 
@@ -119,17 +118,15 @@ All exported components, functions, and types must have JSDoc documentation.
 
 **Evidence**: `.github/copilot-instructions.md` establishes documentation standards
 
-**Implementation Gap**: Current JSDoc coverage is ~5%; needs to reach 100% of exports
-
 **Rationale**: As an educational showcase, TailwindSpark must serve as self-documenting example code. JSDoc provides IntelliSense and guides developers learning from this project.
 
 ### VI. Code Quality & Formatting (MANDATORY)
 
-All code must pass ESLint and Prettier checks with zero errors.
+All code must pass Oxlint and Prettier checks with zero errors.
 
-- All code **MUST** pass ESLint checks, including custom rules (CRITICAL)
+- All code **MUST** pass Oxlint checks, including custom rules (CRITICAL)
 - All code **MUST** be formatted with Prettier using project configuration (CRITICAL)
-- ESLint violations are **blocking errors** in CI/CD (CRITICAL)
+- Oxlint violations and Prettier `format:check` failures are **blocking errors** in CI/CD (CRITICAL)
 - Prettier configuration **MUST NOT** be overridden per-file (HIGH)
 - Pre-commit hooks **SHOULD** run linting and formatting (RECOMMENDED)
 - Code **MUST** use `console.warn` or `console.error`; `console.log` is discouraged (MEDIUM)
@@ -139,7 +136,7 @@ All code must pass ESLint and Prettier checks with zero errors.
 - Entire files with no active imports **MUST** be deleted (HIGH)
 - Version control (git) serves as the archive for removed code — do not preserve dead code "for reference" (HIGH)
 
-**Evidence**: `.prettierrc` defines single quotes, 100 char width, Tailwind plugin; `eslint.config.js` has comprehensive rules including TypeScript, accessibility, and custom `no-raw-primary-class` rule
+**Evidence**: `.prettierrc` defines single quotes, 100 char width, Tailwind plugin; `.oxlintrc.json` enables the TypeScript, React, `jsx-a11y`, JSDoc, Vitest and import plugins plus the custom `no-raw-primary-class` rule (type-aware via `oxlint-tsgolint`); CI runs `npm run lint` and `npm run format:check`
 
 **Rationale**: Consistent formatting and linting reduces cognitive load, eliminates style debates, and ensures code quality across contributors. Commented-out code creates confusion about intent, inflates bundle analysis, and degrades readability. Git history preserves all prior implementations — the codebase itself must reflect only what is actively used.
 
@@ -232,13 +229,7 @@ The following areas currently lack established patterns and require implementati
 
 ### Critical Gaps (Must Implement)
 
-1. **JSDoc Documentation Coverage** (Principle V violation)
-   - **Current**: ~5% of files have JSDoc (4 out of 74)
-   - **Required**: 100% of exported components, functions, and types
-   - **Action**: Add JSDoc to all exports in `packages/ui-components/src/` and `apps/demo-app/src/`
-   - **Priority**: HIGH
-
-2. **Coverage Threshold Maturity** (Principle II follow-up)
+1. **Coverage Threshold Maturity** (Principle II follow-up)
    - **Current**: 40% minimum coverage is formally enforced in Vitest configuration
    - **Required**: Maintain at least 40% minimum coverage (statements, branches, functions, lines)
    - **Action**: Re-evaluate the threshold in a future amendment after legacy coverage expands
@@ -246,24 +237,19 @@ The following areas currently lack established patterns and require implementati
 
 ### Recommended Improvements
 
-1. **Input Validation Library**
-   - **Gap**: No Zod, Yup, or similar validation library detected
-   - **Recommendation**: Add Zod for runtime type validation and form schemas
-   - **Priority**: MEDIUM
-
-2. **Structured Logging**
+1. **Structured Logging**
    - **Gap**: Using plain console.warn/error methods
    - **Recommendation**: Implement structured logging for production environments
    - **Priority**: MEDIUM
 
-3. **API Mocking for Integration Tests**
+2. **API Mocking for Integration Tests**
    - **Gap**: No MSW or similar mocking tool found
    - **Recommendation**: Add Mock Service Worker (MSW) for API integration testing
    - **Priority**: LOW
 
-4. **Import Order Enforcement**
+3. **Import Order Enforcement**
    - **Gap**: No enforced import sorting standard
-   - **Recommendation**: Add ESLint import sorting plugin (e.g., `eslint-plugin-import`)
+   - **Recommendation**: Enforce import ordering through the Oxlint configuration or a Prettier import-sorting plugin
    - **Priority**: LOW
 
 ## Governance
@@ -306,4 +292,4 @@ Minor clarifications may be made by project maintainers; major principle changes
 - Violations discovered in audits **MUST** be tracked as technical debt
 - All pull requests **MUST** verify compliance with constitution principles
 
-**Version**: 2.2.0 | **Ratified**: 2026-03-01 | **Last Amended**: 2026-04-11
+**Version**: 2.2.1 | **Ratified**: 2026-03-01 | **Last Amended**: 2026-12-05

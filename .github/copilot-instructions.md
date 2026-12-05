@@ -10,7 +10,7 @@ TailwindSpark is a comprehensive React TypeScript monorepo demonstrating modern 
 - Tailwind CSS 4.1 with @theme directive and design tokens
 - Vite for build tooling
 - Turborepo for monorepo management
-- ESLint + Prettier for code quality
+- Oxlint + Prettier for code quality
 
 ## Code Style & Conventions
 

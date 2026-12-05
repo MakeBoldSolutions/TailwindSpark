@@ -38,7 +38,7 @@
 
 - `npm run dev` - Start development server
 - `npm run build` - Build all packages for production
-- `npm run lint` - Run ESLint across all packages
+- `npm run lint` - Run Oxlint across all packages
 - `npm run test` - Run tests across all packages
 - `npm run type-check` - Run TypeScript type checking
 

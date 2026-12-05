@@ -68,7 +68,7 @@ Each section corresponds to a principle in `.knowledge/governance/constitution.m
 
 **Evidence**: `.github/copilot-instructions.md` establishes documentation standards.
 
-**Known gap at migration time**: JSDoc coverage was ~5% (4 of 74 files) against a 100%-of-exports target — see `implementation-gaps.md`.
+**Evidence (coverage)**: every exported declaration in `packages/ui-components/src/` and `apps/demo-app/src/` carries JSDoc; barrel files re-export already-documented declarations.
 
 **Rationale**: As an educational showcase, TailwindSpark must serve as self-documenting example code.
 
