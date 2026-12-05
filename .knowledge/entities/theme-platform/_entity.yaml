@@ -7,3 +7,14 @@ constrained_by:
   - named-theme-activation
   - semantic-token-contract
   - theme-bootstrap-rollout
+coverage_overrides:
+  - layer: business
+    justification: >-
+      No business rules originate outside the code. The theme platform exists so the showcase can
+      demonstrate several design languages against the same components; that product intent is
+      stated in the architecture layer's TL;DR, and a separate business doc would only repeat it.
+  - layer: integration
+    justification: >-
+      No external system boundary. Themes are static CSS and TypeScript shipped with the app; the
+      only runtime interfaces are the browser's localStorage and the app's own service worker,
+      both covered in the operations layer.
