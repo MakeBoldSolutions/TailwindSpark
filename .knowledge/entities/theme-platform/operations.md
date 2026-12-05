@@ -12,6 +12,7 @@ source_of_truth:
   - apps/demo-app/src/types/theme.ts
   - packages/design-tokens/tokens/theme-contract.ts
   - packages/design-tokens/theme.css
+  - apps/demo-app/src/utils/themeConsistency.test.ts
 last_verified: 2026-12-05
 ---
 
@@ -44,17 +45,17 @@ Invalid or unknown stored values never block startup: an unknown `themeId` falls
 - New workers are told to `SKIP_WAITING`, so a deploy takes effect on the next navigation without users clearing caches.
 - Navigations are network-first (falling back to cache offline). `/data/*.json` snapshots and analytics are never cached. Hashed assets are cache-first with expiry (static 30 days, images 14 days, other runtime responses 7 days).
 
-**When to bump `THEME_RUNTIME_VERSION`:** when a change would break if old cached assets were mixed with new ones, for example renamed tokens, changed storage shape or new boot logic. Routine content and component changes do not need it, because Vite emits content-hashed file names. Bump it to the same value in **both** `public/sw.js` and `src/main.tsx`; nothing checks that they match.
+**When to bump `THEME_RUNTIME_VERSION`:** when a change would break if old cached assets were mixed with new ones, for example renamed tokens, changed storage shape or new boot logic. Routine content and component changes do not need it, because Vite emits content-hashed file names. Bump it to the same value in **both** `public/sw.js` and `src/main.tsx`; `themeConsistency.test.ts` fails if they differ.
 
 ## Adding a theme
 
-A theme ID appears in five places, and only some are type-checked. Update all of them in one change:
+A theme ID appears in five places, and only some are type-checked. `apps/demo-app/src/utils/themeConsistency.test.ts` compares every copy (plus the boot script's default theme and storage keys) against `THEME_IDS`, so `npm run test` fails if one is missed. Update all of them in one change:
 
 1. `apps/demo-app/src/types/theme.ts`: add the ID to `THEME_IDS`.
 2. `apps/demo-app/src/utils/themeRegistry.ts`: add a `ThemeProfile` (label, description, `defaultMode`, `supportedModes`, metadata).
 3. `packages/design-tokens/theme.css`: add `html[data-theme='<id>'][data-theme-mode='light']` (and `dark` if supported) blocks that define every token group the contract requires.
 4. `packages/design-tokens/tokens/theme-contract.ts`: add the ID to `requiredThemeIds`.
-5. `apps/demo-app/index.html`: add the ID to the boot script's `themes` array. **Not type-checked.** If it is missed, a user who saved the new theme gets a first paint in `material` (or their legacy mode) until the main bundle runs `initializeThemeBoot()` and corrects it: the wrong-theme flash this boot script exists to prevent.
+5. `apps/demo-app/index.html`: add the ID to the boot script's `themes` array. Not type-checked, but covered by the consistency test. If it were missed, a user who saved the new theme gets a first paint in `material` (or their legacy mode) until the main bundle runs `initializeThemeBoot()` and corrects it: the wrong-theme flash this boot script exists to prevent.
 
 Then run `npm run test` (the theme matrix tests in page tests cover rendering under each theme) and check the theme in the browser in both modes.
 
