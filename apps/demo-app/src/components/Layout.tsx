@@ -134,14 +134,14 @@ export const Layout: React.FC<LayoutProps> = ({
   const isAppsPage = location.pathname === '/apps' || location.pathname.startsWith('/apps/');
 
   return (
-    <div className="bg-surface min-h-screen transition-colors">
+    <div className="min-h-screen bg-surface transition-colors">
       {/* Skip Link for Accessibility */}
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
 
       {/* Header */}
-      <header className="border-border bg-surface sticky top-0 z-40 border-b transition-colors">
+      <header className="sticky top-0 z-40 border-b border-border bg-surface transition-colors">
         <div className="container mx-auto px-4">
           <div className="flex h-16 items-center justify-between">
             <div className="flex items-center gap-8">
@@ -195,19 +195,19 @@ export const Layout: React.FC<LayoutProps> = ({
 
                   {isAppsOpen && (
                     <div
-                      className="border-border bg-surface absolute top-full left-0 z-50 mt-2 w-56 rounded-lg border py-2 shadow-lg"
+                      className="absolute top-full left-0 z-50 mt-2 w-56 rounded-lg border border-border bg-surface py-2 shadow-lg"
                       role="menu"
                     >
                       <Link
                         to="/apps"
-                        className="text-text hover:bg-surface-alt block px-4 py-2 text-sm transition-colors"
+                        className="block px-4 py-2 text-sm text-text transition-colors hover:bg-surface-alt"
                         role="menuitem"
                         onClick={() => setIsAppsOpen(false)}
                       >
                         <div className="font-medium">All Apps</div>
-                        <div className="text-text-muted text-xs">Browse all mini-apps</div>
+                        <div className="text-xs text-text-muted">Browse all mini-apps</div>
                       </Link>
-                      <div className="border-border my-2 border-t"></div>
+                      <div className="my-2 border-t border-border"></div>
                       {miniAppsData.map(app => (
                         <Link
                           key={app.id}
@@ -255,16 +255,16 @@ export const Layout: React.FC<LayoutProps> = ({
                   </button>
 
                   {isDemosOpen && (
-                    <div className="border-border bg-surface absolute top-full left-0 z-50 mt-2 w-56 rounded-lg border py-2 shadow-lg">
+                    <div className="absolute top-full left-0 z-50 mt-2 w-56 rounded-lg border border-border bg-surface py-2 shadow-lg">
                       <Link
                         to="/demos"
-                        className="text-text hover:bg-surface-alt block px-4 py-2 text-sm transition-colors"
+                        className="block px-4 py-2 text-sm text-text transition-colors hover:bg-surface-alt"
                         onClick={() => setIsDemosOpen(false)}
                       >
                         <div className="font-medium">All Demos Overview</div>
-                        <div className="text-text-muted text-xs">Compare all examples</div>
+                        <div className="text-xs text-text-muted">Compare all examples</div>
                       </Link>
-                      <div className="border-border my-2 border-t"></div>
+                      <div className="my-2 border-t border-border"></div>
                       {demoItems.map(demo => (
                         <Link
                           key={demo.path}
@@ -289,7 +289,7 @@ export const Layout: React.FC<LayoutProps> = ({
               {/* Mobile menu button - only visible on small screens */}
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="bg-surface-alt hover:bg-border rounded-lg p-2 transition-colors md:hidden"
+                className="rounded-lg bg-surface-alt p-2 transition-colors hover:bg-border md:hidden"
                 aria-label="Toggle mobile menu"
               >
                 <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -313,7 +313,7 @@ export const Layout: React.FC<LayoutProps> = ({
 
               <button
                 onClick={() => setIsSearchOpen(true)}
-                className="bg-surface-alt hover:bg-border rounded-lg p-2 transition-colors"
+                className="rounded-lg bg-surface-alt p-2 transition-colors hover:bg-border"
                 aria-label="Search"
               >
                 🔍
@@ -331,8 +331,8 @@ export const Layout: React.FC<LayoutProps> = ({
 
         {/* Mobile Navigation Menu */}
         {isMobileMenuOpen && (
-          <div className="border-border border-t md:hidden">
-            <div className="bg-surface space-y-1 px-4 pt-2 pb-3">
+          <div className="border-t border-border md:hidden">
+            <div className="space-y-1 bg-surface px-4 pt-2 pb-3">
               {navItems.map(item => (
                 <Link
                   key={item.path}
@@ -350,12 +350,12 @@ export const Layout: React.FC<LayoutProps> = ({
 
               {/* Mobile Apps Section */}
               <div className="pt-2">
-                <div className="text-text-muted px-3 py-2 text-sm font-medium tracking-wider uppercase">
+                <div className="px-3 py-2 text-sm font-medium tracking-wider text-text-muted uppercase">
                   Apps
                 </div>
                 <Link
                   to="/apps"
-                  className="text-text-muted hover:bg-surface-alt hover:text-text block rounded-md px-3 py-2 text-base font-medium transition-colors"
+                  className="block rounded-md px-3 py-2 text-base font-medium text-text-muted transition-colors hover:bg-surface-alt hover:text-text"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   All Apps
@@ -379,12 +379,12 @@ export const Layout: React.FC<LayoutProps> = ({
 
               {/* Mobile Demos Section */}
               <div className="pt-2">
-                <div className="text-text-muted px-3 py-2 text-sm font-medium tracking-wider uppercase">
+                <div className="px-3 py-2 text-sm font-medium tracking-wider text-text-muted uppercase">
                   Demos
                 </div>
                 <Link
                   to="/demos"
-                  className="text-text-muted hover:bg-surface-alt hover:text-text block rounded-md px-3 py-2 text-base font-medium transition-colors"
+                  className="block rounded-md px-3 py-2 text-base font-medium text-text-muted transition-colors hover:bg-surface-alt hover:text-text"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   All Demos Overview
@@ -416,19 +416,19 @@ export const Layout: React.FC<LayoutProps> = ({
       <SearchComponent isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
 
       {/* Footer */}
-      <footer className="border-border bg-surface-alt border-t py-12">
+      <footer className="border-t border-border bg-surface-alt py-12">
         <div className="container mx-auto px-4">
           <div className="mb-4 flex items-center justify-center gap-4">
             <div className="flex items-center gap-2">
               <Logo size="lg" showText={false} />
             </div>
             <h3 className="text-4xl font-bold md:text-5xl">
-              <span className="from-brand to-accent-700 bg-gradient-to-r bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-brand to-accent-700 bg-clip-text text-transparent">
                 TailwindSpark
               </span>
             </h3>
           </div>
-          <p className="text-muted mb-4 text-center text-sm">
+          <p className="mb-4 text-center text-sm text-muted">
             Built with React 19, TypeScript, and Tailwind CSS in a Turborepo monorepo.
           </p>
 
@@ -443,7 +443,7 @@ export const Layout: React.FC<LayoutProps> = ({
               href="https://github.com/MarkHazleton/TailwindSpark"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-brand dark:hover:text-brand text-muted text-sm transition-colors"
+              className="text-sm text-muted transition-colors hover:text-brand dark:hover:text-brand"
             >
               GitHub
             </a>
@@ -451,7 +451,7 @@ export const Layout: React.FC<LayoutProps> = ({
               href="https://web.makeboldspark.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-brand dark:hover:text-brand text-muted text-sm transition-colors"
+              className="text-sm text-muted transition-colors hover:text-brand dark:hover:text-brand"
             >
               WebSpark
             </a>
@@ -459,7 +459,7 @@ export const Layout: React.FC<LayoutProps> = ({
               href="https://markhazleton.com/articles.html"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-brand dark:hover:text-brand text-muted text-sm transition-colors"
+              className="text-sm text-muted transition-colors hover:text-brand dark:hover:text-brand"
             >
               Articles
             </a>
@@ -467,7 +467,7 @@ export const Layout: React.FC<LayoutProps> = ({
               href="https://tailwindcss.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-brand dark:hover:text-brand text-muted text-sm transition-colors"
+              className="text-sm text-muted transition-colors hover:text-brand dark:hover:text-brand"
             >
               Tailwind CSS
             </a>
@@ -475,24 +475,24 @@ export const Layout: React.FC<LayoutProps> = ({
               href="https://reactjs.org"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-brand dark:hover:text-brand text-muted text-sm transition-colors"
+              className="text-sm text-muted transition-colors hover:text-brand dark:hover:text-brand"
             >
               React
             </a>
           </div>
-          <p className="text-muted mt-6 text-center text-sm">
+          <p className="mt-6 text-center text-sm text-muted">
             <a
               href="https://Tailwind.makeboldspark.com"
-              className="hover:text-brand transition-colors"
+              className="transition-colors hover:text-brand"
             >
               TailwindSpark
             </a>{' '}
             — built by{' '}
-            <a href="https://markhazleton.com" className="hover:text-brand transition-colors">
+            <a href="https://markhazleton.com" className="transition-colors hover:text-brand">
               Mark Hazleton
             </a>{' '}
             ·{' '}
-            <a href="https://markboldsolutions.com" className="hover:text-brand transition-colors">
+            <a href="https://markboldsolutions.com" className="transition-colors hover:text-brand">
               MakeBoldSolutions
             </a>
           </p>

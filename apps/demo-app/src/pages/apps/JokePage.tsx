@@ -42,12 +42,12 @@ const JokePage: FC = (): React.JSX.Element => {
   return (
     <div className="mx-auto max-w-4xl px-4 py-12">
       <div className="mb-8 text-center">
-        <h1 className="text-text mb-2 text-3xl font-bold">Joke Generator</h1>
+        <h1 className="mb-2 text-3xl font-bold text-text">Joke Generator</h1>
         <p className="text-text-muted">Random programming jokes powered by JokeAPI</p>
       </div>
 
       {/* Tabs */}
-      <div className="bg-surface-alt mb-6 flex gap-1 rounded-lg p-1" role="tablist">
+      <div className="mb-6 flex gap-1 rounded-lg bg-surface-alt p-1" role="tablist">
         {tabs.map(({ key, label, count }) => (
           <button
             key={key}
@@ -68,14 +68,14 @@ const JokePage: FC = (): React.JSX.Element => {
       {tab === 'current' && (
         <div className="space-y-6">
           {error && (
-            <div className="border-destructive/30 bg-destructive/5 text-destructive rounded-lg border p-4 text-sm">
+            <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive">
               {error}
             </div>
           )}
 
           {loading ? (
             <div className="flex justify-center py-12">
-              <div className="border-brand h-8 w-8 animate-spin rounded-full border-4 border-t-transparent" />
+              <div className="h-8 w-8 animate-spin rounded-full border-4 border-brand border-t-transparent" />
             </div>
           ) : currentJoke ? (
             <JokeCard
@@ -91,7 +91,7 @@ const JokePage: FC = (): React.JSX.Element => {
             <button
               onClick={fetchNewJoke}
               disabled={loading}
-              className="bg-brand hover:bg-brand/90 rounded-lg px-6 py-3 font-medium text-white transition disabled:opacity-50"
+              className="rounded-lg bg-brand px-6 py-3 font-medium text-white transition hover:bg-brand/90 disabled:opacity-50"
             >
               {loading ? 'Loading...' : '🎲 Get New Joke'}
             </button>
@@ -103,7 +103,7 @@ const JokePage: FC = (): React.JSX.Element => {
       {tab === 'saved' && (
         <div className="space-y-4">
           {savedJokes.length === 0 ? (
-            <p className="text-text-muted py-12 text-center">
+            <p className="py-12 text-center text-text-muted">
               No saved jokes yet. Save a joke you like!
             </p>
           ) : (
@@ -127,7 +127,7 @@ const JokePage: FC = (): React.JSX.Element => {
       {tab === 'history' && (
         <div className="space-y-4">
           {history.length === 0 ? (
-            <p className="text-text-muted py-12 text-center">
+            <p className="py-12 text-center text-text-muted">
               No joke history yet. Fetch a joke to get started!
             </p>
           ) : (

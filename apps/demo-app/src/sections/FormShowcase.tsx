@@ -58,15 +58,15 @@ export const FormShowcase: React.FC = () => {
   return (
     <section className="space-y-8">
       <div>
-        <h2 className="text-text mb-4 text-2xl font-bold">Form Components</h2>
-        <p className="text-text-muted mb-6">
+        <h2 className="mb-4 text-2xl font-bold text-text">Form Components</h2>
+        <p className="mb-6 text-text-muted">
           Complete form controls with validation, icons, and accessibility features.
         </p>
       </div>
 
       {/* Input Variants */}
       <div className="space-y-6">
-        <h3 className="text-text text-lg font-semibold">Input Fields</h3>
+        <h3 className="text-lg font-semibold text-text">Input Fields</h3>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           <Input
@@ -122,7 +122,7 @@ export const FormShowcase: React.FC = () => {
 
       {/* Textarea */}
       <div className="space-y-4">
-        <h3 className="text-text text-lg font-semibold">Textarea</h3>
+        <h3 className="text-lg font-semibold text-text">Textarea</h3>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           <Textarea
@@ -147,7 +147,7 @@ export const FormShowcase: React.FC = () => {
 
       {/* Select */}
       <div className="space-y-4">
-        <h3 className="text-text text-lg font-semibold">Select Dropdown</h3>
+        <h3 className="text-lg font-semibold text-text">Select Dropdown</h3>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           <Select
@@ -166,7 +166,7 @@ export const FormShowcase: React.FC = () => {
 
       {/* Checkboxes */}
       <div className="space-y-4">
-        <h3 className="text-text text-lg font-semibold">Checkboxes</h3>
+        <h3 className="text-lg font-semibold text-text">Checkboxes</h3>
 
         <div className="space-y-3">
           <Checkbox
@@ -186,10 +186,10 @@ export const FormShowcase: React.FC = () => {
 
       {/* Radio Buttons */}
       <div className="space-y-4">
-        <h3 className="text-text text-lg font-semibold">Radio Buttons</h3>
+        <h3 className="text-lg font-semibold text-text">Radio Buttons</h3>
 
         <div className="space-y-3">
-          <div className="text-text mb-2 text-sm font-medium">Choose a plan:</div>
+          <div className="mb-2 text-sm font-medium text-text">Choose a plan:</div>
           <Radio
             name="plan"
             value="free"
@@ -222,11 +222,11 @@ export const FormShowcase: React.FC = () => {
 
       {/* Form Example */}
       <div className="space-y-4">
-        <h3 className="text-text text-lg font-semibold">Complete Form Example</h3>
+        <h3 className="text-lg font-semibold text-text">Complete Form Example</h3>
 
         <form
           onSubmit={handleSubmit}
-          className="rounded-panel border-border shadow-card space-y-6 border bg-[var(--card-bg)] p-6"
+          className="rounded-panel shadow-card space-y-6 border border-border bg-[var(--card-bg)] p-6"
         >
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <Input

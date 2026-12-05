@@ -56,14 +56,14 @@ export const RepoFilters: React.FC<RepoFiltersProps> = ({
     <div className="mb-6 space-y-3">
       {/* Search */}
       <div className="relative">
-        <Search className="text-text-muted absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
+        <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-text-muted" />
         <input
           type="text"
           aria-label="Search repositories"
           placeholder="Search repositories..."
           value={searchQuery}
           onChange={e => onSearchChange(e.target.value)}
-          className="border-border bg-surface text-text placeholder:text-text-muted focus:border-brand focus:ring-brand w-full rounded-md border py-2 pr-4 pl-10 focus:ring-1 focus:outline-none"
+          className="w-full rounded-md border border-border bg-surface py-2 pr-4 pl-10 text-text placeholder:text-text-muted focus:border-brand focus:ring-1 focus:ring-brand focus:outline-none"
         />
       </div>
 
@@ -73,7 +73,7 @@ export const RepoFilters: React.FC<RepoFiltersProps> = ({
           aria-label="Filter by language"
           value={languageFilter ?? ''}
           onChange={e => onLanguageChange(e.target.value || null)}
-          className="border-border bg-surface text-text focus:border-brand focus:ring-brand rounded-md border px-3 py-2 text-sm focus:ring-1 focus:outline-none"
+          className="rounded-md border border-border bg-surface px-3 py-2 text-sm text-text focus:border-brand focus:ring-1 focus:ring-brand focus:outline-none"
         >
           <option value="">All Languages</option>
           {availableLanguages.map(lang => (
@@ -87,7 +87,7 @@ export const RepoFilters: React.FC<RepoFiltersProps> = ({
           aria-label="Filter by status"
           value={statusFilter}
           onChange={e => onStatusChange(e.target.value as RepoStatusFilter)}
-          className="border-border bg-surface text-text focus:border-brand focus:ring-brand rounded-md border px-3 py-2 text-sm focus:ring-1 focus:outline-none"
+          className="rounded-md border border-border bg-surface px-3 py-2 text-sm text-text focus:border-brand focus:ring-1 focus:ring-brand focus:outline-none"
         >
           <option value="all">All Status</option>
           <option value="active">Active</option>
@@ -99,7 +99,7 @@ export const RepoFilters: React.FC<RepoFiltersProps> = ({
           aria-label="Sort repositories"
           value={sortBy}
           onChange={e => onSortChange(e.target.value as RepoSortField)}
-          className="border-border bg-surface text-text focus:border-brand focus:ring-brand rounded-md border px-3 py-2 text-sm focus:ring-1 focus:outline-none"
+          className="rounded-md border border-border bg-surface px-3 py-2 text-sm text-text focus:border-brand focus:ring-1 focus:ring-brand focus:outline-none"
         >
           {SORT_OPTIONS.map(opt => (
             <option key={opt.value} value={opt.value}>
@@ -108,7 +108,7 @@ export const RepoFilters: React.FC<RepoFiltersProps> = ({
           ))}
         </select>
 
-        <span className="text-text-muted text-sm sm:ml-auto">
+        <span className="text-sm text-text-muted sm:ml-auto">
           {resultCount} result{resultCount !== 1 ? 's' : ''}
         </span>
       </div>

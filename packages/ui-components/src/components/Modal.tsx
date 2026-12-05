@@ -154,11 +154,11 @@ export const Modal: React.FC<ModalProps> = ({
         >
           {(title || showCloseButton) && (
             <div className="mb-4 flex items-center justify-between">
-              {title && <h3 className="text-text text-lg font-semibold">{title}</h3>}
+              {title && <h3 className="text-lg font-semibold text-text">{title}</h3>}
               {showCloseButton && (
                 <button
                   onClick={onClose}
-                  className="text-text-muted hover:text-text hover:bg-surface-hover rounded-control p-1 transition-colors"
+                  className="rounded-control p-1 text-text-muted transition-colors hover:bg-surface-hover hover:text-text"
                   aria-label="Close modal"
                 >
                   <X size={20} />
@@ -213,8 +213,8 @@ export const ModalHeader: React.FC<ModalHeaderProps> = ({
 }) => {
   return (
     <div className={clsx('mb-4', className)} {...props}>
-      {title && <h3 className="text-text mb-1 text-lg font-semibold">{title}</h3>}
-      {subtitle && <p className="text-text-muted text-sm">{subtitle}</p>}
+      {title && <h3 className="mb-1 text-lg font-semibold text-text">{title}</h3>}
+      {subtitle && <p className="text-sm text-text-muted">{subtitle}</p>}
       {children}
     </div>
   );

@@ -57,14 +57,14 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="space-y-2">
         {label && (
-          <label htmlFor={inputId} className="text-text block text-sm font-medium">
+          <label htmlFor={inputId} className="block text-sm font-medium text-text">
             {label}
           </label>
         )}
         <div className="relative">
           {leftIcon && (
             <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-              <div className="text-text-muted h-5 w-5">{leftIcon}</div>
+              <div className="h-5 w-5 text-text-muted">{leftIcon}</div>
             </div>
           )}
           <input
@@ -73,9 +73,9 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             aria-invalid={!!error}
             aria-describedby={hasDescription ? descriptionId : undefined}
             className={clsx(
-              'text-text rounded-control placeholder-text-muted block w-full border bg-[var(--field-bg)] px-3 py-2',
+              'rounded-control block w-full border bg-[var(--field-bg)] px-3 py-2 text-text placeholder-text-muted',
               'transition-colors focus:ring-2 focus:ring-offset-0 focus:outline-none',
-              'disabled:bg-surface-alt disabled:text-text-muted disabled:cursor-not-allowed',
+              'disabled:cursor-not-allowed disabled:bg-surface-alt disabled:text-text-muted',
               inputVariants[actualVariant],
               leftIcon && 'pl-10',
               rightIcon && 'pr-10',
@@ -85,7 +85,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           />
           {rightIcon && (
             <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
-              <div className="text-text-muted h-5 w-5">{rightIcon}</div>
+              <div className="h-5 w-5 text-text-muted">{rightIcon}</div>
             </div>
           )}
         </div>
@@ -151,7 +151,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     return (
       <div className="space-y-2">
         {label && (
-          <label htmlFor={textareaId} className="text-text block text-sm font-medium">
+          <label htmlFor={textareaId} className="block text-sm font-medium text-text">
             {label}
           </label>
         )}
@@ -161,9 +161,9 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           aria-invalid={!!error}
           aria-describedby={hasDescription ? descriptionId : undefined}
           className={clsx(
-            'text-text rounded-control placeholder-text-muted block w-full border bg-[var(--field-bg)] px-3 py-2',
+            'rounded-control block w-full border bg-[var(--field-bg)] px-3 py-2 text-text placeholder-text-muted',
             'resize-vertical transition-colors focus:ring-2 focus:ring-offset-0 focus:outline-none',
-            'disabled:bg-surface-alt disabled:text-text-muted disabled:cursor-not-allowed',
+            'disabled:cursor-not-allowed disabled:bg-surface-alt disabled:text-text-muted',
             inputVariants[actualVariant],
             className
           )}
@@ -235,7 +235,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
     return (
       <div className="space-y-2">
         {label && (
-          <label htmlFor={selectId} className="text-text block text-sm font-medium">
+          <label htmlFor={selectId} className="block text-sm font-medium text-text">
             {label}
           </label>
         )}
@@ -245,9 +245,9 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
           aria-invalid={!!error}
           aria-describedby={hasDescription ? descriptionId : undefined}
           className={clsx(
-            'text-text rounded-control block w-full border bg-[var(--field-bg)] px-3 py-2',
+            'rounded-control block w-full border bg-[var(--field-bg)] px-3 py-2 text-text',
             'transition-colors focus:ring-2 focus:ring-offset-0 focus:outline-none',
-            'disabled:bg-surface-alt disabled:text-text-muted disabled:cursor-not-allowed',
+            'disabled:cursor-not-allowed disabled:bg-surface-alt disabled:text-text-muted',
             inputVariants[actualVariant],
             className
           )}
@@ -325,14 +325,14 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
             aria-invalid={!!error}
             aria-describedby={hasDescription ? descriptionId : undefined}
             className={clsx(
-              'text-brand focus:ring-brand h-4 w-4 rounded border-[color:var(--field-border-strong)] focus:ring-offset-0',
+              'h-4 w-4 rounded border-[color:var(--field-border-strong)] text-brand focus:ring-brand focus:ring-offset-0',
               'disabled:cursor-not-allowed disabled:opacity-50',
               className
             )}
             {...props}
           />
           {label && (
-            <label htmlFor={checkboxId} className="text-text ml-2 block text-sm">
+            <label htmlFor={checkboxId} className="ml-2 block text-sm text-text">
               {label}
             </label>
           )}
@@ -392,14 +392,14 @@ export const Radio = React.forwardRef<HTMLInputElement, RadioProps>(
           id={radioId}
           type="radio"
           className={clsx(
-            'text-brand focus:ring-brand h-4 w-4 border-[color:var(--field-border-strong)] focus:ring-offset-0',
+            'h-4 w-4 border-[color:var(--field-border-strong)] text-brand focus:ring-brand focus:ring-offset-0',
             'disabled:cursor-not-allowed disabled:opacity-50',
             className
           )}
           {...props}
         />
         {label && (
-          <label htmlFor={radioId} className="text-text ml-2 block text-sm">
+          <label htmlFor={radioId} className="ml-2 block text-sm text-text">
             {label}
           </label>
         )}

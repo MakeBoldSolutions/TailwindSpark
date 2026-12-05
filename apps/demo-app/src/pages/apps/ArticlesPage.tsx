@@ -69,7 +69,7 @@ const ArticlesPage: FC = (): React.JSX.Element => {
     return (
       <div className="flex min-h-[400px] items-center justify-center">
         <div className="text-center">
-          <div className="border-brand mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-4 border-t-transparent" />
+          <div className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-4 border-brand border-t-transparent" />
           <p className="text-text-muted">Loading articles...</p>
         </div>
       </div>
@@ -79,11 +79,11 @@ const ArticlesPage: FC = (): React.JSX.Element => {
   if (error) {
     return (
       <div className="mx-auto max-w-6xl px-4 py-12">
-        <div className="border-destructive/30 bg-destructive/5 rounded-lg border p-6 text-center">
-          <p className="text-destructive mb-4">{error}</p>
+        <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-6 text-center">
+          <p className="mb-4 text-destructive">{error}</p>
           <button
             onClick={refreshCache}
-            className="bg-brand hover:bg-brand-hover rounded-md px-4 py-2 text-sm text-white transition-colors"
+            className="rounded-md bg-brand px-4 py-2 text-sm text-white transition-colors hover:bg-brand-hover"
           >
             Retry
           </button>
@@ -94,7 +94,7 @@ const ArticlesPage: FC = (): React.JSX.Element => {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
-      <h1 className="text-text mb-8 text-3xl font-bold">Articles</h1>
+      <h1 className="mb-8 text-3xl font-bold text-text">Articles</h1>
 
       {/* Filters */}
       <div className="mb-6 flex flex-col gap-4 sm:flex-row">
@@ -105,7 +105,7 @@ const ArticlesPage: FC = (): React.JSX.Element => {
             setCategoryFilter(e.target.value);
             setCurrentPage(1);
           }}
-          className="border-border bg-surface text-text focus:border-brand focus:ring-brand rounded-md border px-4 py-2 focus:ring-1 focus:outline-none"
+          className="rounded-md border border-border bg-surface px-4 py-2 text-text focus:border-brand focus:ring-1 focus:ring-brand focus:outline-none"
         >
           {categories.map(cat => (
             <option key={cat} value={cat}>
@@ -118,14 +118,14 @@ const ArticlesPage: FC = (): React.JSX.Element => {
             setSortOrder(order => (order === 'desc' ? 'asc' : 'desc'));
             setCurrentPage(1);
           }}
-          className="border-border bg-surface text-text hover:bg-surface-alt rounded-md border px-4 py-2 text-sm transition-colors"
+          className="rounded-md border border-border bg-surface px-4 py-2 text-sm text-text transition-colors hover:bg-surface-alt"
         >
           {sortOrder === 'desc' ? 'Newest First' : 'Oldest First'}
         </button>
       </div>
 
       {paginated.length === 0 ? (
-        <p className="text-text-muted py-8 text-center">No articles found.</p>
+        <p className="py-8 text-center text-text-muted">No articles found.</p>
       ) : (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {paginated.map(article => (
@@ -139,13 +139,13 @@ const ArticlesPage: FC = (): React.JSX.Element => {
           <button
             onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
             disabled={safePage <= 1}
-            className="border-border text-text hover:bg-surface-alt rounded-md border px-3 py-1 text-sm transition-colors disabled:opacity-50"
+            className="rounded-md border border-border px-3 py-1 text-sm text-text transition-colors hover:bg-surface-alt disabled:opacity-50"
           >
             Previous
           </button>
           {visiblePages.map((page, index) =>
             page === 'ellipsis' ? (
-              <span key={`ellipsis-${index}`} className="text-text-muted px-2 py-1 text-sm">
+              <span key={`ellipsis-${index}`} className="px-2 py-1 text-sm text-text-muted">
                 ...
               </span>
             ) : (
@@ -155,7 +155,7 @@ const ArticlesPage: FC = (): React.JSX.Element => {
                 className={`rounded-md px-3 py-1 text-sm transition-colors ${
                   page === safePage
                     ? 'bg-brand text-white'
-                    : 'border-border text-text hover:bg-surface-alt border'
+                    : 'border border-border text-text hover:bg-surface-alt'
                 }`}
               >
                 {page}
@@ -165,14 +165,14 @@ const ArticlesPage: FC = (): React.JSX.Element => {
           <button
             onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
             disabled={safePage >= totalPages}
-            className="border-border text-text hover:bg-surface-alt rounded-md border px-3 py-1 text-sm transition-colors disabled:opacity-50"
+            className="rounded-md border border-border px-3 py-1 text-sm text-text transition-colors hover:bg-surface-alt disabled:opacity-50"
           >
             Next
           </button>
         </div>
       )}
 
-      <p className="text-text-muted mt-4 text-center text-sm">
+      <p className="mt-4 text-center text-sm text-text-muted">
         Showing {paginated.length} of {filtered.length} article{filtered.length !== 1 ? 's' : ''}
       </p>
     </div>

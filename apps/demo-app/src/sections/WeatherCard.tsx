@@ -19,37 +19,37 @@ const WeatherCard: React.FC<WeatherCardProps> = (props): React.JSX.Element => {
   const emoji = iconInfo?.emoji ?? '🌡️';
 
   return (
-    <div className="rounded-panel border-border shadow-card border bg-[var(--card-bg)] p-6 transition hover:shadow-lg">
+    <div className="rounded-panel shadow-card border border-border bg-[var(--card-bg)] p-6 transition hover:shadow-lg">
       <div className="mb-4 flex items-start justify-between">
         <div>
-          <h2 className="text-text text-xl font-bold" style={{ fontFamily: 'var(--font-display)' }}>
+          <h2 className="text-xl font-bold text-text" style={{ fontFamily: 'var(--font-display)' }}>
             {data.city_name}
             {data.country_code ? `, ${data.country_code}` : ''}
           </h2>
-          <p className="text-text-muted text-sm capitalize">{data.weather.description}</p>
+          <p className="text-sm text-text-muted capitalize">{data.weather.description}</p>
         </div>
         <span className="text-4xl" role="img" aria-label={data.weather.description}>
           {emoji}
         </span>
       </div>
 
-      <div className="text-brand mb-4 text-4xl font-bold">
+      <div className="mb-4 text-4xl font-bold text-brand">
         {TemperatureUtils.formatTemperature(data.temperature)}
       </div>
 
-      <div className="text-text-muted grid grid-cols-2 gap-3 text-sm">
+      <div className="grid grid-cols-2 gap-3 text-sm text-text-muted">
         <div>
-          <span className="text-text font-medium">Feels like:</span>{' '}
+          <span className="font-medium text-text">Feels like:</span>{' '}
           {TemperatureUtils.formatTemperature(data.feels_like)}
         </div>
         <div>
-          <span className="text-text font-medium">Humidity:</span> {data.humidity}%
+          <span className="font-medium text-text">Humidity:</span> {data.humidity}%
         </div>
         <div>
-          <span className="text-text font-medium">Wind:</span> {Math.round(data.wind_speed)} mph
+          <span className="font-medium text-text">Wind:</span> {Math.round(data.wind_speed)} mph
         </div>
         <div>
-          <span className="text-text font-medium">Clouds:</span> {data.clouds}%
+          <span className="font-medium text-text">Clouds:</span> {data.clouds}%
         </div>
       </div>
     </div>

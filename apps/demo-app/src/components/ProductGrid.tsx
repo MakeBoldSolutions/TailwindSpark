@@ -75,15 +75,15 @@ const ProductGrid: React.FC<ProductGridProps> = ({
 
   const ProductSkeleton = () => (
     <div className="group animate-pulse overflow-hidden rounded-lg border bg-white shadow-sm">
-      <div className="bg-surface-alt aspect-[4/3]">
-        <div className="bg-surface-alt h-48 w-full"></div>
+      <div className="aspect-[4/3] bg-surface-alt">
+        <div className="h-48 w-full bg-surface-alt"></div>
       </div>
       <div className="p-4">
-        <div className="bg-surface-alt mb-2 h-4 rounded"></div>
-        <div className="bg-surface-alt mb-2 h-3 w-2/3 rounded"></div>
+        <div className="mb-2 h-4 rounded bg-surface-alt"></div>
+        <div className="mb-2 h-3 w-2/3 rounded bg-surface-alt"></div>
         <div className="flex items-center justify-between">
-          <div className="bg-surface-alt h-6 w-1/3 rounded"></div>
-          <div className="bg-surface-alt h-8 w-1/4 rounded"></div>
+          <div className="h-6 w-1/3 rounded bg-surface-alt"></div>
+          <div className="h-8 w-1/4 rounded bg-surface-alt"></div>
         </div>
       </div>
     </div>
@@ -103,7 +103,7 @@ const ProductGrid: React.FC<ProductGridProps> = ({
     return (
       <div className="py-12 text-center">
         <svg
-          className="text-muted mx-auto h-12 w-12"
+          className="mx-auto h-12 w-12 text-muted"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -115,8 +115,8 @@ const ProductGrid: React.FC<ProductGridProps> = ({
             d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2 2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"
           />
         </svg>
-        <h3 className="text-text mt-4 text-lg font-medium">No products found</h3>
-        <p className="text-muted mt-2">Try adjusting your search or filter criteria.</p>
+        <h3 className="mt-4 text-lg font-medium text-text">No products found</h3>
+        <p className="mt-2 text-muted">Try adjusting your search or filter criteria.</p>
       </div>
     );
   }
@@ -131,7 +131,7 @@ const ProductGrid: React.FC<ProductGridProps> = ({
           {/* Product Image */}
           <div className="relative aspect-[4/3] overflow-hidden">
             {!imageLoadStates[product.id] && (
-              <div className="bg-surface-alt absolute inset-0 animate-pulse"></div>
+              <div className="absolute inset-0 animate-pulse bg-surface-alt"></div>
             )}
             {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
             <img
@@ -152,7 +152,7 @@ const ProductGrid: React.FC<ProductGridProps> = ({
 
             {/* Stock Badge */}
             {!product.inStock && (
-              <div className="bg-surface-inverse absolute top-2 right-2 rounded px-2 py-1 text-xs font-semibold text-white">
+              <div className="absolute top-2 right-2 rounded bg-surface-inverse px-2 py-1 text-xs font-semibold text-white">
                 OUT OF STOCK
               </div>
             )}
@@ -195,10 +195,10 @@ const ProductGrid: React.FC<ProductGridProps> = ({
           {/* Product Info */}
           <div className="p-4">
             <div className="mb-2">
-              <h3 className="text-text group-hover:text-brand line-clamp-2 text-sm font-medium transition-colors">
+              <h3 className="line-clamp-2 text-sm font-medium text-text transition-colors group-hover:text-brand">
                 {product.name}
               </h3>
-              <p className="text-muted text-sm">{product.brand}</p>
+              <p className="text-sm text-muted">{product.brand}</p>
             </div>
 
             {/* Rating */}
@@ -217,7 +217,7 @@ const ProductGrid: React.FC<ProductGridProps> = ({
                   </svg>
                 ))}
               </div>
-              <span className="text-muted ml-1 text-sm">({product.reviewCount})</span>
+              <span className="ml-1 text-sm text-muted">({product.reviewCount})</span>
             </div>
 
             {/* Colors */}
@@ -260,7 +260,7 @@ const ProductGrid: React.FC<ProductGridProps> = ({
                 />
               ))}
               {product.colors.length > 4 && (
-                <span className="text-muted text-xs">+{product.colors.length - 4}</span>
+                <span className="text-xs text-muted">+{product.colors.length - 4}</span>
               )}
             </div>
             {/* eslint-enable no-raw-primary-class/no-raw-primary-class */}
@@ -271,10 +271,10 @@ const ProductGrid: React.FC<ProductGridProps> = ({
                 {product.salePrice ? (
                   <>
                     <span className="text-error text-lg font-bold">${product.salePrice}</span>
-                    <span className="text-muted text-sm line-through">${product.price}</span>
+                    <span className="text-sm text-muted line-through">${product.price}</span>
                   </>
                 ) : (
-                  <span className="text-text text-lg font-bold">${product.price}</span>
+                  <span className="text-lg font-bold text-text">${product.price}</span>
                 )}
               </div>
 
@@ -284,7 +284,7 @@ const ProductGrid: React.FC<ProductGridProps> = ({
                 className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
                   product.inStock
                     ? 'bg-brand text-brand-fg hover:bg-brand-hover'
-                    : 'bg-border text-muted cursor-not-allowed'
+                    : 'cursor-not-allowed bg-border text-muted'
                 }`}
                 title={product.inStock ? 'Add to cart' : 'Out of stock'}
               >

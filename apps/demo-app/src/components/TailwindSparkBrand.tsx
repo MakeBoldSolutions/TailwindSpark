@@ -89,7 +89,7 @@ export const TailwindSparkBrand: React.FC<TailwindSparkBrandProps> = ({
         <div>
           <h3 className={config.titleClass}>
             {/* eslint-disable-next-line no-raw-primary-class/no-raw-primary-class */}
-            <span className="from-primary-600 to-accent-700 bg-gradient-to-r bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-primary-600 to-accent-700 bg-clip-text text-transparent">
               TailwindSpark
             </span>
           </h3>
@@ -108,7 +108,7 @@ export const TailwindSparkBrand: React.FC<TailwindSparkBrandProps> = ({
           <Logo size={config.logoSize} showText={false} />
           <h3 className={config.titleClass}>
             {/* eslint-disable-next-line no-raw-primary-class/no-raw-primary-class */}
-            <span className="from-primary-600 to-accent-700 bg-gradient-to-r bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-primary-600 to-accent-700 bg-clip-text text-transparent">
               TailwindSpark
             </span>
           </h3>
@@ -118,7 +118,7 @@ export const TailwindSparkBrand: React.FC<TailwindSparkBrandProps> = ({
           <Logo size={config.logoSize} showText={false} />
           <h3 className={config.titleClass}>
             {/* eslint-disable-next-line no-raw-primary-class/no-raw-primary-class */}
-            <span className="from-primary-600 to-accent-700 bg-gradient-to-r bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-primary-600 to-accent-700 bg-clip-text text-transparent">
               TailwindSpark
             </span>
           </h3>
@@ -134,7 +134,7 @@ export const TailwindSparkBrand: React.FC<TailwindSparkBrandProps> = ({
                 href="https://web.makeboldspark.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-brand hover:text-brand-hover font-semibold"
+                className="font-semibold text-brand hover:text-brand-hover"
               >
                 WebSpark Portfolio
               </a>{' '}
@@ -143,7 +143,7 @@ export const TailwindSparkBrand: React.FC<TailwindSparkBrandProps> = ({
                 href="https://markhazleton.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-brand hover:text-brand-hover font-semibold"
+                className="font-semibold text-brand hover:text-brand-hover"
               >
                 Mark Hazleton
               </a>

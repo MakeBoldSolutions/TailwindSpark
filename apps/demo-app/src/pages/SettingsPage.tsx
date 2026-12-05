@@ -37,15 +37,15 @@ const SettingsSection: React.FC<SettingsSectionProps> = ({
   icon,
   children,
 }) => (
-  <div className="rounded-panel border-border shadow-card overflow-hidden border bg-[var(--card-bg)]">
-    <div className="border-border border-b px-6 py-4">
+  <div className="rounded-panel shadow-card overflow-hidden border border-border bg-[var(--card-bg)]">
+    <div className="border-b border-border px-6 py-4">
       <div className="flex items-center gap-3">
-        <div className="rounded-control border-border bg-surface-alt text-brand flex h-8 w-8 items-center justify-center border">
+        <div className="rounded-control flex h-8 w-8 items-center justify-center border border-border bg-surface-alt text-brand">
           {icon}
         </div>
         <div>
-          <h3 className="text-text text-lg font-semibold">{title}</h3>
-          <p className="text-text-muted text-sm">{description}</p>
+          <h3 className="text-lg font-semibold text-text">{title}</h3>
+          <p className="text-sm text-text-muted">{description}</p>
         </div>
       </div>
     </div>
@@ -63,7 +63,7 @@ const FormField: React.FC<{
   required?: boolean;
 }> = ({ label, type = 'text', value, onChange, placeholder, description, required }) => (
   <div className="space-y-2">
-    <label className="text-text block text-sm font-medium">
+    <label className="block text-sm font-medium text-text">
       {label} {required && <span className="text-error">*</span>}
     </label>
     <input
@@ -72,9 +72,9 @@ const FormField: React.FC<{
       onChange={e => onChange(e.target.value)}
       placeholder={placeholder}
       required={required}
-      className="rounded-control border-border bg-surface text-text focus:border-brand focus:ring-brand/30 w-full border px-3 py-2 focus:ring-2 focus:outline-none"
+      className="rounded-control w-full border border-border bg-surface px-3 py-2 text-text focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none"
     />
-    {description && <p className="text-text-muted text-xs">{description}</p>}
+    {description && <p className="text-xs text-text-muted">{description}</p>}
   </div>
 );
 
@@ -86,12 +86,12 @@ const ToggleField: React.FC<{
 }> = ({ label, description, enabled, onChange }) => (
   <div className="flex items-center justify-between">
     <div className="flex-1">
-      <h4 className="text-text text-sm font-medium">{label}</h4>
-      <p className="text-text-muted text-sm">{description}</p>
+      <h4 className="text-sm font-medium text-text">{label}</h4>
+      <p className="text-sm text-text-muted">{description}</p>
     </div>
     <button
       type="button"
-      className={`focus:ring-brand/30 relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border border-transparent transition-colors duration-200 ease-in-out focus:ring-2 focus:ring-offset-2 focus:outline-none ${
+      className={`relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border border-transparent transition-colors duration-200 ease-in-out focus:ring-2 focus:ring-brand/30 focus:ring-offset-2 focus:outline-none ${
         enabled ? 'bg-brand' : 'bg-surface-hover'
       }`}
       role="switch"
@@ -102,7 +102,7 @@ const ToggleField: React.FC<{
     >
       <span
         aria-hidden="true"
-        className={`bg-surface pointer-events-none inline-block h-5 w-5 transform rounded-full shadow ring-0 transition duration-200 ease-in-out ${
+        className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-surface shadow ring-0 transition duration-200 ease-in-out ${
           enabled ? 'translate-x-5' : 'translate-x-0'
         }`}
       />
@@ -218,7 +218,7 @@ export const SettingsPage: React.FC = () => {
             />
             <div>
               {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
-              <label className="text-text mb-2 block text-sm font-medium">Timezone</label>
+              <label className="mb-2 block text-sm font-medium text-text">Timezone</label>
               <select
                 value={timezone}
                 onChange={e => {
@@ -226,7 +226,7 @@ export const SettingsPage: React.FC = () => {
                   setHasUnsavedChanges(true);
                 }}
                 title="Select timezone"
-                className="rounded-control border-border bg-surface text-text focus:border-brand focus:ring-brand/30 w-full border px-3 py-2 focus:ring-2 focus:outline-none"
+                className="rounded-control w-full border border-border bg-surface px-3 py-2 text-text focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none"
               >
                 <option value="UTC-12">UTC-12 (Baker Island)</option>
                 <option value="UTC-8">UTC-8 (Pacific)</option>
@@ -267,7 +267,7 @@ export const SettingsPage: React.FC = () => {
             />
             <div>
               {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
-              <label className="text-text mb-2 block text-sm font-medium">
+              <label className="mb-2 block text-sm font-medium text-text">
                 Session Timeout (minutes)
               </label>
               <input
@@ -281,7 +281,7 @@ export const SettingsPage: React.FC = () => {
                 }}
                 title="Session timeout in minutes"
                 placeholder="Enter timeout in minutes"
-                className="rounded-control border-border bg-surface text-text focus:border-brand focus:ring-brand/30 w-full border px-3 py-2 focus:ring-2 focus:outline-none"
+                className="rounded-control w-full border border-border bg-surface px-3 py-2 text-text focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none"
               />
             </div>
           </div>
@@ -342,7 +342,7 @@ export const SettingsPage: React.FC = () => {
           <div className="space-y-6">
             <div>
               {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
-              <label className="text-text mb-2 block text-sm font-medium">API Key</label>
+              <label className="mb-2 block text-sm font-medium text-text">API Key</label>
               <div className="flex gap-2">
                 <input
                   type="password"
@@ -350,11 +350,11 @@ export const SettingsPage: React.FC = () => {
                   readOnly
                   title="API Key (read-only)"
                   placeholder="API Key"
-                  className="rounded-control border-border bg-surface-alt text-text flex-1 cursor-not-allowed border px-3 py-2"
+                  className="rounded-control flex-1 cursor-not-allowed border border-border bg-surface-alt px-3 py-2 text-text"
                 />
                 <button
                   onClick={handleGenerateApiKey}
-                  className="rounded-control border-border bg-surface-alt text-text hover:bg-surface-hover border px-4 py-2 text-sm font-medium transition-colors"
+                  className="rounded-control border border-border bg-surface-alt px-4 py-2 text-sm font-medium text-text transition-colors hover:bg-surface-hover"
                 >
                   Regenerate
                 </button>
@@ -389,11 +389,11 @@ export const SettingsPage: React.FC = () => {
           icon={<IconCreditCard />}
         >
           <div className="space-y-4">
-            <div className="rounded-panel border-border bg-surface-alt border p-4">
+            <div className="rounded-panel border border-border bg-surface-alt p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h4 className="text-text font-medium">Pro Plan</h4>
-                  <p className="text-text-muted text-sm">$29/month • Next billing: Jan 15, 2024</p>
+                  <h4 className="font-medium text-text">Pro Plan</h4>
+                  <p className="text-sm text-text-muted">$29/month • Next billing: Jan 15, 2024</p>
                 </div>
                 <button className="rounded-control shadow-button bg-[var(--button-primary-bg)] px-4 py-2 text-sm font-medium text-[var(--button-primary-fg)] transition-colors hover:bg-[var(--button-primary-bg-hover)]">
                   Manage Subscription
@@ -401,13 +401,13 @@ export const SettingsPage: React.FC = () => {
               </div>
             </div>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <div className="rounded-panel border-border border p-4 text-center">
-                <div className="text-text text-2xl font-bold">1,234</div>
-                <div className="text-text-muted text-sm">API Calls This Month</div>
+              <div className="rounded-panel border border-border p-4 text-center">
+                <div className="text-2xl font-bold text-text">1,234</div>
+                <div className="text-sm text-text-muted">API Calls This Month</div>
               </div>
-              <div className="rounded-panel border-border border p-4 text-center">
-                <div className="text-text text-2xl font-bold">89%</div>
-                <div className="text-text-muted text-sm">Storage Used</div>
+              <div className="rounded-panel border border-border p-4 text-center">
+                <div className="text-2xl font-bold text-text">89%</div>
+                <div className="text-sm text-text-muted">Storage Used</div>
               </div>
             </div>
           </div>

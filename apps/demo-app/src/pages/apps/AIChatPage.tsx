@@ -72,7 +72,7 @@ const AIChatPage: FC = (): React.JSX.Element => {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
       <div className="mb-8 text-center">
-        <h1 className="text-text mb-2 text-3xl font-bold">AI Chat</h1>
+        <h1 className="mb-2 text-3xl font-bold text-text">AI Chat</h1>
         <p className="text-text-muted">
           Select an AI variant to start chatting — powered by PromptSpark
         </p>
@@ -85,13 +85,13 @@ const AIChatPage: FC = (): React.JSX.Element => {
           value={search}
           onChange={e => handleSearchChange(sanitizeInput(e.target.value))}
           placeholder="Search variants..."
-          className="border-border bg-surface text-text placeholder:text-text-muted focus:border-brand focus:ring-brand/30 flex-1 rounded-lg border px-4 py-2.5 focus:ring-2 focus:outline-none"
+          className="flex-1 rounded-lg border border-border bg-surface px-4 py-2.5 text-text placeholder:text-text-muted focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none"
           aria-label="Search AI variants"
         />
         <select
           value={catFilter ?? ''}
           onChange={e => handleCategoryChange(e.target.value ? e.target.value : null)}
-          className="border-border bg-surface text-text focus:border-brand focus:ring-brand/30 rounded-lg border px-4 py-2.5 focus:ring-2 focus:outline-none"
+          className="rounded-lg border border-border bg-surface px-4 py-2.5 text-text focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none"
           aria-label="Filter by category"
         >
           <option value="">All Categories</option>
@@ -104,17 +104,17 @@ const AIChatPage: FC = (): React.JSX.Element => {
       </div>
 
       {error && (
-        <div className="border-destructive/30 bg-destructive/5 text-destructive mb-6 rounded-lg border p-4 text-sm">
+        <div className="mb-6 rounded-lg border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive">
           {error}
         </div>
       )}
 
       {loading ? (
         <div className="flex justify-center py-12">
-          <div className="border-brand h-8 w-8 animate-spin rounded-full border-4 border-t-transparent" />
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-brand border-t-transparent" />
         </div>
       ) : filteredVariants.length === 0 ? (
-        <p className="text-text-muted py-12 text-center">
+        <p className="py-12 text-center text-text-muted">
           No variants found. Try adjusting your filters.
         </p>
       ) : (
@@ -122,7 +122,7 @@ const AIChatPage: FC = (): React.JSX.Element => {
           {/* Featured Variants */}
           {featuredVariants.length > 0 && !catFilter && !search && (
             <section className="mb-10">
-              <h2 className="text-text mb-4 text-xl font-semibold">⭐ Featured Variants</h2>
+              <h2 className="mb-4 text-xl font-semibold text-text">⭐ Featured Variants</h2>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {featuredVariants.map(variant => (
                   <VariantCard
@@ -140,7 +140,7 @@ const AIChatPage: FC = (): React.JSX.Element => {
           {/* Variants by Category */}
           {Object.entries(variantsByCategory).map(([category, variants]) => (
             <section key={category} className="mb-8">
-              <h2 className="text-text mb-4 text-lg font-semibold">{category}</h2>
+              <h2 className="mb-4 text-lg font-semibold text-text">{category}</h2>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {variants.map(variant => (
                   <VariantCard

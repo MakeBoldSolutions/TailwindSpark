@@ -140,7 +140,7 @@ export const PerformanceMonitor: React.FC = () => {
       {/* Toggle Button */}
       <button
         onClick={() => setIsVisible(!isVisible)}
-        className="bg-brand hover:bg-brand-hover focus:ring-focus-ring mb-2 rounded-full p-3 text-white shadow-lg transition-all focus:ring-2 focus:ring-offset-2 focus:outline-none"
+        className="mb-2 rounded-full bg-brand p-3 text-white shadow-lg transition-all hover:bg-brand-hover focus:ring-2 focus:ring-focus-ring focus:ring-offset-2 focus:outline-none"
         aria-label={isVisible ? 'Hide performance monitor' : 'Show performance monitor'}
         title="Performance Monitor"
       >
@@ -156,18 +156,18 @@ export const PerformanceMonitor: React.FC = () => {
 
       {/* Performance Panel */}
       {isVisible && (
-        <div className="border-border bg-surface min-w-80 rounded-lg border p-4 shadow-lg">
+        <div className="min-w-80 rounded-lg border border-border bg-surface p-4 shadow-lg">
           <div className="mb-3 flex items-center justify-between">
-            <h3 className="text-text text-sm font-semibold">Performance Monitor</h3>
-            <span className="bg-data-viz-2/10 text-data-viz-2 rounded-full px-2 py-1 text-xs font-medium">
+            <h3 className="text-sm font-semibold text-text">Performance Monitor</h3>
+            <span className="rounded-full bg-data-viz-2/10 px-2 py-1 text-xs font-medium text-data-viz-2">
               DEV
             </span>
           </div>
 
           <div className="space-y-2 text-sm">
             {/* Core Web Vitals */}
-            <div className="border-border border-b pb-2">
-              <h4 className="text-text mb-1 font-medium">Core Web Vitals</h4>
+            <div className="border-b border-border pb-2">
+              <h4 className="mb-1 font-medium text-text">Core Web Vitals</h4>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
@@ -210,20 +210,20 @@ export const PerformanceMonitor: React.FC = () => {
 
             {/* Runtime Metrics */}
             <div>
-              <h4 className="text-text mb-1 font-medium">Runtime</h4>
+              <h4 className="mb-1 font-medium text-text">Runtime</h4>
 
               <div className="space-y-1">
                 {metrics.memoryUsage && (
                   <div>
                     <span className="text-text-muted">Memory:</span>
-                    <span className="text-data-viz-4 ml-1 font-mono">{metrics.memoryUsage}MB</span>
+                    <span className="ml-1 font-mono text-data-viz-4">{metrics.memoryUsage}MB</span>
                   </div>
                 )}
 
                 {metrics.bundleSize && (
                   <div>
                     <span className="text-text-muted">Bundle:</span>
-                    <span className="text-data-viz-3 ml-1 font-mono">{metrics.bundleSize}</span>
+                    <span className="ml-1 font-mono text-data-viz-3">{metrics.bundleSize}</span>
                   </div>
                 )}
               </div>
@@ -231,7 +231,7 @@ export const PerformanceMonitor: React.FC = () => {
           </div>
 
           {/* Thresholds Legend */}
-          <div className="border-border mt-3 border-t pt-2">
+          <div className="mt-3 border-t border-border pt-2">
             <div className="flex items-center justify-between text-xs">
               <span className="text-data-viz-2">Good</span>
               <span className="text-data-viz-3">Needs Improvement</span>

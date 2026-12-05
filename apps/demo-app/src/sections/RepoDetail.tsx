@@ -31,28 +31,28 @@ export const RepoDetail: React.FC<RepoDetailProps> = ({ repository }) => {
     <div className="space-y-4 p-4">
       {/* AI Summary */}
       <div>
-        <h3 className="text-text mb-1 text-sm font-semibold">Summary</h3>
-        <div className="prose prose-sm text-text-muted prose-headings:text-text prose-a:text-brand prose-strong:text-text prose-code:text-text">
+        <h3 className="mb-1 text-sm font-semibold text-text">Summary</h3>
+        <div className="prose prose-sm prose-headings:text-text prose-a:text-brand prose-strong:text-text prose-code:text-text text-text-muted">
           <SafeMarkdown>{repository.summaryText}</SafeMarkdown>
         </div>
       </div>
 
       {/* Commit Activity */}
       <div>
-        <h3 className="text-text mb-2 flex items-center gap-1 text-sm font-semibold">
+        <h3 className="mb-2 flex items-center gap-1 text-sm font-semibold text-text">
           <GitCommit className="h-4 w-4" /> Commit Activity
         </h3>
         <div className="grid grid-cols-3 gap-2 text-center text-xs">
-          <div className="bg-surface-alt rounded-md p-2">
-            <div className="text-text text-lg font-bold">{commitHistory.recent_90d}</div>
+          <div className="rounded-md bg-surface-alt p-2">
+            <div className="text-lg font-bold text-text">{commitHistory.recent_90d}</div>
             <div className="text-text-muted">90 days</div>
           </div>
-          <div className="bg-surface-alt rounded-md p-2">
-            <div className="text-text text-lg font-bold">{commitHistory.recent_180d}</div>
+          <div className="rounded-md bg-surface-alt p-2">
+            <div className="text-lg font-bold text-text">{commitHistory.recent_180d}</div>
             <div className="text-text-muted">180 days</div>
           </div>
-          <div className="bg-surface-alt rounded-md p-2">
-            <div className="text-text text-lg font-bold">{commitHistory.recent_365d}</div>
+          <div className="rounded-md bg-surface-alt p-2">
+            <div className="text-lg font-bold text-text">{commitHistory.recent_365d}</div>
             <div className="text-text-muted">365 days</div>
           </div>
         </div>
@@ -61,7 +61,7 @@ export const RepoDetail: React.FC<RepoDetailProps> = ({ repository }) => {
             {commitHistory.patterns.map(pattern => (
               <span
                 key={pattern}
-                className="bg-brand/10 text-brand rounded-full px-2 py-0.5 text-xs"
+                className="rounded-full bg-brand/10 px-2 py-0.5 text-xs text-brand"
               >
                 {pattern}
               </span>
@@ -73,12 +73,12 @@ export const RepoDetail: React.FC<RepoDetailProps> = ({ repository }) => {
       {/* Languages */}
       {languageEntries.length > 0 && (
         <div>
-          <h3 className="text-text mb-2 text-sm font-semibold">Languages</h3>
+          <h3 className="mb-2 text-sm font-semibold text-text">Languages</h3>
           <div className="flex flex-wrap gap-1">
             {languageEntries.map(({ lang, pct }) => (
               <span
                 key={lang}
-                className="bg-surface-alt text-text-muted rounded px-2 py-0.5 text-xs"
+                className="rounded bg-surface-alt px-2 py-0.5 text-xs text-text-muted"
               >
                 {lang} {pct}%
               </span>
@@ -89,29 +89,29 @@ export const RepoDetail: React.FC<RepoDetailProps> = ({ repository }) => {
 
       {/* Attention Metrics */}
       <div>
-        <h3 className="text-text mb-2 flex items-center gap-1 text-sm font-semibold">
+        <h3 className="mb-2 flex items-center gap-1 text-sm font-semibold text-text">
           <Activity className="h-4 w-4" /> Health
         </h3>
         <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
-          <div className="bg-surface-alt rounded-md p-2 text-center">
-            <div className="text-text font-semibold">{attentionMetrics.tier}</div>
+          <div className="rounded-md bg-surface-alt p-2 text-center">
+            <div className="font-semibold text-text">{attentionMetrics.tier}</div>
             <div className="text-text-muted">Tier</div>
           </div>
-          <div className="bg-surface-alt rounded-md p-2 text-center">
-            <div className="text-text font-semibold">
+          <div className="rounded-md bg-surface-alt p-2 text-center">
+            <div className="font-semibold text-text">
               <Shield className="mx-auto h-4 w-4" />
               {attentionMetrics.components.security.overall_state}
             </div>
             <div className="text-text-muted">Security</div>
           </div>
-          <div className="bg-surface-alt rounded-md p-2 text-center">
-            <div className="text-text font-semibold">
+          <div className="rounded-md bg-surface-alt p-2 text-center">
+            <div className="font-semibold text-text">
               {attentionMetrics.components.pull_requests.total_open}
             </div>
             <div className="text-text-muted">Open PRs</div>
           </div>
-          <div className="bg-surface-alt rounded-md p-2 text-center">
-            <div className="text-text font-semibold">
+          <div className="rounded-md bg-surface-alt p-2 text-center">
+            <div className="font-semibold text-text">
               {attentionMetrics.components.dependencies.outdated_count}
             </div>
             <div className="text-text-muted">Outdated Deps</div>
@@ -122,14 +122,14 @@ export const RepoDetail: React.FC<RepoDetailProps> = ({ repository }) => {
       {/* Contributors */}
       {repository.contributorStats.length > 0 && (
         <div>
-          <h3 className="text-text mb-2 flex items-center gap-1 text-sm font-semibold">
+          <h3 className="mb-2 flex items-center gap-1 text-sm font-semibold text-text">
             <Users className="h-4 w-4" /> Contributors
           </h3>
           <div className="flex flex-wrap gap-2">
             {repository.contributorStats.map(c => (
               <span
                 key={c.login}
-                className="bg-surface-alt text-text-muted rounded px-2 py-0.5 text-xs"
+                className="rounded bg-surface-alt px-2 py-0.5 text-xs text-text-muted"
               >
                 {c.login} ({c.commits} commits)
               </span>
@@ -139,12 +139,12 @@ export const RepoDetail: React.FC<RepoDetailProps> = ({ repository }) => {
       )}
 
       {/* External Links */}
-      <div className="border-border flex flex-wrap gap-2 border-t pt-3">
+      <div className="flex flex-wrap gap-2 border-t border-border pt-3">
         <a
           href={repository.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-brand hover:bg-brand-hover inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-xs font-medium text-white transition-colors"
+          className="inline-flex items-center gap-1 rounded-md bg-brand px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brand-hover"
         >
           <ExternalLink className="h-3.5 w-3.5" /> GitHub
         </a>
@@ -153,7 +153,7 @@ export const RepoDetail: React.FC<RepoDetailProps> = ({ repository }) => {
             href={repository.homepage}
             target="_blank"
             rel="noopener noreferrer"
-            className="border-border bg-surface text-text hover:bg-surface-alt inline-flex items-center gap-1 rounded-md border px-3 py-1.5 text-xs font-medium transition-colors"
+            className="inline-flex items-center gap-1 rounded-md border border-border bg-surface px-3 py-1.5 text-xs font-medium text-text transition-colors hover:bg-surface-alt"
           >
             <ExternalLink className="h-3.5 w-3.5" /> Homepage
           </a>
@@ -163,7 +163,7 @@ export const RepoDetail: React.FC<RepoDetailProps> = ({ repository }) => {
             href={repository.pagesUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="border-border bg-surface text-text hover:bg-surface-alt inline-flex items-center gap-1 rounded-md border px-3 py-1.5 text-xs font-medium transition-colors"
+            className="inline-flex items-center gap-1 rounded-md border border-border bg-surface px-3 py-1.5 text-xs font-medium text-text transition-colors hover:bg-surface-alt"
           >
             <ExternalLink className="h-3.5 w-3.5" /> Pages
           </a>

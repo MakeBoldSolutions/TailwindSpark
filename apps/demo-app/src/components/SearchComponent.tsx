@@ -192,10 +192,10 @@ export const SearchComponent: React.FC<SearchComponentProps> = ({ isOpen, onClos
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center bg-[color:var(--modal-overlay)] pt-20 backdrop-blur-sm">
-      <div className="rounded-panel border-border shadow-modal mx-4 w-full max-w-2xl border bg-[var(--card-bg)]">
+      <div className="rounded-panel shadow-modal mx-4 w-full max-w-2xl border border-border bg-[var(--card-bg)]">
         {/* Search Header */}
-        <div className="border-border flex items-center gap-3 border-b p-4">
-          <Search className="text-muted h-5 w-5" />
+        <div className="flex items-center gap-3 border-b border-border p-4">
+          <Search className="h-5 w-5 text-muted" />
           <input
             type="text"
             placeholder="Search components, animations, demos..."
@@ -205,23 +205,23 @@ export const SearchComponent: React.FC<SearchComponentProps> = ({ isOpen, onClos
               setSelectedIndex(0);
             }}
             onKeyDown={handleKeyDown}
-            className="text-text placeholder-muted flex-1 border-none bg-transparent outline-none"
+            className="flex-1 border-none bg-transparent text-text placeholder-muted outline-none"
             /* eslint-disable-next-line jsx-a11y/no-autofocus */
             autoFocus
           />
           <button
             onClick={onClose}
-            className="rounded-control hover:bg-surface-hover p-1 transition-colors"
+            className="rounded-control p-1 transition-colors hover:bg-surface-hover"
             aria-label="Close search"
           >
-            <X className="text-muted h-5 w-5" />
+            <X className="h-5 w-5 text-muted" />
           </button>
         </div>
 
         {/* Search Results */}
         <div className="max-h-96 overflow-y-auto">
           {query.trim() && filteredResults.length === 0 && (
-            <div className="text-muted p-4 text-center">No results found for "{query}"</div>
+            <div className="p-4 text-center text-muted">No results found for "{query}"</div>
           )}
 
           {filteredResults.map((result, index) => (
@@ -229,7 +229,7 @@ export const SearchComponent: React.FC<SearchComponentProps> = ({ isOpen, onClos
               key={`${result.url}-${index}`}
               onClick={() => handleResultClick(result)}
               aria-label={`Open ${result.title}`}
-              className={`hover:bg-surface-hover w-full p-4 text-left transition-colors ${
+              className={`w-full p-4 text-left transition-colors hover:bg-surface-hover ${
                 index === selectedIndex ? 'bg-surface-hover' : ''
               }`}
             >
@@ -247,13 +247,13 @@ export const SearchComponent: React.FC<SearchComponentProps> = ({ isOpen, onClos
                 />
                 <div className="flex-1">
                   <div
-                    className="text-text font-medium"
+                    className="font-medium text-text"
                     style={{ fontFamily: 'var(--font-display)' }}
                   >
                     {result.title}
                   </div>
-                  <div className="text-muted mt-1 text-sm">{result.description}</div>
-                  <div className="text-muted mt-1 text-xs capitalize">{result.category}</div>
+                  <div className="mt-1 text-sm text-muted">{result.description}</div>
+                  <div className="mt-1 text-xs text-muted capitalize">{result.category}</div>
                 </div>
               </div>
             </button>
@@ -262,7 +262,7 @@ export const SearchComponent: React.FC<SearchComponentProps> = ({ isOpen, onClos
 
         {/* Search Tips */}
         {query.trim() && filteredResults.length > 0 && (
-          <div className="text-muted border border-t p-4 text-xs">
+          <div className="border border-t p-4 text-xs text-muted">
             <div className="flex items-center justify-between">
               <span>Use ↑↓ to navigate, Enter to select, Esc to close</span>
               <span>

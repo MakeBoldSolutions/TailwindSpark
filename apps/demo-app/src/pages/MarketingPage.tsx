@@ -91,7 +91,7 @@ export const MarketingPage: React.FC = () => {
       {/* Hero Section */}
       <section className="relative flex min-h-screen items-center justify-center overflow-hidden">
         {/* Animated Background */}
-        <div className="from-data-viz-3 via-brand to-brand-hover absolute inset-0 bg-gradient-to-br">
+        <div className="absolute inset-0 bg-gradient-to-br from-data-viz-3 via-brand to-brand-hover">
           <div className="bg-pattern-dots parallax-element absolute inset-0 transform opacity-30 transition-transform duration-1000 ease-out" />
         </div>
 
@@ -99,7 +99,7 @@ export const MarketingPage: React.FC = () => {
           <div className="translate-y-10 animate-[fadeInUp_1s_ease-out_0.2s_both] opacity-0">
             <h1 className="mb-6 text-5xl leading-tight font-bold text-white md:text-7xl">
               Ignite Your Brand's
-              <span className="from-data-viz-7 to-data-viz-5 block bg-gradient-to-r bg-clip-text text-transparent">
+              <span className="block bg-gradient-to-r from-data-viz-7 to-data-viz-5 bg-clip-text text-transparent">
                 Digital Spark
               </span>
             </h1>
@@ -113,7 +113,7 @@ export const MarketingPage: React.FC = () => {
           </div>
 
           <div className="flex translate-y-10 animate-[fadeInUp_1s_ease-out_0.6s_both] flex-col justify-center gap-4 opacity-0 sm:flex-row">
-            <button className="border-border bg-surface text-text shadow-card hover:bg-surface-alt transform rounded-full border px-8 py-4 font-semibold transition-all duration-300 hover:scale-105 hover:shadow-lg">
+            <button className="shadow-card transform rounded-full border border-border bg-surface px-8 py-4 font-semibold text-text transition-all duration-300 hover:scale-105 hover:bg-surface-alt hover:shadow-lg">
               Start Your Project
             </button>
             <button className="rounded-full border border-white/40 px-8 py-4 font-semibold text-white transition-all duration-300 hover:bg-white/10">
@@ -134,8 +134,8 @@ export const MarketingPage: React.FC = () => {
       <section className="bg-surface-alt py-20" id="services">
         <div className="mx-auto max-w-7xl px-4">
           <div className="mb-16 text-center">
-            <h2 className="text-text mb-4 text-4xl font-bold md:text-5xl">Our Services</h2>
-            <p className="text-text-muted mx-auto max-w-3xl text-xl">
+            <h2 className="mb-4 text-4xl font-bold text-text md:text-5xl">Our Services</h2>
+            <p className="mx-auto max-w-3xl text-xl text-text-muted">
               We offer comprehensive digital solutions to elevate your brand and drive business
               growth
             </p>
@@ -145,16 +145,16 @@ export const MarketingPage: React.FC = () => {
             {services.map((service, index) => (
               <div
                 key={index}
-                className="group bg-surface transform rounded-2xl p-8 shadow-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl"
+                className="group transform rounded-2xl bg-surface p-8 shadow-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl"
               >
                 <div className="mb-6 text-6xl transition-transform duration-300 group-hover:scale-110">
                   {service.icon}
                 </div>
-                <h3 className="text-text mb-4 text-2xl font-bold">{service.title}</h3>
-                <p className="text-text-muted mb-6 leading-relaxed">{service.description}</p>
+                <h3 className="mb-4 text-2xl font-bold text-text">{service.title}</h3>
+                <p className="mb-6 leading-relaxed text-text-muted">{service.description}</p>
                 <ul className="space-y-2">
                   {service.features.map((feature, idx) => (
-                    <li key={idx} className="text-text flex items-center">
+                    <li key={idx} className="flex items-center text-text">
                       <svg
                         className="text-success mr-3 h-5 w-5"
                         fill="currentColor"
@@ -180,8 +180,8 @@ export const MarketingPage: React.FC = () => {
       <section className="bg-surface py-20" id="portfolio">
         <div className="mx-auto max-w-7xl px-4">
           <div className="mb-16 text-center">
-            <h2 className="text-text mb-4 text-4xl font-bold md:text-5xl">Our Portfolio</h2>
-            <p className="text-text-muted mx-auto max-w-3xl text-xl">
+            <h2 className="mb-4 text-4xl font-bold text-text md:text-5xl">Our Portfolio</h2>
+            <p className="mx-auto max-w-3xl text-xl text-text-muted">
               Discover the impact of our work through these selected case studies
             </p>
           </div>
@@ -200,7 +200,7 @@ export const MarketingPage: React.FC = () => {
                 />
                 <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-all duration-300 group-hover:bg-black/75">
                   <div className="translate-y-4 transform p-6 text-center text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                    <span className="bg-brand mb-2 inline-block rounded-full px-3 py-1 text-sm font-medium text-[var(--button-primary-fg)]">
+                    <span className="mb-2 inline-block rounded-full bg-brand px-3 py-1 text-sm font-medium text-[var(--button-primary-fg)]">
                       {item.category}
                     </span>
                     <h3 className="mb-2 text-xl font-bold">{item.title}</h3>
@@ -217,14 +217,14 @@ export const MarketingPage: React.FC = () => {
       <section className="bg-surface-alt py-20" id="testimonials">
         <div className="mx-auto max-w-4xl px-4">
           <div className="mb-16 text-center">
-            <h2 className="text-text mb-4 text-4xl font-bold md:text-5xl">What Our Clients Say</h2>
-            <p className="text-text-muted text-xl">
+            <h2 className="mb-4 text-4xl font-bold text-text md:text-5xl">What Our Clients Say</h2>
+            <p className="text-xl text-text-muted">
               Don't just take our word for it - hear from our satisfied clients
             </p>
           </div>
 
           <div className="relative">
-            <div className="bg-surface rounded-2xl p-8 shadow-2xl md:p-12">
+            <div className="rounded-2xl bg-surface p-8 shadow-2xl md:p-12">
               <div className="mb-6 flex items-center">
                 {[...Array(testimonials[activeTestimonial].rating)].map((_, i) => (
                   <svg
@@ -238,7 +238,7 @@ export const MarketingPage: React.FC = () => {
                 ))}
               </div>
 
-              <blockquote className="text-text-muted mb-8 text-xl leading-relaxed italic md:text-2xl">
+              <blockquote className="mb-8 text-xl leading-relaxed text-text-muted italic md:text-2xl">
                 "{testimonials[activeTestimonial].content}"
               </blockquote>
 
@@ -249,7 +249,7 @@ export const MarketingPage: React.FC = () => {
                   className="mr-4 h-16 w-16 rounded-full object-cover"
                 />
                 <div>
-                  <h4 className="text-text font-bold">{testimonials[activeTestimonial].name}</h4>
+                  <h4 className="font-bold text-text">{testimonials[activeTestimonial].name}</h4>
                   <p className="text-text-muted">{testimonials[activeTestimonial].role}</p>
                 </div>
               </div>
@@ -273,7 +273,7 @@ export const MarketingPage: React.FC = () => {
       </section>
 
       {/* Contact Section */}
-      <section className="from-brand to-data-viz-3 bg-gradient-to-br py-20" id="contact">
+      <section className="bg-gradient-to-br from-brand to-data-viz-3 py-20" id="contact">
         <div className="mx-auto max-w-6xl px-4">
           <div className="mb-16 text-center">
             <h2 className="mb-4 text-4xl font-bold text-white md:text-5xl">
@@ -286,12 +286,12 @@ export const MarketingPage: React.FC = () => {
 
           <div className="grid gap-12 lg:grid-cols-2">
             {/* Contact Form */}
-            <div className="bg-surface rounded-2xl p-8 shadow-2xl">
-              <h3 className="text-text mb-6 text-2xl font-bold">Send us a message</h3>
+            <div className="rounded-2xl bg-surface p-8 shadow-2xl">
+              <h3 className="mb-6 text-2xl font-bold text-text">Send us a message</h3>
 
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
-                  <label htmlFor="name" className="text-text mb-2 block text-sm font-medium">
+                  <label htmlFor="name" className="mb-2 block text-sm font-medium text-text">
                     Full Name *
                   </label>
                   <input
@@ -303,7 +303,7 @@ export const MarketingPage: React.FC = () => {
                     className={`w-full rounded-lg border-2 px-4 py-3 transition-colors duration-300 ${
                       formErrors.name
                         ? 'border-error focus:border-error focus:ring-error'
-                        : 'focus:border-brand focus:ring-brand border'
+                        : 'border focus:border-brand focus:ring-brand'
                     }`}
                     placeholder="Your full name"
                   />
@@ -311,7 +311,7 @@ export const MarketingPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="text-text mb-2 block text-sm font-medium">
+                  <label htmlFor="email" className="mb-2 block text-sm font-medium text-text">
                     Email Address *
                   </label>
                   <input
@@ -323,7 +323,7 @@ export const MarketingPage: React.FC = () => {
                     className={`w-full rounded-lg border-2 px-4 py-3 transition-colors duration-300 ${
                       formErrors.email
                         ? 'border-error focus:border-error focus:ring-error'
-                        : 'focus:border-brand focus:ring-brand border'
+                        : 'border focus:border-brand focus:ring-brand'
                     }`}
                     placeholder="your@email.com"
                   />
@@ -333,7 +333,7 @@ export const MarketingPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="company" className="text-text mb-2 block text-sm font-medium">
+                  <label htmlFor="company" className="mb-2 block text-sm font-medium text-text">
                     Company
                   </label>
                   <input
@@ -342,13 +342,13 @@ export const MarketingPage: React.FC = () => {
                     name="company"
                     value={formData.company}
                     onChange={handleInputChange}
-                    className="focus:border-brand focus:ring-brand w-full rounded-lg border border-2 px-4 py-3 transition-colors duration-300"
+                    className="w-full rounded-lg border border-2 px-4 py-3 transition-colors duration-300 focus:border-brand focus:ring-brand"
                     placeholder="Your company name"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="message" className="text-text mb-2 block text-sm font-medium">
+                  <label htmlFor="message" className="mb-2 block text-sm font-medium text-text">
                     Message *
                   </label>
                   <textarea
@@ -360,7 +360,7 @@ export const MarketingPage: React.FC = () => {
                     className={`w-full resize-none rounded-lg border-2 px-4 py-3 transition-colors duration-300 ${
                       formErrors.message
                         ? 'border-error focus:border-error focus:ring-error'
-                        : 'focus:border-brand focus:ring-brand border'
+                        : 'border focus:border-brand focus:ring-brand'
                     }`}
                     placeholder="Tell us about your project..."
                   />
@@ -376,8 +376,8 @@ export const MarketingPage: React.FC = () => {
                     formStatus === 'success'
                       ? 'bg-success hover:bg-success/90 text-white'
                       : formStatus === 'submitting'
-                        ? 'bg-muted cursor-not-allowed text-white'
-                        : 'bg-brand hover:bg-brand-hover transform text-white shadow-lg hover:scale-105 hover:shadow-xl'
+                        ? 'cursor-not-allowed bg-muted text-white'
+                        : 'transform bg-brand text-white shadow-lg hover:scale-105 hover:bg-brand-hover hover:shadow-xl'
                   }`}
                 >
                   {formStatus === 'submitting' && (

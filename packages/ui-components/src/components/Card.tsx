@@ -58,13 +58,13 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
         {...props}
       >
         {header && (
-          <div className="border-border mb-4 border-b pb-4 last:mb-0 last:border-b-0 last:pb-0">
+          <div className="mb-4 border-b border-border pb-4 last:mb-0 last:border-b-0 last:pb-0">
             {header}
           </div>
         )}
         <div className={padding === 'none' ? cardPadding.md : ''}>{children}</div>
         {footer && (
-          <div className="border-border mt-4 border-t pt-4 first:mt-0 first:border-t-0 first:pt-0">
+          <div className="mt-4 border-t border-border pt-4 first:mt-0 first:border-t-0 first:pt-0">
             {footer}
           </div>
         )}
@@ -102,8 +102,8 @@ export const CardHeader = React.forwardRef<HTMLDivElement, CardHeaderProps>(
   ({ className, title, subtitle, children, ...props }, ref) => {
     return (
       <div ref={ref} className={clsx('space-y-1', className)} {...props}>
-        {title && <h3 className="text-text text-lg font-semibold">{title}</h3>}
-        {subtitle && <p className="text-text-muted text-sm">{subtitle}</p>}
+        {title && <h3 className="text-lg font-semibold text-text">{title}</h3>}
+        {subtitle && <p className="text-sm text-text-muted">{subtitle}</p>}
         {children}
       </div>
     );

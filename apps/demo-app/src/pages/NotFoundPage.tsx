@@ -12,20 +12,20 @@ const NotFoundPage: FC = (): React.JSX.Element => {
       <span className="mb-4 text-6xl" aria-hidden="true">
         🔍
       </span>
-      <h1 className="text-text mb-2 text-3xl font-bold">Page Not Found</h1>
-      <p className="text-text-muted mb-8">
+      <h1 className="mb-2 text-3xl font-bold text-text">Page Not Found</h1>
+      <p className="mb-8 text-text-muted">
         The page you&apos;re looking for doesn&apos;t exist or has been moved.
       </p>
       <div className="flex gap-4">
         <Link
           to="/"
-          className="bg-brand hover:bg-brand/90 rounded-lg px-6 py-2.5 font-medium text-white transition"
+          className="rounded-lg bg-brand px-6 py-2.5 font-medium text-white transition hover:bg-brand/90"
         >
           Go Home
         </Link>
         <Link
           to="/apps"
-          className="border-border bg-surface text-text hover:bg-surface-alt rounded-lg border px-6 py-2.5 font-medium transition"
+          className="rounded-lg border border-border bg-surface px-6 py-2.5 font-medium text-text transition hover:bg-surface-alt"
         >
           Explore Apps
         </Link>

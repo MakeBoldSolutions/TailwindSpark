@@ -70,18 +70,18 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
   ];
 
   return (
-    <div className="bg-surface flex h-screen">
+    <div className="flex h-screen bg-surface">
       {/* Sidebar */}
       <div
-        className={`bg-surface fixed inset-y-0 left-0 z-50 w-64 transform border border-r ${
+        className={`fixed inset-y-0 left-0 z-50 w-64 transform border border-r bg-surface ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         } transition-transform duration-300 ease-in-out lg:translate-x-0`}
       >
         <div className="flex items-center gap-3 border border-b p-6">
           <Logo size="sm" showText={false} />
           <div>
-            <h1 className="text-text font-bold">TailwindSpark</h1>
-            <p className="text-muted text-xs">Dashboard Demo</p>
+            <h1 className="font-bold text-text">TailwindSpark</h1>
+            <p className="text-xs text-muted">Dashboard Demo</p>
           </div>
         </div>
 
@@ -93,7 +93,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
                   to={item.href}
                   className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 ${
                     location.pathname === item.href
-                      ? 'bg-brand/10 dark:bg-brand/20 text-brand'
+                      ? 'bg-brand/10 text-brand dark:bg-brand/20'
                       : 'text-muted hover:bg-surface-alt hover:text-text'
                   }`}
                 >
@@ -108,7 +108,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
           <div className="mt-8 border border-t pt-4">
             <Link
               to="/"
-              className="text-muted hover:bg-surface-alt hover:text-text flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200"
+              className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-muted transition-all duration-200 hover:bg-surface-alt hover:text-text"
             >
               <span className="text-lg">🏠</span>
               Back to Main App
@@ -118,12 +118,12 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
 
         <div className="absolute right-0 bottom-0 left-0 border border-t p-4">
           <div className="flex items-center gap-3">
-            <div className="from-brand to-accent-700 flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br text-sm font-medium text-white">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-brand to-accent-700 text-sm font-medium text-white">
               MH
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-text truncate text-sm font-medium">Mark Hazleton</p>
-              <p className="text-muted text-xs">WebSpark Creator</p>
+              <p className="truncate text-sm font-medium text-text">Mark Hazleton</p>
+              <p className="text-xs text-muted">WebSpark Creator</p>
             </div>
           </div>
           <div className="mt-2 border border-t pt-2">
@@ -131,7 +131,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
               href="https://web.makeboldspark.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-brand hover:text-brand-hover text-xs"
+              className="text-xs text-brand hover:text-brand-hover"
             >
               WebSpark Portfolio →
             </a>
@@ -151,20 +151,20 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
       {/* Main Content */}
       <div className="flex flex-1 flex-col overflow-hidden lg:ml-64">
         {/* Header */}
-        <header className="bg-surface-alt sticky top-0 z-30 border border-b">
+        <header className="sticky top-0 z-30 border border-b bg-surface-alt">
           <div className="flex items-center justify-between px-6 py-4">
             <div className="flex items-center gap-4">
               <button
                 onClick={() => setSidebarOpen(!sidebarOpen)}
-                className="bg-surface-alt hover:bg-border rounded-lg p-2 transition-colors lg:hidden"
+                className="rounded-lg bg-surface-alt p-2 transition-colors hover:bg-border lg:hidden"
                 aria-label="Toggle sidebar"
                 title="Toggle sidebar"
               >
                 <IconMenu />
               </button>
               <div>
-                <h1 className="text-text text-2xl font-bold">{pageTitle}</h1>
-                {pageDescription && <p className="text-muted mt-1 text-sm">{pageDescription}</p>}
+                <h1 className="text-2xl font-bold text-text">{pageTitle}</h1>
+                {pageDescription && <p className="mt-1 text-sm text-muted">{pageDescription}</p>}
               </div>
             </div>
 
@@ -173,18 +173,18 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
               {headerActions}
 
               {/* Search */}
-              <div className="bg-surface-alt hidden max-w-md items-center gap-2 rounded-lg px-3 py-2 md:flex">
+              <div className="hidden max-w-md items-center gap-2 rounded-lg bg-surface-alt px-3 py-2 md:flex">
                 <IconSearch />
                 <input
                   type="text"
                   placeholder="Search..."
-                  className="text-text placeholder-muted flex-1 border-none bg-transparent text-sm outline-none"
+                  className="flex-1 border-none bg-transparent text-sm text-text placeholder-muted outline-none"
                 />
               </div>
 
               {/* Notifications */}
               <button
-                className="bg-surface-alt hover:bg-border relative rounded-lg p-2 transition-colors"
+                className="relative rounded-lg bg-surface-alt p-2 transition-colors hover:bg-border"
                 aria-label="View notifications"
                 title="View notifications"
               >
@@ -194,17 +194,17 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
 
               {/* Profile */}
               <div className="flex items-center gap-2">
-                <div className="from-brand to-accent-700 flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br text-sm font-medium text-white">
+                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-brand to-accent-700 text-sm font-medium text-white">
                   JD
                 </div>
-                <span className="text-text hidden text-sm font-medium md:block">John Doe</span>
+                <span className="hidden text-sm font-medium text-text md:block">John Doe</span>
               </div>
             </div>
           </div>
         </header>
 
         {/* Main Content Area */}
-        <main className="bg-surface flex-1 overflow-x-hidden overflow-y-auto">{children}</main>
+        <main className="flex-1 overflow-x-hidden overflow-y-auto bg-surface">{children}</main>
       </div>
     </div>
   );

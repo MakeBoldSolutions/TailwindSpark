@@ -74,9 +74,9 @@ export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
       <div className={`flex flex-col items-center justify-center gap-4 ${className}`}>
         <div className="relative">
           <Logo size={size === 'sm' ? 'md' : size === 'md' ? 'lg' : 'xl'} showText={false} />
-          <div className="bg-brand/20 absolute inset-0 animate-pulse rounded-full"></div>
+          <div className="absolute inset-0 animate-pulse rounded-full bg-brand/20"></div>
         </div>
-        {message && <p className="text-muted animate-pulse text-sm">{message}</p>}
+        {message && <p className="animate-pulse text-sm text-muted">{message}</p>}
       </div>
     );
   }

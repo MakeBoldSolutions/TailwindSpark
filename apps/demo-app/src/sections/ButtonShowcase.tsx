@@ -27,15 +27,15 @@ export const ButtonShowcase: React.FC = () => {
   return (
     <section className="space-y-8">
       <div>
-        <h2 className="text-text mb-4 text-2xl font-bold">Button Components</h2>
-        <p className="text-text-muted mb-6">
+        <h2 className="mb-4 text-2xl font-bold text-text">Button Components</h2>
+        <p className="mb-6 text-text-muted">
           Interactive buttons with multiple variants, sizes, and states.
         </p>
       </div>
 
       {/* Variants */}
       <div className="space-y-4">
-        <h3 className="text-text text-lg font-semibold">Variants</h3>
+        <h3 className="text-lg font-semibold text-text">Variants</h3>
         <div className="flex flex-wrap gap-3">
           <Button variant="primary">Primary</Button>
           <Button variant="secondary">Secondary</Button>
@@ -48,7 +48,7 @@ export const ButtonShowcase: React.FC = () => {
 
       {/* Sizes */}
       <div className="space-y-4">
-        <h3 className="text-text text-lg font-semibold">Sizes</h3>
+        <h3 className="text-lg font-semibold text-text">Sizes</h3>
         <div className="flex flex-wrap items-center gap-3">
           <Button size="sm">Small</Button>
           <Button size="md">Medium</Button>
@@ -59,7 +59,7 @@ export const ButtonShowcase: React.FC = () => {
 
       {/* With Icons */}
       <div className="space-y-4">
-        <h3 className="text-text text-lg font-semibold">With Icons</h3>
+        <h3 className="text-lg font-semibold text-text">With Icons</h3>
         <div className="flex flex-wrap gap-3">
           <Button leftIcon={<Download size={16} />}>Download</Button>
           <Button variant="secondary" rightIcon={<Star size={16} />}>
@@ -73,7 +73,7 @@ export const ButtonShowcase: React.FC = () => {
 
       {/* States */}
       <div className="space-y-4">
-        <h3 className="text-text text-lg font-semibold">States</h3>
+        <h3 className="text-lg font-semibold text-text">States</h3>
         <div className="flex flex-wrap gap-3">
           <Button disabled>Disabled</Button>
           <Button loading={loading} onClick={handleAsyncAction}>
@@ -85,7 +85,7 @@ export const ButtonShowcase: React.FC = () => {
 
       {/* Responsive Grid */}
       <div className="space-y-4">
-        <h3 className="text-text text-lg font-semibold">Responsive Layout</h3>
+        <h3 className="text-lg font-semibold text-text">Responsive Layout</h3>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <Button variant="primary">Button 1</Button>
           <Button variant="secondary">Button 2</Button>

@@ -16,13 +16,13 @@ export const MiniAppCard: React.FC<MiniAppCardProps> = props => {
   const { app } = props;
 
   return (
-    <div className="border-border bg-surface flex flex-col rounded-lg border p-6 shadow-sm transition-shadow hover:shadow-md">
+    <div className="flex flex-col rounded-lg border border-border bg-surface p-6 shadow-sm transition-shadow hover:shadow-md">
       <div className="mb-4 text-4xl">{app.icon}</div>
-      <h2 className="text-text mb-2 text-xl font-semibold">{app.name}</h2>
-      <p className="text-text-muted mb-6 flex-1">{app.description}</p>
+      <h2 className="mb-2 text-xl font-semibold text-text">{app.name}</h2>
+      <p className="mb-6 flex-1 text-text-muted">{app.description}</p>
       <Link
         to={app.route}
-        className="bg-brand hover:bg-brand-hover inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium text-white transition-colors"
+        className="inline-flex items-center justify-center rounded-md bg-brand px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-hover"
         aria-label={`Launch ${app.name}`}
       >
         Launch

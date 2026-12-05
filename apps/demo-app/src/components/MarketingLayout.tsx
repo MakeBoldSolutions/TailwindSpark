@@ -54,7 +54,7 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
   };
 
   return (
-    <div className="bg-surface text-text min-h-screen scroll-smooth">
+    <div className="min-h-screen scroll-smooth bg-surface text-text">
       {/* Navigation */}
       <nav
         className={`fixed top-0 right-0 left-0 z-50 transition-all duration-300 ${
@@ -78,7 +78,7 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
                 <Link
                   to="/demos"
                   className={`transform px-3 py-2 text-sm font-medium transition-colors duration-300 hover:scale-105 ${
-                    isScrolled ? 'text-text hover:text-brand' : 'hover:text-brand-fg text-white'
+                    isScrolled ? 'text-text hover:text-brand' : 'text-white hover:text-brand-fg'
                   }`}
                 >
                   ← Back to Demos
@@ -94,7 +94,7 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
                     key={item.name}
                     onClick={() => scrollToSection(item.id)}
                     className={`transform px-3 py-2 text-sm font-medium transition-colors duration-300 hover:scale-105 ${
-                      isScrolled ? 'text-text hover:text-brand' : 'hover:text-brand-fg text-white'
+                      isScrolled ? 'text-text hover:text-brand' : 'text-white hover:text-brand-fg'
                     }`}
                   >
                     {item.name}
@@ -110,8 +110,8 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
                 onClick={toggleTheme}
                 className={`rounded-lg p-2 transition-colors duration-300 ${
                   isScrolled
-                    ? 'text-text hover:text-brand hover:bg-surface-alt'
-                    : 'hover:text-brand-fg text-white hover:bg-white/10'
+                    ? 'text-text hover:bg-surface-alt hover:text-brand'
+                    : 'text-white hover:bg-white/10 hover:text-brand-fg'
                 }`}
                 aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
               >
@@ -141,8 +141,8 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
                 onClick={() => scrollToSection('contact')}
                 className={`transform rounded-full px-6 py-2 font-semibold transition-all duration-300 hover:scale-105 ${
                   isScrolled
-                    ? 'bg-brand hover:bg-brand-hover text-white shadow-lg hover:shadow-xl'
-                    : 'text-brand hover:bg-surface-alt bg-white shadow-lg hover:shadow-xl'
+                    ? 'bg-brand text-white shadow-lg hover:bg-brand-hover hover:shadow-xl'
+                    : 'bg-white text-brand shadow-lg hover:bg-surface-alt hover:shadow-xl'
                 }`}
               >
                 Get Started
@@ -154,7 +154,7 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 className={`rounded-md p-2 transition-colors duration-300 ${
-                  isScrolled ? 'text-muted hover:text-text' : 'hover:text-brand-fg text-white'
+                  isScrolled ? 'text-muted hover:text-text' : 'text-white hover:text-brand-fg'
                 }`}
                 aria-label="Toggle mobile menu"
               >
@@ -186,7 +186,7 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
             <div className="space-y-1 bg-white px-2 pt-2 pb-3 shadow-lg backdrop-blur-md">
               <Link
                 to="/demos"
-                className="text-text hover:bg-surface-alt hover:text-brand block w-full rounded-md px-3 py-2 text-left text-base font-medium transition-colors duration-200"
+                className="block w-full rounded-md px-3 py-2 text-left text-base font-medium text-text transition-colors duration-200 hover:bg-surface-alt hover:text-brand"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 ← Back to Demos
@@ -202,14 +202,14 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
                 <button
                   key={item.name}
                   onClick={() => scrollToSection(item.id)}
-                  className="text-text hover:bg-surface-alt hover:text-brand block w-full rounded-md px-3 py-2 text-left text-base font-medium transition-colors duration-200"
+                  className="block w-full rounded-md px-3 py-2 text-left text-base font-medium text-text transition-colors duration-200 hover:bg-surface-alt hover:text-brand"
                 >
                   {item.name}
                 </button>
               ))}
               <button
                 onClick={() => scrollToSection('contact')}
-                className="bg-brand hover:bg-brand-hover mt-4 w-full rounded-full px-4 py-2 font-semibold text-white transition-colors duration-300"
+                className="mt-4 w-full rounded-full bg-brand px-4 py-2 font-semibold text-white transition-colors duration-300 hover:bg-brand-hover"
               >
                 Get Started
               </button>
@@ -222,19 +222,19 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
       <main>{children}</main>
 
       {/* Footer */}
-      <footer className="bg-surface-inverse text-text-inverse py-16">
+      <footer className="bg-surface-inverse py-16 text-text-inverse">
         <div className="mx-auto max-w-7xl px-4">
           <div className="grid gap-8 md:grid-cols-4">
             {/* Company Info */}
             <div className="md:col-span-2">
               <div className="mb-6 flex items-center">
                 {/* eslint-disable-next-line no-raw-primary-class/no-raw-primary-class */}
-                <div className="from-primary-600 to-accent-700 mr-3 flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-r">
+                <div className="mr-3 flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-r from-primary-600 to-accent-700">
                   <span className="text-xl font-bold text-white">⚡</span>
                 </div>
                 <span className="text-xl font-bold">TailwindSpark</span>
               </div>
-              <p className="text-muted mb-6 max-w-md">
+              <p className="mb-6 max-w-md text-muted">
                 A WebSpark by Mark Hazleton production. We create extraordinary digital experiences
                 that ignite your brand's potential and drive meaningful results.
               </p>
@@ -249,7 +249,7 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
                   <a
                     key={social.name}
                     href="#"
-                    className="bg-surface hover:bg-border transform rounded-lg p-3 transition-colors duration-300 hover:scale-110"
+                    className="transform rounded-lg bg-surface p-3 transition-colors duration-300 hover:scale-110 hover:bg-border"
                     aria-label={`Follow us on ${social.name}`}
                   >
                     <span className="text-xl">{social.icon}</span>
@@ -271,7 +271,7 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
                   <li key={link.name}>
                     <button
                       onClick={() => scrollToSection(link.id)}
-                      className="text-muted hover:text-text-inverse transition-colors duration-300"
+                      className="text-muted transition-colors duration-300 hover:text-text-inverse"
                     >
                       {link.name}
                     </button>
@@ -283,17 +283,17 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
             {/* Newsletter */}
             <div>
               <h4 className="mb-6 text-lg font-semibold">Stay Updated</h4>
-              <p className="text-muted mb-4">
+              <p className="mb-4 text-muted">
                 Subscribe to our newsletter for the latest updates and insights.
               </p>
               <div className="flex">
                 <input
                   type="email"
                   placeholder="Enter your email"
-                  className="border-border bg-surface text-text focus:border-brand flex-1 rounded-l-lg border px-4 py-2 focus:outline-none"
+                  className="flex-1 rounded-l-lg border border-border bg-surface px-4 py-2 text-text focus:border-brand focus:outline-none"
                 />
                 <button
-                  className="bg-brand hover:bg-brand-hover rounded-r-lg px-4 py-2 transition-colors duration-300"
+                  className="rounded-r-lg bg-brand px-4 py-2 transition-colors duration-300 hover:bg-brand-hover"
                   aria-label="Subscribe to newsletter"
                 >
                   <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
@@ -304,22 +304,22 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
             </div>
           </div>
 
-          <div className="border-border mt-12 flex flex-col items-center justify-between border-t pt-8 md:flex-row">
-            <p className="text-muted text-sm">
+          <div className="mt-12 flex flex-col items-center justify-between border-t border-border pt-8 md:flex-row">
+            <p className="text-sm text-muted">
               © 2025 TailwindSpark. A WebSpark by Mark Hazleton production. All rights reserved.
             </p>
             <div className="mt-4 flex space-x-6 md:mt-0">
               {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
               <a
                 href="#"
-                className="text-muted hover:text-text-inverse text-sm transition-colors duration-300"
+                className="text-sm text-muted transition-colors duration-300 hover:text-text-inverse"
               >
                 Privacy Policy
               </a>
               {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
               <a
                 href="#"
-                className="text-muted hover:text-text-inverse text-sm transition-colors duration-300"
+                className="text-sm text-muted transition-colors duration-300 hover:text-text-inverse"
               >
                 Terms of Service
               </a>

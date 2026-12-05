@@ -16,27 +16,27 @@ import { AnimationShowcase } from '../sections/AnimationShowcase';
  */
 export const AnimationPage: React.FC = () => {
   return (
-    <div className="bg-surface min-h-screen transition-colors">
+    <div className="min-h-screen bg-surface transition-colors">
       <div className="container mx-auto max-w-6xl px-4 py-8">
         <div className="mb-12 text-center">
-          <h1 className="text-text mb-4 text-4xl font-bold">TailwindSpark Animation Gallery</h1>
-          <p className="text-text-muted mx-auto mb-6 max-w-3xl text-xl">
+          <h1 className="mb-4 text-4xl font-bold text-text">TailwindSpark Animation Gallery</h1>
+          <p className="mx-auto mb-6 max-w-3xl text-xl text-text-muted">
             Discover the power of Tailwind CSS animations and transitions through interactive
             examples. From subtle hover effects to complex keyframe animations, see how
             utility-first CSS creates smooth, performant animations.
           </p>
           <div className="flex justify-center gap-3 text-sm">
-            <span className="bg-brand/10 text-brand inline-flex items-center rounded-full px-3 py-1 font-medium">
+            <span className="inline-flex items-center rounded-full bg-brand/10 px-3 py-1 font-medium text-brand">
               ✨ Interactive Examples
             </span>
-            <span className="bg-success-100/50 text-success-700 inline-flex items-center rounded-full px-3 py-1 font-medium">
+            <span className="inline-flex items-center rounded-full bg-success-100/50 px-3 py-1 font-medium text-success-700">
               🎬 CSS Animations
             </span>
             <a
               href="https://tailwindcss.com/docs/animation"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-surface-alt text-text hover:bg-border inline-flex items-center rounded-full px-3 py-1 font-medium transition-colors"
+              className="inline-flex items-center rounded-full bg-surface-alt px-3 py-1 font-medium text-text transition-colors hover:bg-border"
             >
               📚 Tailwind Docs
             </a>

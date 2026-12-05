@@ -26,29 +26,29 @@ const VariantCard: React.FC<VariantCardProps> = (props): React.JSX.Element => {
     <div
       className={`flex flex-col rounded-lg border p-4 transition hover:shadow-md ${
         isSelected
-          ? 'border-brand bg-brand/5 ring-brand/30 ring-2'
+          ? 'border-brand bg-brand/5 ring-2 ring-brand/30'
           : 'border-border bg-surface hover:border-brand/50'
       }`}
     >
       <div className="mb-2 flex items-center justify-between">
-        <h3 className="text-text font-semibold">{variant.name}</h3>
+        <h3 className="font-semibold text-text">{variant.name}</h3>
         {isFeatured && (
-          <span className="bg-warning-100 text-warning-700 rounded-full px-2 py-0.5 text-xs font-medium">
+          <span className="rounded-full bg-warning-100 px-2 py-0.5 text-xs font-medium text-warning-700">
             ⭐ Featured
           </span>
         )}
       </div>
-      <p className="text-text-muted mb-3 line-clamp-2 flex-1 text-sm">{variant.description}</p>
+      <p className="mb-3 line-clamp-2 flex-1 text-sm text-text-muted">{variant.description}</p>
       <div className="mb-3 flex flex-wrap gap-1.5">
-        <span className="bg-brand/10 text-brand rounded-full px-2 py-0.5 text-xs">
+        <span className="rounded-full bg-brand/10 px-2 py-0.5 text-xs text-brand">
           {variant.definitionType}
         </span>
-        <span className="bg-surface-alt text-text-muted rounded-full px-2 py-0.5 text-xs">
+        <span className="rounded-full bg-surface-alt px-2 py-0.5 text-xs text-text-muted">
           {variant.model}
         </span>
         {!isNaN(temp) && (
           <span
-            className="bg-surface-alt text-text-muted rounded-full px-2 py-0.5 text-xs"
+            className="rounded-full bg-surface-alt px-2 py-0.5 text-xs text-text-muted"
             title="Temperature"
           >
             🌡️ {variant.temperature}
@@ -57,7 +57,7 @@ const VariantCard: React.FC<VariantCardProps> = (props): React.JSX.Element => {
       </div>
       <button
         onClick={() => onSelect(variant)}
-        className="bg-brand hover:bg-brand-hover mt-auto rounded-md px-4 py-2 text-sm font-medium text-white transition-colors"
+        className="mt-auto rounded-md bg-brand px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-hover"
         aria-label={`Start Chat with ${variant.name}`}
       >
         Start Chat

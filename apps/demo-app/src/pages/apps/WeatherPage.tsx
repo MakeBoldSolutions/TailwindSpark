@@ -54,7 +54,7 @@ const WeatherPage: FC = (): React.JSX.Element => {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
       <div className="mb-8 text-center">
-        <h1 className="text-text mb-2 text-3xl font-bold">Weather Forecast</h1>
+        <h1 className="mb-2 text-3xl font-bold text-text">Weather Forecast</h1>
         <p className="text-text-muted">Search weather by city — powered by WebSpark</p>
       </div>
 
@@ -65,13 +65,13 @@ const WeatherPage: FC = (): React.JSX.Element => {
           value={query}
           onChange={e => setQuery(sanitizeInput(e.target.value))}
           placeholder="Enter city name..."
-          className="border-border bg-surface text-text placeholder:text-text-muted focus:border-brand focus:ring-brand/30 flex-1 rounded-lg border px-4 py-2.5 focus:ring-2 focus:outline-none"
+          className="flex-1 rounded-lg border border-border bg-surface px-4 py-2.5 text-text placeholder:text-text-muted focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none"
           aria-label="City name"
         />
         <button
           type="submit"
           disabled={loading || !query.trim()}
-          className="bg-brand hover:bg-brand/90 rounded-lg px-5 py-2.5 font-medium text-white transition disabled:opacity-50"
+          className="rounded-lg bg-brand px-5 py-2.5 font-medium text-white transition hover:bg-brand/90 disabled:opacity-50"
         >
           {loading ? '...' : 'Search'}
         </button>
@@ -80,12 +80,12 @@ const WeatherPage: FC = (): React.JSX.Element => {
       {/* Recent searches */}
       {recentSearches.length > 0 && (
         <div className="mx-auto mb-8 flex max-w-md flex-wrap items-center gap-2">
-          <span className="text-text-muted text-sm">Recent:</span>
+          <span className="text-sm text-text-muted">Recent:</span>
           {recentSearches.map(s => (
             <button
               key={s.city_name}
               onClick={() => searchCity(s.city_name)}
-              className="bg-surface-alt text-text-muted hover:bg-brand/10 hover:text-brand rounded-full px-3 py-1 text-sm transition"
+              className="rounded-full bg-surface-alt px-3 py-1 text-sm text-text-muted transition hover:bg-brand/10 hover:text-brand"
             >
               {s.city_name}
             </button>
@@ -94,14 +94,14 @@ const WeatherPage: FC = (): React.JSX.Element => {
       )}
 
       {error && (
-        <div className="border-destructive/30 bg-destructive/5 text-destructive mx-auto mb-6 max-w-md rounded-lg border p-4 text-sm">
+        <div className="mx-auto mb-6 max-w-md rounded-lg border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive">
           {error}
         </div>
       )}
 
       {/* Results */}
       {weatherResults.length === 0 && !loading ? (
-        <p className="text-text-muted py-12 text-center">
+        <p className="py-12 text-center text-text-muted">
           {error ? 'No results. Try another city.' : 'Loading default cities...'}
         </p>
       ) : (
@@ -109,7 +109,7 @@ const WeatherPage: FC = (): React.JSX.Element => {
           {/* Map */}
           {selectedCity && (
             <div className="mb-8">
-              <Suspense fallback={<div className="bg-surface-alt h-64 animate-pulse rounded-lg" />}>
+              <Suspense fallback={<div className="h-64 animate-pulse rounded-lg bg-surface-alt" />}>
                 <WeatherMap
                   lat={selectedCity.lat}
                   lon={selectedCity.lon}

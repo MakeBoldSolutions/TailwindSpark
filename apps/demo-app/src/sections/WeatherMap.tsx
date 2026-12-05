@@ -57,7 +57,7 @@ export const WeatherMap: React.FC<WeatherMapProps> = props => {
   return (
     <div
       ref={mapRef}
-      className="border-border h-64 w-full rounded-lg border"
+      className="h-64 w-full rounded-lg border border-border"
       role="img"
       aria-label={`Map showing ${cityName}`}
     />

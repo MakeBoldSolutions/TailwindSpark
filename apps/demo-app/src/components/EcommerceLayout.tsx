@@ -121,7 +121,7 @@ const EcommerceLayout: React.FC<EcommerceLayoutProps> = ({
   }, []);
 
   return (
-    <div className="bg-surface-alt min-h-screen">
+    <div className="min-h-screen bg-surface-alt">
       {/* Navigation */}
       <header className="relative z-40 bg-white shadow-sm">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -142,7 +142,7 @@ const EcommerceLayout: React.FC<EcommerceLayoutProps> = ({
                   <Link
                     key={category.name}
                     to={category.href}
-                    className="text-text hover:bg-surface-alt/80 hover:text-text rounded-md px-3 py-2 text-sm font-medium transition-colors"
+                    className="rounded-md px-3 py-2 text-sm font-medium text-text transition-colors hover:bg-surface-alt/80 hover:text-text"
                   >
                     {category.name}
                   </Link>
@@ -155,7 +155,7 @@ const EcommerceLayout: React.FC<EcommerceLayoutProps> = ({
               <div className="relative">
                 <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
                   <svg
-                    className="text-text-muted h-5 w-5"
+                    className="h-5 w-5 text-text-muted"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -172,7 +172,7 @@ const EcommerceLayout: React.FC<EcommerceLayoutProps> = ({
                   type="text"
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
-                  className="border-border bg-surface placeholder-text-muted focus:border-focus-ring focus:placeholder-text-muted/70 focus:ring-focus-ring block w-full rounded-md border py-2 pr-3 pl-10 leading-5 focus:ring-1 focus:outline-none sm:text-sm"
+                  className="block w-full rounded-md border border-border bg-surface py-2 pr-3 pl-10 leading-5 placeholder-text-muted focus:border-focus-ring focus:placeholder-text-muted/70 focus:ring-1 focus:ring-focus-ring focus:outline-none sm:text-sm"
                   placeholder="Search products..."
                 />
               </div>
@@ -182,7 +182,7 @@ const EcommerceLayout: React.FC<EcommerceLayoutProps> = ({
             <div className="flex items-center space-x-4">
               {/* Wishlist */}
               <button
-                className="text-text hover:bg-surface-alt hover:text-brand rounded-full p-2 transition-colors"
+                className="rounded-full p-2 text-text transition-colors hover:bg-surface-alt hover:text-brand"
                 aria-label="View wishlist"
                 title="View wishlist"
               >
@@ -198,7 +198,7 @@ const EcommerceLayout: React.FC<EcommerceLayoutProps> = ({
 
               {/* Account */}
               <button
-                className="text-text hover:bg-surface-alt hover:text-brand rounded-full p-2 transition-colors"
+                className="rounded-full p-2 text-text transition-colors hover:bg-surface-alt hover:text-brand"
                 aria-label="Open account settings"
                 title="Account settings"
               >
@@ -215,7 +215,7 @@ const EcommerceLayout: React.FC<EcommerceLayoutProps> = ({
               {/* Cart */}
               <button
                 onClick={() => setIsCartOpen(true)}
-                className="text-text hover:bg-surface-alt hover:text-brand relative rounded-full p-2 transition-colors"
+                className="relative rounded-full p-2 text-text transition-colors hover:bg-surface-alt hover:text-brand"
               >
                 <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path
@@ -226,7 +226,7 @@ const EcommerceLayout: React.FC<EcommerceLayoutProps> = ({
                   />
                 </svg>
                 {totalItems > 0 && (
-                  <span className="bg-brand absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full text-xs text-white">
+                  <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-brand text-xs text-white">
                     {totalItems}
                   </span>
                 )}
@@ -235,7 +235,7 @@ const EcommerceLayout: React.FC<EcommerceLayoutProps> = ({
               {/* Mobile menu button */}
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="text-text hover:bg-surface-alt hover:text-brand rounded-full p-2 transition-colors md:hidden"
+                className="rounded-full p-2 text-text transition-colors hover:bg-surface-alt hover:text-brand md:hidden"
                 title="Toggle mobile menu"
                 aria-label="Toggle mobile menu"
               >
@@ -263,12 +263,12 @@ const EcommerceLayout: React.FC<EcommerceLayoutProps> = ({
           {/* Mobile menu */}
           {isMobileMenuOpen && (
             <div className="md:hidden">
-              <div className="border-border bg-surface space-y-1 border-t px-2 pt-2 pb-3 sm:px-3">
+              <div className="space-y-1 border-t border-border bg-surface px-2 pt-2 pb-3 sm:px-3">
                 {categories.map(category => (
                   <Link
                     key={category.name}
                     to={category.href}
-                    className="text-text hover:bg-surface-alt hover:text-text block rounded-md px-3 py-2 text-base font-medium transition-colors"
+                    className="block rounded-md px-3 py-2 text-base font-medium text-text transition-colors hover:bg-surface-alt hover:text-text"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     {category.name}
@@ -293,11 +293,11 @@ const EcommerceLayout: React.FC<EcommerceLayoutProps> = ({
               <div className="flex h-full flex-col overflow-y-scroll bg-white shadow-xl">
                 <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-6">
                   <div className="flex items-start justify-between">
-                    <h2 className="text-text text-lg font-medium">Shopping cart</h2>
+                    <h2 className="text-lg font-medium text-text">Shopping cart</h2>
                     <div className="ml-3 flex h-7 items-center">
                       <button
                         type="button"
-                        className="text-text-muted hover:text-text -m-2 p-2"
+                        className="-m-2 p-2 text-text-muted hover:text-text"
                         onClick={() => setIsCartOpen(false)}
                       >
                         <span className="sr-only">Close panel</span>
@@ -323,7 +323,7 @@ const EcommerceLayout: React.FC<EcommerceLayoutProps> = ({
                       {cart.length === 0 ? (
                         <div className="py-12 text-center">
                           <svg
-                            className="text-text-muted mx-auto h-12 w-12"
+                            className="mx-auto h-12 w-12 text-text-muted"
                             fill="none"
                             viewBox="0 0 24 24"
                             stroke="currentColor"
@@ -335,19 +335,19 @@ const EcommerceLayout: React.FC<EcommerceLayoutProps> = ({
                               d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
                             />
                           </svg>
-                          <h3 className="text-text mt-2 text-sm font-medium">Your cart is empty</h3>
-                          <p className="text-text-muted mt-1 text-sm">
+                          <h3 className="mt-2 text-sm font-medium text-text">Your cart is empty</h3>
+                          <p className="mt-1 text-sm text-text-muted">
                             Start adding some items to your cart!
                           </p>
                         </div>
                       ) : (
-                        <ul className="divide-border -my-6 divide-y">
+                        <ul className="-my-6 divide-y divide-border">
                           {cart.map(item => (
                             <li
                               key={`${item.id}-${item.selectedColor}-${item.selectedSize}`}
                               className="flex py-6"
                             >
-                              <div className="border-border h-24 w-24 flex-shrink-0 overflow-hidden rounded-md border">
+                              <div className="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md border border-border">
                                 <img
                                   src={item.image}
                                   alt={item.name}
@@ -357,13 +357,13 @@ const EcommerceLayout: React.FC<EcommerceLayoutProps> = ({
 
                               <div className="ml-4 flex flex-1 flex-col">
                                 <div>
-                                  <div className="text-text flex justify-between text-base font-medium">
+                                  <div className="flex justify-between text-base font-medium text-text">
                                     <h3>{item.name}</h3>
                                     <p className="ml-4">
                                       ${(item.price * item.quantity).toFixed(2)}
                                     </p>
                                   </div>
-                                  <p className="text-text-muted mt-1 text-sm">
+                                  <p className="mt-1 text-sm text-text-muted">
                                     {item.selectedColor} • {item.selectedSize}
                                   </p>
                                 </div>
@@ -378,7 +378,7 @@ const EcommerceLayout: React.FC<EcommerceLayoutProps> = ({
                                           item.quantity - 1
                                         )
                                       }
-                                      className="border-border hover:bg-surface-alt flex h-8 w-8 items-center justify-center rounded-full border"
+                                      className="flex h-8 w-8 items-center justify-center rounded-full border border-border hover:bg-surface-alt"
                                     >
                                       -
                                     </button>
@@ -392,7 +392,7 @@ const EcommerceLayout: React.FC<EcommerceLayoutProps> = ({
                                           item.quantity + 1
                                         )
                                       }
-                                      className="border-border hover:bg-surface-alt flex h-8 w-8 items-center justify-center rounded-full border"
+                                      className="flex h-8 w-8 items-center justify-center rounded-full border border-border hover:bg-surface-alt"
                                     >
                                       +
                                     </button>
@@ -409,7 +409,7 @@ const EcommerceLayout: React.FC<EcommerceLayoutProps> = ({
                                           0
                                         )
                                       }
-                                      className="text-brand hover:text-brand-hover font-medium"
+                                      className="font-medium text-brand hover:text-brand-hover"
                                     >
                                       Remove
                                     </button>
@@ -425,25 +425,25 @@ const EcommerceLayout: React.FC<EcommerceLayoutProps> = ({
                 </div>
 
                 {cart.length > 0 && (
-                  <div className="border-border border-t px-4 py-6 sm:px-6">
-                    <div className="text-text flex justify-between text-base font-medium">
+                  <div className="border-t border-border px-4 py-6 sm:px-6">
+                    <div className="flex justify-between text-base font-medium text-text">
                       <p>Subtotal</p>
                       <p>${totalPrice.toFixed(2)}</p>
                     </div>
-                    <p className="text-text-muted mt-0.5 text-sm">
+                    <p className="mt-0.5 text-sm text-text-muted">
                       Shipping and taxes calculated at checkout.
                     </p>
                     <div className="mt-6">
-                      <button className="bg-brand hover:bg-brand-hover flex w-full items-center justify-center rounded-md border border-transparent px-6 py-3 text-base font-medium text-white shadow-sm transition-colors">
+                      <button className="flex w-full items-center justify-center rounded-md border border-transparent bg-brand px-6 py-3 text-base font-medium text-white shadow-sm transition-colors hover:bg-brand-hover">
                         Checkout
                       </button>
                     </div>
-                    <div className="text-text-muted mt-6 flex justify-center text-center text-sm">
+                    <div className="mt-6 flex justify-center text-center text-sm text-text-muted">
                       <p>
                         or{' '}
                         <button
                           type="button"
-                          className="text-brand hover:text-brand-hover font-medium"
+                          className="font-medium text-brand hover:text-brand-hover"
                           onClick={() => setIsCartOpen(false)}
                         >
                           Continue Shopping

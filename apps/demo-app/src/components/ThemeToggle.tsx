@@ -50,7 +50,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
   const selectId = React.useId();
 
   return (
-    <div className="border-border bg-surface-alt/80 flex items-center gap-2 rounded-xl border p-1.5 shadow-sm backdrop-blur-sm">
+    <div className="flex items-center gap-2 rounded-xl border border-border bg-surface-alt/80 p-1.5 shadow-sm backdrop-blur-sm">
       <label htmlFor={selectId} className="sr-only">
         Select theme
       </label>
@@ -58,7 +58,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
         id={selectId}
         value={themeId}
         onChange={event => onThemeChange(event.target.value as ThemeId)}
-        className="border-border bg-surface text-text focus:border-focus-ring focus:ring-focus-ring/30 min-w-32 rounded-lg border px-3 py-2 text-sm font-medium transition-colors focus:ring-2 focus:outline-none"
+        className="min-w-32 rounded-lg border border-border bg-surface px-3 py-2 text-sm font-medium text-text transition-colors focus:border-focus-ring focus:ring-2 focus:ring-focus-ring/30 focus:outline-none"
         aria-label="Select theme"
       >
         {themes.map(theme => (
@@ -70,14 +70,14 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
 
       <button
         onClick={onModeToggle}
-        className="bg-surface hover:bg-border rounded-lg p-2 transition-colors"
+        className="rounded-lg bg-surface p-2 transition-colors hover:bg-border"
         aria-label={mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
         type="button"
       >
         {mode === 'dark' ? (
-          <Sun className="text-text-muted h-5 w-5" />
+          <Sun className="h-5 w-5 text-text-muted" />
         ) : (
-          <Moon className="text-text-muted h-5 w-5" />
+          <Moon className="h-5 w-5 text-text-muted" />
         )}
       </button>
     </div>

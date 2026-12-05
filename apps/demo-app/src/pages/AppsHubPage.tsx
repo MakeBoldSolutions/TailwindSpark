@@ -33,8 +33,8 @@ const AppsHubPage: FC = (): React.JSX.Element => {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
       <div className="mb-10 text-center">
-        <h1 className="text-text mb-3 text-4xl font-bold">Apps</h1>
-        <p className="text-text-muted text-lg">
+        <h1 className="mb-3 text-4xl font-bold text-text">Apps</h1>
+        <p className="text-lg text-text-muted">
           Explore interactive mini-applications built with React &amp; Tailwind CSS
         </p>
       </div>

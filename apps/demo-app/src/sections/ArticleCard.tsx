@@ -20,7 +20,7 @@ export const ArticleCard: React.FC<ArticleCardProps> = props => {
   });
 
   return (
-    <div className="rounded-panel border-border shadow-card flex flex-col overflow-hidden border bg-[var(--card-bg)] transition-shadow hover:shadow-lg">
+    <div className="rounded-panel shadow-card flex flex-col overflow-hidden border border-border bg-[var(--card-bg)] transition-shadow hover:shadow-lg">
       {article.image_url && (
         <img
           src={article.image_url}
@@ -31,24 +31,24 @@ export const ArticleCard: React.FC<ArticleCardProps> = props => {
       )}
       <div className="flex flex-1 flex-col p-5">
         <div className="mb-3 flex items-center gap-2">
-          <span className="bg-brand/10 text-brand rounded-full px-2.5 py-0.5 text-xs font-medium">
+          <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-medium text-brand">
             {article.category}
           </span>
-          <span className="text-text-muted text-xs">{formattedDate}</span>
+          <span className="text-xs text-text-muted">{formattedDate}</span>
         </div>
         <h2
-          className="text-text mb-2 text-lg font-semibold"
+          className="mb-2 text-lg font-semibold text-text"
           style={{ fontFamily: 'var(--font-display)' }}
         >
           {article.title}
         </h2>
-        <p className="text-text-muted mb-4 line-clamp-3 flex-1 text-sm">{article.description}</p>
-        {article.author && <p className="text-text-muted mb-3 text-xs">By {article.author}</p>}
+        <p className="mb-4 line-clamp-3 flex-1 text-sm text-text-muted">{article.description}</p>
+        {article.author && <p className="mb-3 text-xs text-text-muted">By {article.author}</p>}
         <a
           href={article.link}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-brand hover:text-brand-hover inline-flex items-center text-sm font-medium transition-colors"
+          className="inline-flex items-center text-sm font-medium text-brand transition-colors hover:text-brand-hover"
         >
           Read article →
         </a>

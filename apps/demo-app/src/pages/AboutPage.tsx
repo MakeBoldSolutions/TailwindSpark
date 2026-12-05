@@ -31,8 +31,8 @@ export const AboutPage: FC = (): React.JSX.Element => {
   return (
     <div className="bg-surface py-16">
       <div className="container mx-auto max-w-4xl px-4">
-        <h1 className="text-text mb-4 text-3xl font-bold">About TailwindSpark</h1>
-        <p className="text-text-muted mb-8 text-lg">
+        <h1 className="mb-4 text-3xl font-bold text-text">About TailwindSpark</h1>
+        <p className="mb-8 text-lg text-text-muted">
           TailwindSpark is a comprehensive React TypeScript monorepo demonstrating modern web
           development with Tailwind CSS. It serves as both an educational resource and a
           production-ready template for building scalable web applications with utility-first CSS
@@ -41,7 +41,7 @@ export const AboutPage: FC = (): React.JSX.Element => {
 
         {/* Tech stack */}
         <section className="mb-12">
-          <h2 className="text-text mb-4 text-2xl font-semibold">Technology Stack</h2>
+          <h2 className="mb-4 text-2xl font-semibold text-text">Technology Stack</h2>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
             {[
               { name: 'React 18+', desc: 'TypeScript' },
@@ -51,9 +51,9 @@ export const AboutPage: FC = (): React.JSX.Element => {
               { name: 'ESLint + Prettier', desc: 'Code quality' },
               { name: 'Vitest', desc: 'Testing' },
             ].map(tech => (
-              <div key={tech.name} className="border-border bg-surface-alt rounded-lg border p-4">
-                <h3 className="text-text font-semibold">{tech.name}</h3>
-                <p className="text-text-muted text-sm">{tech.desc}</p>
+              <div key={tech.name} className="rounded-lg border border-border bg-surface-alt p-4">
+                <h3 className="font-semibold text-text">{tech.name}</h3>
+                <p className="text-sm text-text-muted">{tech.desc}</p>
               </div>
             ))}
           </div>
@@ -61,10 +61,10 @@ export const AboutPage: FC = (): React.JSX.Element => {
 
         {/* ReactSpark Articles */}
         <section className="mb-12">
-          <h2 className="text-text mb-4 text-2xl font-semibold">Recent ReactSpark Articles</h2>
+          <h2 className="mb-4 text-2xl font-semibold text-text">Recent ReactSpark Articles</h2>
           {articlesLoading ? (
             <div className="flex justify-center py-8">
-              <div className="border-brand h-6 w-6 animate-spin rounded-full border-4 border-t-transparent" />
+              <div className="h-6 w-6 animate-spin rounded-full border-4 border-brand border-t-transparent" />
             </div>
           ) : reactSparkArticles.length > 0 ? (
             <div className="space-y-4">
@@ -74,11 +74,11 @@ export const AboutPage: FC = (): React.JSX.Element => {
                   href={article.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="border-border bg-surface-alt block rounded-lg border p-4 transition hover:shadow-md"
+                  className="block rounded-lg border border-border bg-surface-alt p-4 transition hover:shadow-md"
                 >
-                  <h3 className="text-text font-semibold">{article.title}</h3>
-                  <p className="text-text-muted mt-1 line-clamp-2 text-sm">{article.description}</p>
-                  <span className="text-text-muted mt-2 inline-block text-xs">
+                  <h3 className="font-semibold text-text">{article.title}</h3>
+                  <p className="mt-1 line-clamp-2 text-sm text-text-muted">{article.description}</p>
+                  <span className="mt-2 inline-block text-xs text-text-muted">
                     {new Date(article.pub_date).toLocaleDateString('en-US', {
                       year: 'numeric',
                       month: 'short',
@@ -93,7 +93,7 @@ export const AboutPage: FC = (): React.JSX.Element => {
           )}
           <Link
             to="/apps/articles"
-            className="text-brand hover:text-brand-hover mt-4 inline-flex text-sm font-medium"
+            className="mt-4 inline-flex text-sm font-medium text-brand hover:text-brand-hover"
           >
             View all articles →
           </Link>
@@ -101,14 +101,14 @@ export const AboutPage: FC = (): React.JSX.Element => {
 
         {/* Mini-Apps */}
         <section className="mb-12">
-          <h2 className="text-text mb-4 text-2xl font-semibold">Mini-Apps</h2>
-          <p className="text-text-muted mb-4">
+          <h2 className="mb-4 text-2xl font-semibold text-text">Mini-Apps</h2>
+          <p className="mb-4 text-text-muted">
             TailwindSpark includes several interactive mini-apps that demonstrate real-world
             patterns like API integration, real-time communication, and state management.
           </p>
           <Link
             to="/apps"
-            className="bg-brand hover:bg-brand/90 inline-flex rounded-lg px-5 py-2.5 font-medium text-white transition"
+            className="inline-flex rounded-lg bg-brand px-5 py-2.5 font-medium text-white transition hover:bg-brand/90"
           >
             Explore Apps →
           </Link>
@@ -116,8 +116,8 @@ export const AboutPage: FC = (): React.JSX.Element => {
 
         {/* WebSpark Ecosystem */}
         <section>
-          <h2 className="text-text mb-4 text-2xl font-semibold">WebSpark Ecosystem</h2>
-          <p className="text-text-muted mb-4">
+          <h2 className="mb-4 text-2xl font-semibold text-text">WebSpark Ecosystem</h2>
+          <p className="mb-4 text-text-muted">
             TailwindSpark is part of the WebSpark portfolio — a suite of applications showcasing
             practical implementations of modern web technologies.
           </p>
@@ -125,7 +125,7 @@ export const AboutPage: FC = (): React.JSX.Element => {
             href="https://web.makeboldspark.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-brand hover:text-brand-hover font-medium"
+            className="font-medium text-brand hover:text-brand-hover"
           >
             Visit WebSpark Portfolio →
           </a>

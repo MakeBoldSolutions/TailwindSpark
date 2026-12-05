@@ -69,9 +69,9 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({ variant, onBack }): React
 
   if (showNamePrompt) {
     return (
-      <div className="border-border bg-surface flex h-[600px] flex-col items-center justify-center rounded-lg border p-8 shadow-sm">
-        <h3 className="text-text mb-2 text-xl font-semibold">Welcome to AI Chat</h3>
-        <p className="text-text-muted mb-6 text-sm">Enter your name to get started</p>
+      <div className="flex h-[600px] flex-col items-center justify-center rounded-lg border border-border bg-surface p-8 shadow-sm">
+        <h3 className="mb-2 text-xl font-semibold text-text">Welcome to AI Chat</h3>
+        <p className="mb-6 text-sm text-text-muted">Enter your name to get started</p>
         <form onSubmit={handleNameSubmit} className="flex w-full max-w-sm gap-2">
           <input
             ref={nameInputRef}
@@ -80,7 +80,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({ variant, onBack }): React
             onChange={e => setNameInput(e.target.value)}
             placeholder="Your name..."
             maxLength={50}
-            className="border-border bg-surface text-text placeholder:text-text-muted focus:border-brand focus:ring-brand/30 flex-1 rounded-lg border px-4 py-2 text-sm focus:ring-2 focus:outline-none"
+            className="flex-1 rounded-lg border border-border bg-surface px-4 py-2 text-sm text-text placeholder:text-text-muted focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none"
             aria-label="Your display name"
           />
           <button
@@ -95,20 +95,20 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({ variant, onBack }): React
   }
 
   return (
-    <div className="border-border bg-surface flex h-[600px] flex-col rounded-lg border shadow-sm">
+    <div className="flex h-[600px] flex-col rounded-lg border border-border bg-surface shadow-sm">
       {/* Header */}
-      <div className="border-border flex items-center justify-between border-b px-4 py-3">
+      <div className="flex items-center justify-between border-b border-border px-4 py-3">
         <div className="flex items-center gap-3">
           <button
             onClick={onBack}
-            className="text-text-muted hover:bg-surface-alt hover:text-text rounded-md px-2 py-1 text-sm transition"
+            className="rounded-md px-2 py-1 text-sm text-text-muted transition hover:bg-surface-alt hover:text-text"
             aria-label="Back to variant selection"
           >
             ← Back
           </button>
           <div>
-            <h3 className="text-text font-semibold">{variant.name}</h3>
-            <div className="text-text-muted flex items-center gap-1.5 text-xs">
+            <h3 className="font-semibold text-text">{variant.name}</h3>
+            <div className="flex items-center gap-1.5 text-xs text-text-muted">
               <span
                 className={`inline-block h-2 w-2 rounded-full ${statusColors[connectionStatus]}`}
               />
@@ -118,7 +118,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({ variant, onBack }): React
         </div>
         <button
           onClick={clearMessages}
-          className="text-text-muted hover:bg-surface-alt hover:text-text rounded-md px-3 py-1 text-xs transition"
+          className="rounded-md px-3 py-1 text-xs text-text-muted transition hover:bg-surface-alt hover:text-text"
         >
           Clear
         </button>
@@ -126,7 +126,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({ variant, onBack }): React
 
       {/* Error */}
       {connectionError && (
-        <div className="border-destructive/30 bg-destructive/5 text-destructive border-b px-4 py-2 text-sm">
+        <div className="border-b border-destructive/30 bg-destructive/5 px-4 py-2 text-sm text-destructive">
           {connectionError}
         </div>
       )}
@@ -134,7 +134,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({ variant, onBack }): React
       {/* Messages */}
       <div className="flex-1 overflow-y-auto px-4 py-4">
         {messages.length === 0 && (
-          <p className="text-text-muted py-8 text-center text-sm">
+          <p className="py-8 text-center text-sm text-text-muted">
             Send a message to start chatting with {variant.name}
           </p>
         )}
@@ -165,8 +165,8 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({ variant, onBack }): React
         ))}
         {isAssistantTyping && (
           <div className="mb-4 flex justify-start">
-            <div className="bg-surface-alt rounded-lg px-4 py-2.5">
-              <span className="text-text-muted text-sm">Typing...</span>
+            <div className="rounded-lg bg-surface-alt px-4 py-2.5">
+              <span className="text-sm text-text-muted">Typing...</span>
             </div>
           </div>
         )}
@@ -174,7 +174,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({ variant, onBack }): React
       </div>
 
       {/* Input */}
-      <form onSubmit={handleSubmit} className="border-border flex gap-2 border-t px-4 py-3">
+      <form onSubmit={handleSubmit} className="flex gap-2 border-t border-border px-4 py-3">
         <input
           type="text"
           value={input}
@@ -182,7 +182,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({ variant, onBack }): React
           maxLength={SIGNALR_CONFIG.MAX_MESSAGE_LENGTH}
           placeholder={connectionStatus === 'connected' ? 'Type your message...' : 'Connecting...'}
           disabled={connectionStatus !== 'connected'}
-          className="border-border bg-surface text-text placeholder:text-text-muted focus:border-brand focus:ring-brand/30 flex-1 rounded-lg border px-4 py-2 text-sm focus:ring-2 focus:outline-none disabled:opacity-50"
+          className="flex-1 rounded-lg border border-border bg-surface px-4 py-2 text-sm text-text placeholder:text-text-muted focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none disabled:opacity-50"
           aria-label="Chat message"
         />
         <button

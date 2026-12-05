@@ -110,7 +110,7 @@ export const MemoryMonitorDisplay: React.FC = () => {
 
   if (!isSupported) {
     return (
-      <div className="bg-data-viz-3/10 text-data-viz-3 fixed right-4 bottom-4 rounded p-2 text-xs">
+      <div className="fixed right-4 bottom-4 rounded bg-data-viz-3/10 p-2 text-xs text-data-viz-3">
         Memory monitoring not supported
       </div>
     );
@@ -120,7 +120,7 @@ export const MemoryMonitorDisplay: React.FC = () => {
     return (
       <button
         onClick={() => setIsVisible(true)}
-        className="bg-brand hover:bg-brand-hover fixed right-4 bottom-4 rounded p-2 text-xs text-white transition-colors"
+        className="fixed right-4 bottom-4 rounded bg-brand p-2 text-xs text-white transition-colors hover:bg-brand-hover"
         aria-label="Show memory monitor"
       >
         Memory
@@ -130,7 +130,7 @@ export const MemoryMonitorDisplay: React.FC = () => {
 
   if (!metrics) {
     return (
-      <div className="bg-surface-alt text-text fixed right-4 bottom-4 rounded p-2 text-xs">
+      <div className="fixed right-4 bottom-4 rounded bg-surface-alt p-2 text-xs text-text">
         Loading memory data...
       </div>
     );
@@ -161,9 +161,9 @@ export const MemoryMonitorDisplay: React.FC = () => {
   const usagePercent = (metrics.current.usedJSHeapSize / metrics.current.jsHeapSizeLimit) * 100;
 
   return (
-    <div className="bg-surface border-border fixed right-4 bottom-4 z-50 max-w-sm rounded-lg border p-4 text-xs shadow-lg">
+    <div className="fixed right-4 bottom-4 z-50 max-w-sm rounded-lg border border-border bg-surface p-4 text-xs shadow-lg">
       <div className="mb-2 flex items-center justify-between">
-        <h3 className="text-text font-semibold">Memory Monitor</h3>
+        <h3 className="font-semibold text-text">Memory Monitor</h3>
         <button
           onClick={() => setIsVisible(false)}
           className="text-text-muted hover:text-text"
@@ -181,7 +181,7 @@ export const MemoryMonitorDisplay: React.FC = () => {
               {formatBytes(metrics.current.usedJSHeapSize)} ({status})
             </span>
           </div>
-          <div className="bg-surface-hover mt-1 h-1 w-full rounded-full">
+          <div className="mt-1 h-1 w-full rounded-full bg-surface-hover">
             <div
               className={`h-1 rounded-full transition-all duration-300 ${
                 usagePercent > 80
@@ -220,17 +220,17 @@ export const MemoryMonitorDisplay: React.FC = () => {
         {metrics.potentialLeaks.length > 0 && (
           <div className="border-t pt-2">
             <div className="flex justify-between">
-              <span className="text-destructive font-medium">Potential Leaks:</span>
+              <span className="font-medium text-destructive">Potential Leaks:</span>
               <span className="text-destructive">{metrics.potentialLeaks.length}</span>
             </div>
             <div className="mt-1 max-h-20 overflow-y-auto">
               {metrics.potentialLeaks.slice(0, 3).map((leak, index) => (
-                <div key={index} className="text-destructive text-xs">
+                <div key={index} className="text-xs text-destructive">
                   {leak.name}
                 </div>
               ))}
               {metrics.potentialLeaks.length > 3 && (
-                <div className="text-destructive text-xs">
+                <div className="text-xs text-destructive">
                   +{metrics.potentialLeaks.length - 3} more
                 </div>
               )}
@@ -241,7 +241,7 @@ export const MemoryMonitorDisplay: React.FC = () => {
         <div className="flex space-x-2 border-t pt-2">
           <button
             onClick={() => memoryMonitor.clearData()}
-            className="text-brand hover:text-brand-hover text-xs"
+            className="text-xs text-brand hover:text-brand-hover"
           >
             Clear Data
           </button>
@@ -249,7 +249,7 @@ export const MemoryMonitorDisplay: React.FC = () => {
             onClick={() => {
               console.warn(memoryMonitor.generateReport());
             }}
-            className="text-brand hover:text-brand-hover text-xs"
+            className="text-xs text-brand hover:text-brand-hover"
           >
             Log Report
           </button>

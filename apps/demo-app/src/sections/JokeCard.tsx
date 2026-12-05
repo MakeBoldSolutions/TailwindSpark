@@ -45,17 +45,17 @@ const JokeCard: React.FC<JokeCardProps> = ({
   };
 
   return (
-    <div className="border-border bg-surface rounded-lg border p-6 shadow-sm transition hover:shadow-md">
-      <span className="bg-brand/10 text-brand mb-3 inline-block rounded-full px-3 py-1 text-xs font-medium">
+    <div className="rounded-lg border border-border bg-surface p-6 shadow-sm transition hover:shadow-md">
+      <span className="mb-3 inline-block rounded-full bg-brand/10 px-3 py-1 text-xs font-medium text-brand">
         {joke.category}
       </span>
 
       {joke.type === 'single' ? (
-        <p className="text-text text-lg leading-relaxed">{joke.joke}</p>
+        <p className="text-lg leading-relaxed text-text">{joke.joke}</p>
       ) : (
         <>
-          <p className="text-text mb-3 text-lg font-medium">{joke.setup}</p>
-          <p className="text-brand text-lg italic">{joke.delivery}</p>
+          <p className="mb-3 text-lg font-medium text-text">{joke.setup}</p>
+          <p className="text-lg text-brand italic">{joke.delivery}</p>
         </>
       )}
 
@@ -77,7 +77,7 @@ const JokeCard: React.FC<JokeCardProps> = ({
             onClick={() => onSave(joke)}
             disabled={isSaved}
             aria-label={isSaved ? 'Already saved' : 'Save joke'}
-            className="bg-surface-alt text-text-muted hover:bg-brand/10 hover:text-brand rounded-md px-3 py-1.5 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded-md bg-surface-alt px-3 py-1.5 text-sm font-medium text-text-muted transition hover:bg-brand/10 hover:text-brand disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isSaved ? '✅ Saved' : '💾 Save'}
           </button>
@@ -86,7 +86,7 @@ const JokeCard: React.FC<JokeCardProps> = ({
         <button
           onClick={handleShare}
           aria-label="Share joke"
-          className="bg-surface-alt text-text-muted hover:bg-brand/10 hover:text-brand rounded-md px-3 py-1.5 text-sm font-medium transition"
+          className="rounded-md bg-surface-alt px-3 py-1.5 text-sm font-medium text-text-muted transition hover:bg-brand/10 hover:text-brand"
         >
           📤 Share
         </button>
@@ -94,7 +94,7 @@ const JokeCard: React.FC<JokeCardProps> = ({
         <button
           onClick={() => setShowExplain(prev => !prev)}
           aria-label={showExplain ? 'Hide explanation' : 'Explain joke'}
-          className="bg-surface-alt text-text-muted hover:bg-brand/10 hover:text-brand rounded-md px-3 py-1.5 text-sm font-medium transition"
+          className="rounded-md bg-surface-alt px-3 py-1.5 text-sm font-medium text-text-muted transition hover:bg-brand/10 hover:text-brand"
         >
           {showExplain ? '🔽 Hide' : '💡 Explain'}
         </button>
@@ -111,9 +111,9 @@ const JokeCard: React.FC<JokeCardProps> = ({
       </div>
 
       {showExplain && (
-        <div className="border-border bg-surface-alt mt-4 rounded-lg border p-4">
-          <h4 className="text-text mb-2 text-sm font-semibold">💡 Why it&apos;s funny</h4>
-          <p className="text-text-muted text-sm">
+        <div className="mt-4 rounded-lg border border-border bg-surface-alt p-4">
+          <h4 className="mb-2 text-sm font-semibold text-text">💡 Why it&apos;s funny</h4>
+          <p className="text-sm text-text-muted">
             {joke.type === 'twopart'
               ? `This joke uses a setup-punchline structure. The setup "${joke.setup}" creates an expectation, and the delivery "${joke.delivery}" subverts it with an unexpected twist — a classic comedy technique.`
               : `This is a one-liner joke in the "${joke.category}" category that plays on programming concepts or stereotypes developers commonly encounter.`}

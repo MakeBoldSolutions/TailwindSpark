@@ -68,7 +68,7 @@ export const BuildInfo: React.FC<BuildInfoProps> = ({ className = '', variant = 
 
   return (
     <div
-      className={`text-muted text-xs ${className}`}
+      className={`text-xs text-muted ${className}`}
       title={`Build version ${buildVersion}, built on ${formatDate(buildDate)}`}
     >
       {renderContent()}

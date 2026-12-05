@@ -110,15 +110,15 @@ export const DemosPage: React.FC = () => {
       <div className="container mx-auto max-w-7xl px-4">
         {/* Hero Section */}
         <div className="mb-16 text-center">
-          <h1 className="text-text mb-6 text-4xl font-bold md:text-5xl">
+          <h1 className="mb-6 text-4xl font-bold text-text md:text-5xl">
             Real-World Tailwind CSS Demos
           </h1>
-          <p className="text-text-muted mx-auto mb-8 max-w-4xl text-xl leading-relaxed">
+          <p className="mx-auto mb-8 max-w-4xl text-xl leading-relaxed text-text-muted">
             These three production-style examples showcase Tailwind CSS in real business scenarios,
             demonstrating technical complexity, business value, and modern best practices that
             employers and clients recognize.
           </p>
-          <div className="border-border bg-surface-alt mx-auto max-w-4xl rounded-xl border p-6">
+          <div className="mx-auto max-w-4xl rounded-xl border border-border bg-surface-alt p-6">
             <p className="text-text italic">
               "Each demo represents a different business use case, showcasing advanced Tailwind
               features, responsive design, accessibility considerations, and modern UI patterns that
@@ -130,10 +130,10 @@ export const DemosPage: React.FC = () => {
         {/* Value Proposition */}
         <div className="mb-16 grid gap-8 md:grid-cols-3">
           <div className="text-center">
-            <div className="from-data-viz-1 to-data-viz-2 mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-r">
+            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-r from-data-viz-1 to-data-viz-2">
               <span className="text-2xl">🏗️</span>
             </div>
-            <h3 className="text-text mb-3 text-xl font-semibold">Technical Complexity</h3>
+            <h3 className="mb-3 text-xl font-semibold text-text">Technical Complexity</h3>
             <p className="text-text-muted">
               Advanced Tailwind features like responsive design, dark mode, animations, and complex
               layouts that mirror actual development projects.
@@ -141,10 +141,10 @@ export const DemosPage: React.FC = () => {
           </div>
 
           <div className="text-center">
-            <div className="from-data-viz-5 to-data-viz-6 mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-r">
+            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-r from-data-viz-5 to-data-viz-6">
               <span className="text-2xl">💼</span>
             </div>
-            <h3 className="text-text mb-3 text-xl font-semibold">Business Value</h3>
+            <h3 className="mb-3 text-xl font-semibold text-text">Business Value</h3>
             <p className="text-text-muted">
               Common use cases covering SaaS dashboards, e-commerce, and marketing sites that
               potential employers and clients immediately understand.
@@ -152,10 +152,10 @@ export const DemosPage: React.FC = () => {
           </div>
 
           <div className="text-center">
-            <div className="from-data-viz-3 to-data-viz-4 mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-r">
+            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-r from-data-viz-3 to-data-viz-4">
               <span className="text-2xl">✨</span>
             </div>
-            <h3 className="text-text mb-3 text-xl font-semibold">Best Practices</h3>
+            <h3 className="mb-3 text-xl font-semibold text-text">Best Practices</h3>
             <p className="text-text-muted">
               Proper component organization, semantic HTML, accessibility considerations, and modern
               UI patterns following industry standards.
@@ -173,7 +173,7 @@ export const DemosPage: React.FC = () => {
               {/* Image */}
               <div className={`${index % 2 === 1 ? 'lg:col-start-2' : ''}`}>
                 <div className="group relative">
-                  <div className="from-brand to-brand-hover absolute inset-0 rounded-2xl bg-gradient-to-r opacity-20 transition-opacity group-hover:opacity-30"></div>
+                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-brand to-brand-hover opacity-20 transition-opacity group-hover:opacity-30"></div>
                   <img
                     src={demo.image}
                     alt={demo.title}
@@ -182,7 +182,7 @@ export const DemosPage: React.FC = () => {
                   <div className="absolute inset-0 z-20 flex items-center justify-center rounded-2xl bg-black/0 transition-all duration-300 group-hover:bg-black/20">
                     <Link
                       to={demo.path}
-                      className="border-border bg-surface text-text shadow-card translate-y-4 transform rounded-full border px-6 py-3 font-semibold opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"
+                      className="shadow-card translate-y-4 transform rounded-full border border-border bg-surface px-6 py-3 font-semibold text-text opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"
                     >
                       View {demo.title} →
                     </Link>
@@ -194,13 +194,13 @@ export const DemosPage: React.FC = () => {
               <div className={`${index % 2 === 1 ? 'lg:col-start-1' : ''}`}>
                 <div className="space-y-6">
                   <div>
-                    <h2 className="text-text mb-3 text-3xl font-bold">{demo.title}</h2>
-                    <p className="text-text-muted text-lg leading-relaxed">{demo.description}</p>
+                    <h2 className="mb-3 text-3xl font-bold text-text">{demo.title}</h2>
+                    <p className="text-lg leading-relaxed text-text-muted">{demo.description}</p>
                   </div>
 
                   {/* Features */}
                   <div>
-                    <h4 className="text-text mb-3 text-lg font-semibold">Key Features</h4>
+                    <h4 className="mb-3 text-lg font-semibold text-text">Key Features</h4>
                     <ul className="grid gap-2 md:grid-cols-2">
                       {demo.features.map((feature, idx) => (
                         <li key={idx} className="flex items-start">
@@ -215,7 +215,7 @@ export const DemosPage: React.FC = () => {
                               clipRule="evenodd"
                             />
                           </svg>
-                          <span className="text-text-muted text-sm">{feature}</span>
+                          <span className="text-sm text-text-muted">{feature}</span>
                         </li>
                       ))}
                     </ul>
@@ -223,12 +223,12 @@ export const DemosPage: React.FC = () => {
 
                   {/* Technical Highlights */}
                   <div>
-                    <h4 className="text-text mb-3 text-lg font-semibold">Tailwind Techniques</h4>
+                    <h4 className="mb-3 text-lg font-semibold text-text">Tailwind Techniques</h4>
                     <div className="flex flex-wrap gap-2">
                       {demo.techHighlights.map((tech, idx) => (
                         <span
                           key={idx}
-                          className="border-border bg-surface-alt text-text rounded-full border px-3 py-1 text-sm font-medium"
+                          className="rounded-full border border-border bg-surface-alt px-3 py-1 text-sm font-medium text-text"
                         >
                           {tech}
                         </span>
@@ -237,9 +237,9 @@ export const DemosPage: React.FC = () => {
                   </div>
 
                   {/* Business Value */}
-                  <div className="bg-surface-alt rounded-lg p-4">
-                    <h4 className="text-text mb-2 text-lg font-semibold">Business Impact</h4>
-                    <p className="text-text-muted text-sm">{demo.businessValue}</p>
+                  <div className="rounded-lg bg-surface-alt p-4">
+                    <h4 className="mb-2 text-lg font-semibold text-text">Business Impact</h4>
+                    <p className="text-sm text-text-muted">{demo.businessValue}</p>
                   </div>
 
                   {/* CTA */}
@@ -250,7 +250,7 @@ export const DemosPage: React.FC = () => {
                     >
                       Explore {demo.title}
                     </Link>
-                    <button className="border-border text-text hover:border-brand hover:text-brand rounded-lg border-2 px-6 py-3 font-semibold transition-colors duration-300">
+                    <button className="rounded-lg border-2 border-border px-6 py-3 font-semibold text-text transition-colors duration-300 hover:border-brand hover:text-brand">
                       View Code
                     </button>
                   </div>
@@ -262,7 +262,7 @@ export const DemosPage: React.FC = () => {
 
         {/* Bottom CTA */}
         <div className="mt-20 text-center">
-          <div className="from-brand to-brand-hover rounded-2xl bg-gradient-to-r p-12 text-white">
+          <div className="rounded-2xl bg-gradient-to-r from-brand to-brand-hover p-12 text-white">
             <h3 className="mb-4 text-3xl font-bold">Ready to Explore These Demos?</h3>
             <p className="mx-auto mb-8 max-w-3xl text-xl text-white/80">
               Each demo represents hundreds of hours of development work, showcasing
@@ -271,7 +271,7 @@ export const DemosPage: React.FC = () => {
             <div className="flex flex-col justify-center gap-4 sm:flex-row">
               <Link
                 to="/dashboard"
-                className="border-border bg-surface text-text hover:bg-surface-alt transform rounded-full border px-8 py-4 font-semibold transition-all duration-300 hover:scale-105"
+                className="transform rounded-full border border-border bg-surface px-8 py-4 font-semibold text-text transition-all duration-300 hover:scale-105 hover:bg-surface-alt"
               >
                 Start with SaaS Dashboard
               </Link>
@@ -287,7 +287,7 @@ export const DemosPage: React.FC = () => {
 
         {/* Technology Stack */}
         <div className="mt-16 text-center">
-          <h3 className="text-text mb-8 text-2xl font-bold">Built with Modern Technologies</h3>
+          <h3 className="mb-8 text-2xl font-bold text-text">Built with Modern Technologies</h3>
           <div className="flex flex-wrap justify-center gap-4">
             {[
               'React 19',
@@ -301,7 +301,7 @@ export const DemosPage: React.FC = () => {
             ].map(tech => (
               <span
                 key={tech}
-                className="bg-surface-alt text-text rounded-lg px-4 py-2 font-medium"
+                className="rounded-lg bg-surface-alt px-4 py-2 font-medium text-text"
               >
                 {tech}
               </span>

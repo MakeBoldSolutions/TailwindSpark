@@ -93,45 +93,45 @@ export class ErrorBoundary extends Component<Props, State> {
     if (this.state.hasError) {
       return (
         this.props.fallback || (
-          <div className="bg-surface-alt flex min-h-screen items-center justify-center">
+          <div className="flex min-h-screen items-center justify-center bg-surface-alt">
             <div className="mx-auto max-w-md px-4 text-center">
               <div className="mb-6">
                 <Logo size="lg" className="mb-4 justify-center opacity-50" />
               </div>
-              <div className="bg-destructive/10 mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full">
-                <span className="text-destructive text-2xl">⚠️</span>
+              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-destructive/10">
+                <span className="text-2xl text-destructive">⚠️</span>
               </div>
-              <h2 className="text-text mb-2 text-xl font-semibold">Something went wrong</h2>
-              <p className="text-text-muted mb-6">
+              <h2 className="mb-2 text-xl font-semibold text-text">Something went wrong</h2>
+              <p className="mb-6 text-text-muted">
                 We're sorry, but something unexpected happened in TailwindSpark. Please try
                 refreshing the page.
               </p>
               <div className="space-y-3">
                 <button
                   onClick={() => window.location.reload()}
-                  className="bg-brand hover:bg-brand-hover w-full rounded-lg px-4 py-2 text-white transition-colors"
+                  className="w-full rounded-lg bg-brand px-4 py-2 text-white transition-colors hover:bg-brand-hover"
                 >
                   Refresh Page
                 </button>
                 <button
                   onClick={() => window.location.assign('/')}
-                  className="bg-surface-hover text-text hover:bg-surface-active w-full rounded-lg px-4 py-2 transition-colors"
+                  className="hover:bg-surface-active w-full rounded-lg bg-surface-hover px-4 py-2 text-text transition-colors"
                 >
                   Go to Homepage
                 </button>
                 <button
                   onClick={() => window.location.assign('/apps')}
-                  className="border-border bg-surface text-text hover:bg-surface-alt w-full rounded-lg border px-4 py-2 transition-colors"
+                  className="w-full rounded-lg border border-border bg-surface px-4 py-2 text-text transition-colors hover:bg-surface-alt"
                 >
                   Go to Apps
                 </button>
               </div>
               {process.env.NODE_ENV === 'development' && this.state.error && (
                 <details className="mt-4 text-left">
-                  <summary className="text-text-muted cursor-pointer text-sm">
+                  <summary className="cursor-pointer text-sm text-text-muted">
                     Error Details (Development)
                   </summary>
-                  <pre className="bg-surface-alt mt-2 overflow-auto rounded p-4 text-xs">
+                  <pre className="mt-2 overflow-auto rounded bg-surface-alt p-4 text-xs">
                     {this.state.error.toString()}
                   </pre>
                 </details>
