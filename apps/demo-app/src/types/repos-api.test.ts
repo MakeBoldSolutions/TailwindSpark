@@ -11,8 +11,13 @@ describe('repos-api', () => {
 
     const parsed = RawReposResponseSchema.parse(json);
     const repositories = parsed.repositories.map(mapRawRepository);
+    const { total_repositories: expectedCount } = (
+      json as { profile: { total_repositories: number } }
+    ).profile;
 
-    expect(repositories).toHaveLength(13);
+    // Compare against the snapshot's own profile so `sync:data` refreshes don't break the test.
+    expect(expectedCount).toBeGreaterThan(0);
+    expect(repositories).toHaveLength(expectedCount);
     expect(repositories[0].commitMetrics).toMatchObject({
       avg_size: 0,
       total_commits: 0,

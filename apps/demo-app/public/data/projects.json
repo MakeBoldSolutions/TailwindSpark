@@ -26,7 +26,11 @@
       "agent-ready context",
       "implementation planning"
     ],
-    "relatedInitiatives": ["apitest", "git-spark", "simpleblog"],
+    "relatedInitiatives": [
+      "apitest",
+      "git-spark",
+      "simpleblog"
+    ],
     "featured": true
   },
   {
@@ -57,7 +61,11 @@
       "workflow understanding",
       "hallucination reduction"
     ],
-    "relatedInitiatives": ["dev", "httpclientutility", "httpclientdecorator"],
+    "relatedInitiatives": [
+      "dev",
+      "httpclientutility",
+      "httpclientdecorator"
+    ],
     "featured": true
   },
   {
@@ -81,8 +89,15 @@
     "hostType": "azure",
     "hostTag": "Azure",
     "keywords": "SignalR, real-time workflows, conversation context",
-    "technologies": ["SignalR", "real-time workflows", "conversation context"],
-    "relatedInitiatives": ["dev", "simpleblog"],
+    "technologies": [
+      "SignalR",
+      "real-time workflows",
+      "conversation context"
+    ],
+    "relatedInitiatives": [
+      "dev",
+      "simpleblog"
+    ],
     "featured": false
   },
   {
@@ -113,7 +128,11 @@
       "contributor statistics",
       "code change analysis"
     ],
-    "relatedInitiatives": ["github-stats", "dataanalysis", "dev"],
+    "relatedInitiatives": [
+      "github-stats",
+      "dataanalysis",
+      "dev"
+    ],
     "featured": false
   },
   {
@@ -137,8 +156,14 @@
     "hostType": "github",
     "hostTag": "GitHub Pages",
     "keywords": "technical writing, delivery guidance, developer experience",
-    "technologies": ["technical writing", "delivery guidance", "developer experience"],
-    "relatedInitiatives": ["dev"],
+    "technologies": [
+      "technical writing",
+      "delivery guidance",
+      "developer experience"
+    ],
+    "relatedInitiatives": [
+      "dev"
+    ],
     "featured": false
   },
   {
@@ -162,8 +187,17 @@
     "hostType": "azure",
     "hostTag": "Azure",
     "keywords": "HTTP clients, Polly, retry patterns, circuit breaker, logging",
-    "technologies": ["HTTP clients", "Polly", "retry patterns", "circuit breaker", "logging"],
-    "relatedInitiatives": ["apitest", "httpclientutility"],
+    "technologies": [
+      "HTTP clients",
+      "Polly",
+      "retry patterns",
+      "circuit breaker",
+      "logging"
+    ],
+    "relatedInitiatives": [
+      "apitest",
+      "httpclientutility"
+    ],
     "featured": false
   },
   {
@@ -187,8 +221,17 @@
     "hostType": "github",
     "hostTag": "GitHub Pages",
     "keywords": "HTTP clients, resilience, OpenTelemetry, caching, batch execution",
-    "technologies": ["HTTP clients", "resilience", "OpenTelemetry", "caching", "batch execution"],
-    "relatedInitiatives": ["apitest", "httpclientdecorator"],
+    "technologies": [
+      "HTTP clients",
+      "resilience",
+      "OpenTelemetry",
+      "caching",
+      "batch execution"
+    ],
+    "relatedInitiatives": [
+      "apitest",
+      "httpclientdecorator"
+    ],
     "featured": false
   },
   {
@@ -212,8 +255,17 @@
     "hostType": "github",
     "hostTag": "GitHub Pages",
     "keywords": "data extraction, XML, JSON, CSV, HTML",
-    "technologies": ["data extraction", "XML", "JSON", "CSV", "HTML"],
-    "relatedInitiatives": ["slurper-demo", "apitest"],
+    "technologies": [
+      "data extraction",
+      "XML",
+      "JSON",
+      "CSV",
+      "HTML"
+    ],
+    "relatedInitiatives": [
+      "slurper-demo",
+      "apitest"
+    ],
     "featured": false
   },
   {
@@ -237,8 +289,14 @@
     "hostType": "azure",
     "hostTag": "Azure",
     "keywords": "interactive examples, data parsing, implementation demonstration",
-    "technologies": ["interactive examples", "data parsing", "implementation demonstration"],
-    "relatedInitiatives": ["slurper"],
+    "technologies": [
+      "interactive examples",
+      "data parsing",
+      "implementation demonstration"
+    ],
+    "relatedInitiatives": [
+      "slurper"
+    ],
     "featured": false
   },
   {
@@ -262,8 +320,16 @@
     "hostType": "static",
     "hostTag": "Static Web App",
     "keywords": "Bootstrap, component library, theme gallery",
-    "technologies": ["Bootstrap", "component library", "theme gallery"],
-    "relatedInitiatives": ["web", "ui", "bootswatch"],
+    "technologies": [
+      "Bootstrap",
+      "component library",
+      "theme gallery"
+    ],
+    "relatedInitiatives": [
+      "web",
+      "ui",
+      "bootswatch"
+    ],
     "featured": false
   },
   {
@@ -287,8 +353,15 @@
     "hostType": "azure",
     "hostTag": "Azure",
     "keywords": "Bootstrap, Bootswatch, theme comparison",
-    "technologies": ["Bootstrap", "Bootswatch", "theme comparison"],
-    "relatedInitiatives": ["bootstrap", "ui"],
+    "technologies": [
+      "Bootstrap",
+      "Bootswatch",
+      "theme comparison"
+    ],
+    "relatedInitiatives": [
+      "bootstrap",
+      "ui"
+    ],
     "featured": false
   },
   {
@@ -312,8 +385,15 @@
     "hostType": "github",
     "hostTag": "GitHub Pages",
     "keywords": "Tailwind CSS, design systems, component gallery",
-    "technologies": ["Tailwind CSS", "design systems", "component gallery"],
-    "relatedInitiatives": ["ui", "bootstrap"],
+    "technologies": [
+      "Tailwind CSS",
+      "design systems",
+      "component gallery"
+    ],
+    "relatedInitiatives": [
+      "ui",
+      "bootstrap"
+    ],
     "featured": false
   },
   {
@@ -337,8 +417,16 @@
     "hostType": "azure",
     "hostTag": "Azure",
     "keywords": "UI components, design system, reuse",
-    "technologies": ["UI components", "design system", "reuse"],
-    "relatedInitiatives": ["bootstrap", "tailwind", "web"],
+    "technologies": [
+      "UI components",
+      "design system",
+      "reuse"
+    ],
+    "relatedInitiatives": [
+      "bootstrap",
+      "tailwind",
+      "web"
+    ],
     "featured": false
   },
   {
@@ -362,8 +450,15 @@
     "hostType": "azure",
     "hostTag": "Azure",
     "keywords": "publishing, content platform, static-first sites",
-    "technologies": ["publishing", "content platform", "static-first sites"],
-    "relatedInitiatives": ["bootstrap", "ui"],
+    "technologies": [
+      "publishing",
+      "content platform",
+      "static-first sites"
+    ],
+    "relatedInitiatives": [
+      "bootstrap",
+      "ui"
+    ],
     "featured": false
   },
   {
@@ -387,8 +482,15 @@
     "hostType": "azure",
     "hostTag": "Azure",
     "keywords": "syntax highlighting, documentation, code examples",
-    "technologies": ["syntax highlighting", "documentation", "code examples"],
-    "relatedInitiatives": ["web", "simpleblog"],
+    "technologies": [
+      "syntax highlighting",
+      "documentation",
+      "code examples"
+    ],
+    "relatedInitiatives": [
+      "web",
+      "simpleblog"
+    ],
     "featured": false
   },
   {
@@ -412,8 +514,15 @@
     "hostType": "azure",
     "hostTag": "Azure",
     "keywords": "async/await, concurrency, parallel execution, .NET",
-    "technologies": ["async/await", "concurrency", "parallel execution", ".NET"],
-    "relatedInitiatives": ["teach"],
+    "technologies": [
+      "async/await",
+      "concurrency",
+      "parallel execution",
+      ".NET"
+    ],
+    "relatedInitiatives": [
+      "teach"
+    ],
     "featured": false
   },
   {
@@ -437,8 +546,15 @@
     "hostType": "azure",
     "hostTag": "Azure",
     "keywords": "education, software concepts, guided learning",
-    "technologies": ["education", "software concepts", "guided learning"],
-    "relatedInitiatives": ["async", "trivia"],
+    "technologies": [
+      "education",
+      "software concepts",
+      "guided learning"
+    ],
+    "relatedInitiatives": [
+      "async",
+      "trivia"
+    ],
     "featured": false
   },
   {
@@ -462,8 +578,14 @@
     "hostType": "azure",
     "hostTag": "Azure",
     "keywords": "interactive application, real-time workflows, scoring",
-    "technologies": ["interactive application", "real-time workflows", "scoring"],
-    "relatedInitiatives": ["teach"],
+    "technologies": [
+      "interactive application",
+      "real-time workflows",
+      "scoring"
+    ],
+    "relatedInitiatives": [
+      "teach"
+    ],
     "featured": false
   },
   {
@@ -487,8 +609,14 @@
     "hostType": "github",
     "hostTag": "GitHub Pages",
     "keywords": "curation, interactive exhibits, content modeling",
-    "technologies": ["curation", "interactive exhibits", "content modeling"],
-    "relatedInitiatives": ["teach"],
+    "technologies": [
+      "curation",
+      "interactive exhibits",
+      "content modeling"
+    ],
+    "relatedInitiatives": [
+      "teach"
+    ],
     "featured": false
   },
   {
@@ -512,8 +640,15 @@
     "hostType": "azure",
     "hostTag": "Azure",
     "keywords": "data visualization, analytics, real datasets",
-    "technologies": ["data visualization", "analytics", "real datasets"],
-    "relatedInitiatives": ["github-stats", "git-spark"],
+    "technologies": [
+      "data visualization",
+      "analytics",
+      "real datasets"
+    ],
+    "relatedInitiatives": [
+      "github-stats",
+      "git-spark"
+    ],
     "featured": false
   },
   {
@@ -543,7 +678,11 @@
       "contribution visualization",
       "repository dashboards"
     ],
-    "relatedInitiatives": ["git-spark", "dataanalysis", "simpleblog"],
+    "relatedInitiatives": [
+      "git-spark",
+      "dataanalysis",
+      "simpleblog"
+    ],
     "featured": false
   },
   {
@@ -567,8 +706,14 @@
     "hostType": "github",
     "hostTag": "GitHub Pages",
     "keywords": "real-time input, metrics, feedback loops",
-    "technologies": ["real-time input", "metrics", "feedback loops"],
-    "relatedInitiatives": ["wpm"],
+    "technologies": [
+      "real-time input",
+      "metrics",
+      "feedback loops"
+    ],
+    "relatedInitiatives": [
+      "wpm"
+    ],
     "featured": false
   },
   {
@@ -592,8 +737,14 @@
     "hostType": "azure",
     "hostTag": "Azure",
     "keywords": "training workflow, progressive challenge, performance metrics",
-    "technologies": ["training workflow", "progressive challenge", "performance metrics"],
-    "relatedInitiatives": ["keypresscounter"],
+    "technologies": [
+      "training workflow",
+      "progressive challenge",
+      "performance metrics"
+    ],
+    "relatedInitiatives": [
+      "keypresscounter"
+    ],
     "featured": false
   },
   {
@@ -617,8 +768,14 @@
     "hostType": "azure",
     "hostTag": "Azure",
     "keywords": "creative coding, generative systems, algorithmic examples",
-    "technologies": ["creative coding", "generative systems", "algorithmic examples"],
-    "relatedInitiatives": ["museum"],
+    "technologies": [
+      "creative coding",
+      "generative systems",
+      "algorithmic examples"
+    ],
+    "relatedInitiatives": [
+      "museum"
+    ],
     "featured": false
   },
   {
@@ -642,8 +799,15 @@
     "hostType": "github",
     "hostTag": "GitHub Pages",
     "keywords": "private workflows, human-centered design, focused application",
-    "technologies": ["private workflows", "human-centered design", "focused application"],
-    "relatedInitiatives": ["web", "ui"],
+    "technologies": [
+      "private workflows",
+      "human-centered design",
+      "focused application"
+    ],
+    "relatedInitiatives": [
+      "web",
+      "ui"
+    ],
     "featured": false
   }
 ]
