@@ -35,6 +35,9 @@ const SettingsPage = lazy(() =>
 );
 const UsersPage = lazy(() => import('./pages/UsersPage').then(m => ({ default: m.UsersPage })));
 const AboutPage = lazy(() => import('./pages/AboutPage').then(m => ({ default: m.AboutPage })));
+const TailwindHistoryPage = lazy(() =>
+  import('./pages/TailwindHistoryPage').then(m => ({ default: m.TailwindHistoryPage }))
+);
 
 // Lazy load mini-app pages
 const AppsHubPage = lazy(() => import('./pages/AppsHubPage'));
@@ -134,6 +137,14 @@ function AppContent() {
                     element={
                       <Suspense fallback={<PageLoadingSpinner message="Loading Home..." />}>
                         <HomePage />
+                      </Suspense>
+                    }
+                  />
+                  <Route
+                    path="/tailwind-history"
+                    element={
+                      <Suspense fallback={<PageLoadingSpinner message="Loading History..." />}>
+                        <TailwindHistoryPage />
                       </Suspense>
                     }
                   />

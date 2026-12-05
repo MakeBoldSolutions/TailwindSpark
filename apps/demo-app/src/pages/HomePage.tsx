@@ -175,6 +175,11 @@ export const HomePage: React.FC = () => {
                 Explore Apps
               </Button>
             </Link>
+            <Link to="/tailwind-history">
+              <Button variant="secondary" size="lg">
+                Tailwind CSS History
+              </Button>
+            </Link>
             <a href="https://web.makeboldspark.com" target="_blank" rel="noopener noreferrer">
               <Button variant="ghost" size="lg">
                 WebSpark Portfolio ↗

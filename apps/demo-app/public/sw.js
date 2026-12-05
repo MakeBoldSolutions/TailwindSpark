@@ -26,6 +26,7 @@ const coreFiles = [
 // Application routes that should be available from the cache for SPA navigation
 const appRoutes = [
   'about',
+  'tailwind-history',
   'apps',
   'apps/projects',
   'apps/articles',

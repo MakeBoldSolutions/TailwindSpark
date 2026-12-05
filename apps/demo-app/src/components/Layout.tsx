@@ -65,10 +65,12 @@ export const Layout: React.FC<LayoutProps> = ({
   onModeToggle,
 }) => {
   const location = useLocation();
+  const [isHomeOpen, setIsHomeOpen] = useState(false);
   const [isDemosOpen, setIsDemosOpen] = useState(false);
   const [isAppsOpen, setIsAppsOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const homeRef = useRef<HTMLDivElement>(null);
   const demosRef = useRef<HTMLDivElement>(null);
   const appsRef = useRef<HTMLDivElement>(null);
 
@@ -78,14 +80,23 @@ export const Layout: React.FC<LayoutProps> = ({
     onThemeToggle: onModeToggle,
     onEscape: () => {
       setIsSearchOpen(false);
+      setIsHomeOpen(false);
       setIsDemosOpen(false);
       setIsAppsOpen(false);
       setIsMobileMenuOpen(false);
     },
   });
 
+  const homeItems = [
+    { path: '/', label: 'Home', description: 'Overview and featured demos' },
+    {
+      path: '/tailwind-history',
+      label: 'Tailwind CSS History',
+      description: 'Milestones, creators and outlook',
+    },
+  ];
+
   const navItems = [
-    { path: '/', label: 'Home' },
     { path: '/design-system', label: 'Components' },
     { path: '/animations', label: 'Animations' },
   ];
@@ -99,6 +110,9 @@ export const Layout: React.FC<LayoutProps> = ({
   // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
+      if (homeRef.current && !homeRef.current.contains(event.target as Node)) {
+        setIsHomeOpen(false);
+      }
       if (demosRef.current && !demosRef.current.contains(event.target as Node)) {
         setIsDemosOpen(false);
       }
@@ -128,6 +142,8 @@ export const Layout: React.FC<LayoutProps> = ({
     };
   }, []);
 
+  const isHomePage = homeItems.some(item => location.pathname === item.path);
+
   const isDemoPage =
     demoItems.some(item => location.pathname === item.path) || location.pathname === '/demos';
 
@@ -151,6 +167,59 @@ export const Layout: React.FC<LayoutProps> = ({
 
               {/* Navigation */}
               <nav className="hidden items-center gap-6 md:flex">
+                {/* Home Dropdown */}
+                <div className="relative" ref={homeRef}>
+                  <button
+                    onClick={() => setIsHomeOpen(!isHomeOpen)}
+                    aria-haspopup="true"
+                    aria-expanded={isHomeOpen}
+                    className={`flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                      isHomePage
+                        ? 'bg-brand/10 text-brand'
+                        : 'text-text-muted hover:bg-surface-alt hover:text-text'
+                    }`}
+                  >
+                    Home
+                    <svg
+                      className={`h-4 w-4 transition-transform ${isHomeOpen ? 'rotate-180' : ''}`}
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M19 9l-7 7-7-7"
+                      />
+                    </svg>
+                  </button>
+
+                  {isHomeOpen && (
+                    <div
+                      className="absolute top-full left-0 z-50 mt-2 w-64 rounded-lg border border-border bg-surface py-2 shadow-lg"
+                      role="menu"
+                    >
+                      {homeItems.map(item => (
+                        <Link
+                          key={item.path}
+                          to={item.path}
+                          className={`block px-4 py-2 text-sm transition-colors ${
+                            location.pathname === item.path
+                              ? 'bg-brand/10 text-brand'
+                              : 'text-text hover:bg-surface-alt'
+                          }`}
+                          role="menuitem"
+                          onClick={() => setIsHomeOpen(false)}
+                        >
+                          <div className="font-medium">{item.label}</div>
+                          <div className="text-xs text-text-muted">{item.description}</div>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
                 {navItems.map(item => (
                   <Link
                     key={item.path}
@@ -333,6 +402,27 @@ export const Layout: React.FC<LayoutProps> = ({
         {isMobileMenuOpen && (
           <div className="border-t border-border md:hidden">
             <div className="space-y-1 bg-surface px-4 pt-2 pb-3">
+              {/* Mobile Home Section */}
+              <div className="pb-2">
+                <div className="px-3 py-2 text-sm font-medium tracking-wider text-text-muted uppercase">
+                  Home
+                </div>
+                {homeItems.map(item => (
+                  <Link
+                    key={item.path}
+                    to={item.path}
+                    className={`block rounded-md px-3 py-2 text-base font-medium transition-colors ${
+                      location.pathname === item.path
+                        ? 'bg-brand/10 text-brand'
+                        : 'text-text-muted hover:bg-surface-alt hover:text-text'
+                    }`}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+
               {navItems.map(item => (
                 <Link
                   key={item.path}

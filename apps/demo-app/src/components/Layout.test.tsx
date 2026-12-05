@@ -127,7 +127,7 @@ describe('Layout', () => {
       </Layout>
     );
 
-    expect(screen.getByRole('link', { name: /Home/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Home$/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Switch to dark mode/i })).toBeInTheDocument();
     expect(screen.getByRole('combobox', { name: /Select theme/i })).toBeInTheDocument();
 
@@ -194,6 +194,25 @@ describe('Layout', () => {
     expect(screen.getByRole('menuitem', { name: /All Apps/i })).toBeInTheDocument();
     expect(screen.getByRole('menuitem', { name: /Projects/i })).toBeInTheDocument();
     expect(screen.getByRole('menuitem', { name: /AI Chat/i })).toBeInTheDocument();
+  });
+
+  it('opens the Home menu with links to home and the Tailwind CSS history', async () => {
+    const user = userEvent.setup();
+    renderLayout({ route: '/tailwind-history' });
+
+    const homeButton = screen.getByRole('button', { name: /^Home$/i });
+    expect(homeButton.className).toContain('text-brand');
+
+    await user.click(homeButton);
+
+    expect(homeButton).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('menuitem', { name: /Overview and featured demos/i })).toHaveAttribute(
+      'href',
+      '/'
+    );
+    const historyLink = screen.getByRole('menuitem', { name: /Tailwind CSS History/i });
+    expect(historyLink).toHaveAttribute('href', '/tailwind-history');
+    expect(historyLink.className).toContain('bg-brand/10');
   });
 
   it('closes the Apps menu when Escape is pressed', async () => {
