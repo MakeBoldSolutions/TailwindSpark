@@ -5,6 +5,10 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  schedule:
+    # Hourly: re-sync the public data snapshots (projects, repositories, articles) and redeploy.
+    - cron: '47 * * * *'
+  workflow_dispatch:
 
 jobs:
   build:
@@ -64,17 +68,6 @@ jobs:
             packages/ui-components/coverage/
           retention-days: 1
 
-      - name: Debug workspace info
-        run: |
-          echo "Workspace packages:"
-          npm ls --workspaces --depth=0
-          echo "Turbo version:"
-          npx turbo --version
-          echo "Directory structure:"
-          find . -name "package.json" -type f | head -10
-          echo "Turbo configuration:"
-          cat turbo.json
-
       - name: Build design tokens
         working-directory: packages/design-tokens
         run: npm run build
@@ -98,10 +91,6 @@ jobs:
           PLAYWRIGHT_BASE_URL: http://127.0.0.1:4173
           PLAYWRIGHT_WEB_SERVER_COMMAND: npm run preview --workspace @tailwindspark/demo-app -- --host 127.0.0.1 --port 4173
 
-      - name: Setup Pages
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        uses: actions/configure-pages@v6.0.0
-
       - name: Upload artifact
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v5.0.0
@@ -113,6 +102,11 @@ jobs:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
+
+    # One Pages deployment at a time; a newer run waits rather than cancelling one mid-publish.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
 
     permissions:
       contents: read
