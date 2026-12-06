@@ -228,8 +228,7 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
             {/* Company Info */}
             <div className="md:col-span-2">
               <div className="mb-6 flex items-center">
-                {/* eslint-disable-next-line no-raw-primary-class/no-raw-primary-class */}
-                <div className="mr-3 flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-r from-primary-600 to-accent-700">
+                <div className="mr-3 flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-r from-brand to-accent-700">
                   <span className="text-xl font-bold text-white">⚡</span>
                 </div>
                 <span className="text-xl font-bold">TailwindSpark</span>
@@ -239,22 +238,32 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
                 that ignite your brand's potential and drive meaningful results.
               </p>
               <div className="flex space-x-4">
+                {/* Demo agency: only GitHub has a real destination (this project's repository). */}
                 {[
                   { name: 'Twitter', icon: '🐦' },
                   { name: 'LinkedIn', icon: '💼' },
                   { name: 'Instagram', icon: '📷' },
-                  { name: 'GitHub', icon: '🐙' },
                 ].map(social => (
-                  /* eslint-disable-next-line jsx-a11y/anchor-is-valid */
-                  <a
+                  <span
                     key={social.name}
-                    href="#"
-                    className="transform rounded-lg bg-surface p-3 transition-colors duration-300 hover:scale-110 hover:bg-border"
-                    aria-label={`Follow us on ${social.name}`}
+                    role="img"
+                    aria-label={social.name}
+                    className="rounded-lg bg-surface p-3 text-xl"
                   >
-                    <span className="text-xl">{social.icon}</span>
-                  </a>
+                    {social.icon}
+                  </span>
                 ))}
+                <a
+                  href="https://github.com/MakeBoldSolutions/TailwindSpark"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transform rounded-lg bg-surface p-3 transition-colors duration-300 hover:scale-110 hover:bg-border"
+                  aria-label="TailwindSpark on GitHub (opens in a new tab)"
+                >
+                  <span className="text-xl" aria-hidden="true">
+                    🐙
+                  </span>
+                </a>
               </div>
             </div>
 
@@ -309,20 +318,9 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
               © 2025 TailwindSpark. A WebSpark by Mark Hazleton production. All rights reserved.
             </p>
             <div className="mt-4 flex space-x-6 md:mt-0">
-              {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
-              <a
-                href="#"
-                className="text-sm text-muted transition-colors duration-300 hover:text-text-inverse"
-              >
-                Privacy Policy
-              </a>
-              {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
-              <a
-                href="#"
-                className="text-sm text-muted transition-colors duration-300 hover:text-text-inverse"
-              >
-                Terms of Service
-              </a>
+              {/* Demo agency footer: there are no real policy pages to link to. */}
+              <span className="text-sm text-muted">Privacy Policy</span>
+              <span className="text-sm text-muted">Terms of Service</span>
             </div>
           </div>
         </div>

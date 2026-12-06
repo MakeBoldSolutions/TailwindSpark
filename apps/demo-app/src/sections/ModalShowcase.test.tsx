@@ -135,4 +135,17 @@ describe('ModalShowcase', () => {
     const icons = document.querySelectorAll('svg');
     expect(icons.length).toBeGreaterThan(0);
   });
+
+  it('labels each field in the form modal', async () => {
+    const user = userEvent.setup();
+    render(<ModalShowcase />);
+    await user.click(screen.getByRole('button', { name: /Form Modal/i }));
+
+    expect(screen.getByLabelText('Project Name')).toHaveAttribute(
+      'placeholder',
+      'Enter project name'
+    );
+    expect(screen.getByLabelText('Description').tagName).toBe('TEXTAREA');
+    expect(screen.getByLabelText('Category').tagName).toBe('SELECT');
+  });
 });

@@ -475,17 +475,26 @@ export const MarketingPage: React.FC = () => {
               <div className="mt-12">
                 <h4 className="mb-4 font-semibold">Follow Us</h4>
                 <div className="flex space-x-4">
-                  {['Twitter', 'LinkedIn', 'Instagram', 'GitHub'].map(social => (
-                    /* eslint-disable-next-line jsx-a11y/anchor-is-valid */
-                    <a
+                  {/* Demo agency: only GitHub has a real destination (this project's repository). */}
+                  {['Twitter', 'LinkedIn', 'Instagram'].map(social => (
+                    <span
                       key={social}
-                      href="#"
-                      className="transform rounded-lg bg-white/20 p-3 transition-all duration-300 hover:scale-110 hover:bg-white/30"
+                      role="img"
+                      aria-label={social}
+                      className="rounded-lg bg-white/20 p-3"
                     >
-                      <span className="sr-only">{social}</span>
-                      <div className="h-6 w-6 rounded bg-white"></div>
-                    </a>
+                      <span className="block h-6 w-6 rounded bg-white" />
+                    </span>
                   ))}
+                  <a
+                    href="https://github.com/MakeBoldSolutions/TailwindSpark"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transform rounded-lg bg-white/20 p-3 transition-all duration-300 hover:scale-110 hover:bg-white/30"
+                  >
+                    <span className="sr-only">TailwindSpark on GitHub (opens in a new tab)</span>
+                    <span className="block h-6 w-6 rounded bg-white" aria-hidden="true" />
+                  </a>
                 </div>
               </div>
             </div>

@@ -54,8 +54,7 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
  * const { themeId, mode, setTheme, toggleTheme } = useTheme();
  * ```
  */
-// eslint-disable-next-line react-refresh/only-export-components
-export const useTheme = () => {
+export const useTheme = (): ThemeContextType => {
   const context = useContext(ThemeContext);
   if (context === undefined) {
     throw new Error('useTheme must be used within a ThemeProvider');

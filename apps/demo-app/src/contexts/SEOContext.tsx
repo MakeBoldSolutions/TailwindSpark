@@ -29,7 +29,6 @@ const SEOContext = createContext<SEOContextType | undefined>(undefined);
  *
  * @returns SEO context value for the active page
  */
-// eslint-disable-next-line react-refresh/only-export-components
 export function useSEO(): SEOContextType {
   const context = useContext(SEOContext);
   if (!context) {

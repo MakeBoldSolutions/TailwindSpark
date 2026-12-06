@@ -153,4 +153,16 @@ describe('MarketingLayout', () => {
     const copyright = screen.queryByText(/©|Copyright|\d{4}/);
     expect(copyright).toBeTruthy();
   });
+
+  it('links GitHub to the project repository and has no placeholder links', () => {
+    const { container } = renderWithProviders(
+      <MarketingLayout>
+        <div>Content</div>
+      </MarketingLayout>
+    );
+    const github = screen.getByRole('link', { name: /TailwindSpark on GitHub/i });
+    expect(github).toHaveAttribute('href', 'https://github.com/MakeBoldSolutions/TailwindSpark');
+    expect(github).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(container.querySelector('a[href="#"]')).toBeNull();
+  });
 });

@@ -132,4 +132,11 @@ describe('SettingsPage', () => {
       screen.getByRole('switch', { name: /Toggle Two-Factor Authentication/i })
     ).toBeInTheDocument();
   });
+
+  it('labels each form field so it is announced by name', () => {
+    renderWithRouter(<SettingsPage />);
+    expect(screen.getByLabelText('Timezone')).toHaveAttribute('id', 'settings-timezone');
+    expect(screen.getByLabelText('Session Timeout (minutes)')).toHaveAttribute('type', 'number');
+    expect(screen.getByLabelText('API Key')).toHaveAttribute('readonly');
+  });
 });

@@ -88,8 +88,7 @@ export const TailwindSparkBrand: React.FC<TailwindSparkBrandProps> = ({
         <Logo size={config.logoSize} showText={false} />
         <div>
           <h3 className={config.titleClass}>
-            {/* eslint-disable-next-line no-raw-primary-class/no-raw-primary-class */}
-            <span className="bg-gradient-to-r from-primary-600 to-accent-700 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-brand to-accent-700 bg-clip-text text-transparent">
               TailwindSpark
             </span>
           </h3>
@@ -107,8 +106,7 @@ export const TailwindSparkBrand: React.FC<TailwindSparkBrandProps> = ({
         <div className="mb-4 flex items-center justify-center gap-4">
           <Logo size={config.logoSize} showText={false} />
           <h3 className={config.titleClass}>
-            {/* eslint-disable-next-line no-raw-primary-class/no-raw-primary-class */}
-            <span className="bg-gradient-to-r from-primary-600 to-accent-700 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-brand to-accent-700 bg-clip-text text-transparent">
               TailwindSpark
             </span>
           </h3>
@@ -117,8 +115,7 @@ export const TailwindSparkBrand: React.FC<TailwindSparkBrandProps> = ({
         <>
           <Logo size={config.logoSize} showText={false} />
           <h3 className={config.titleClass}>
-            {/* eslint-disable-next-line no-raw-primary-class/no-raw-primary-class */}
-            <span className="bg-gradient-to-r from-primary-600 to-accent-700 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-brand to-accent-700 bg-clip-text text-transparent">
               TailwindSpark
             </span>
           </h3>

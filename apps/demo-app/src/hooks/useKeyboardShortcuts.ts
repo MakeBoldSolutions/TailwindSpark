@@ -42,7 +42,7 @@ export const useKeyboardShortcuts = ({
   onSearch,
   onThemeToggle,
   onEscape,
-}: KeyboardShortcutsProps) => {
+}: KeyboardShortcutsProps): void => {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       // Don't trigger shortcuts when typing in input fields

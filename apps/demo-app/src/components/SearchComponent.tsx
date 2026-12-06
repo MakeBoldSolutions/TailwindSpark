@@ -241,7 +241,7 @@ export const SearchComponent: React.FC<SearchComponentProps> = ({ isOpen, onClos
                       : result.category === 'animation'
                         ? 'bg-success'
                         : result.category === 'demo'
-                          ? 'bg-primary-500' // eslint-disable-line no-raw-primary-class/no-raw-primary-class
+                          ? 'bg-accent-500'
                           : 'bg-border'
                   }`}
                 />

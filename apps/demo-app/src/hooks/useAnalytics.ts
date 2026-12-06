@@ -3,6 +3,14 @@ import { useLocation } from 'react-router-dom';
 import { onCLS, onFCP, onLCP, onTTFB, type Metric } from 'web-vitals';
 import { RuntimePerformanceBudget } from '../utils/performanceBudget';
 
+interface UseAnalyticsReturn {
+  trackEvent: (action: string, category: string, label?: string, value?: number) => void;
+  trackComponentInteraction: (componentName: string, action: string) => void;
+  trackAnimationInteraction: (animationType: string, action: string) => void;
+  trackDemoInteraction: (demoName: string, action: string) => void;
+  budgetMonitor: RuntimePerformanceBudget;
+}
+
 // Extend Window interface to include gtag
 declare global {
   interface Window {
@@ -26,7 +34,7 @@ declare global {
  * }
  * ```
  */
-export const useAnalytics = () => {
+export const useAnalytics = (): UseAnalyticsReturn => {
   const location = useLocation();
   const budgetMonitor = RuntimePerformanceBudget.getInstance();
 

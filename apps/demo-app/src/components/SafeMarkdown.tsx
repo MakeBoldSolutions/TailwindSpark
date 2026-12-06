@@ -1,3 +1,4 @@
+import type React from 'react';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import { sanitizeLinkHref } from '../utils/sanitize';
 
@@ -60,7 +61,7 @@ const markdownComponents: Components = {
  * @param root0.children - Markdown string to render.
  * @returns The rendered Markdown JSX element.
  */
-export const SafeMarkdown = ({ children }: SafeMarkdownProps): React.JSX.Element => {
+export const SafeMarkdown: React.FC<SafeMarkdownProps> = ({ children }): React.JSX.Element => {
   return (
     <ReactMarkdown allowedElements={MARKDOWN_ALLOWED_ELEMENTS} components={markdownComponents}>
       {children}

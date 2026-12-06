@@ -137,27 +137,41 @@ export const ModalShowcase: React.FC = () => {
         <ModalContent>
           <form className="space-y-4">
             <div>
-              {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
-              <label className="mb-2 block text-sm font-medium text-text">Project Name</label>
+              <label
+                htmlFor="modal-project-name"
+                className="mb-2 block text-sm font-medium text-text"
+              >
+                Project Name
+              </label>
               <input
+                id="modal-project-name"
                 type="text"
                 className="rounded-control w-full border border-border bg-surface px-3 py-2 text-text focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none"
                 placeholder="Enter project name"
               />
             </div>
             <div>
-              {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
-              <label className="mb-2 block text-sm font-medium text-text">Description</label>
+              <label
+                htmlFor="modal-description"
+                className="mb-2 block text-sm font-medium text-text"
+              >
+                Description
+              </label>
               <textarea
+                id="modal-description"
                 rows={3}
                 className="rounded-control w-full border border-border bg-surface px-3 py-2 text-text focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none"
                 placeholder="Describe your project"
               />
             </div>
             <div>
-              {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
-              <label className="mb-2 block text-sm font-medium text-text">Category</label>
-              <select className="rounded-control w-full border border-border bg-surface px-3 py-2 text-text focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none">
+              <label htmlFor="modal-category" className="mb-2 block text-sm font-medium text-text">
+                Category
+              </label>
+              <select
+                id="modal-category"
+                className="rounded-control w-full border border-border bg-surface px-3 py-2 text-text focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none"
+              >
                 <option value="">Select a category</option>
                 <option value="web">Web Development</option>
                 <option value="mobile">Mobile App</option>

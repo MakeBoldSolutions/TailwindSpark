@@ -217,9 +217,14 @@ export const SettingsPage: React.FC = () => {
               placeholder="https://example.com"
             />
             <div>
-              {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
-              <label className="mb-2 block text-sm font-medium text-text">Timezone</label>
+              <label
+                htmlFor="settings-timezone"
+                className="mb-2 block text-sm font-medium text-text"
+              >
+                Timezone
+              </label>
               <select
+                id="settings-timezone"
                 value={timezone}
                 onChange={e => {
                   setTimezone(e.target.value);
@@ -266,11 +271,14 @@ export const SettingsPage: React.FC = () => {
               }}
             />
             <div>
-              {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
-              <label className="mb-2 block text-sm font-medium text-text">
+              <label
+                htmlFor="settings-session-timeout"
+                className="mb-2 block text-sm font-medium text-text"
+              >
                 Session Timeout (minutes)
               </label>
               <input
+                id="settings-session-timeout"
                 type="number"
                 min="5"
                 max="1440"
@@ -341,10 +349,15 @@ export const SettingsPage: React.FC = () => {
         >
           <div className="space-y-6">
             <div>
-              {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
-              <label className="mb-2 block text-sm font-medium text-text">API Key</label>
+              <label
+                htmlFor="settings-api-key"
+                className="mb-2 block text-sm font-medium text-text"
+              >
+                API Key
+              </label>
               <div className="flex gap-2">
                 <input
+                  id="settings-api-key"
                   type="password"
                   value={apiKey}
                   readOnly

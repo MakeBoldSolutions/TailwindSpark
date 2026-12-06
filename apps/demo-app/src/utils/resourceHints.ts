@@ -30,7 +30,7 @@ const addDnsPrefetchHint = (href: string) => {
 /**
  * Setup CDN preconnections for common services
  */
-export const setupCdnPreconnections = () => {
+export const setupCdnPreconnections = (): void => {
   // Google Fonts
   addPreconnectHint('https://fonts.googleapis.com');
   addPreconnectHint('https://fonts.gstatic.com', true);
