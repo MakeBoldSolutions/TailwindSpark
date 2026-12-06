@@ -46,12 +46,12 @@ const readString = (source: string, name: string): string => {
   return match?.groups?.value ?? '';
 };
 
-const indexHtml = read('index.html');
+const indexDocument = new DOMParser().parseFromString(read('index.html'), 'text/html');
 // The pre-paint boot script is the inline script that publishes window.__TAILWINDSPARK_THEME__.
 const bootScript =
   Array.from(
-    indexHtml.matchAll(/<script>(?<body>[\s\S]*?)<\/script>/g),
-    match => match.groups?.body ?? ''
+    indexDocument.querySelectorAll('script:not([src])'),
+    script => script.textContent
   ).find(body => body.includes('__TAILWINDSPARK_THEME__')) ?? '';
 
 describe('theme platform duplicated constants', () => {

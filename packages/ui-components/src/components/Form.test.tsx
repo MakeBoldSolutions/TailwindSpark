@@ -303,7 +303,7 @@ describe('Checkbox Component', () => {
 
   it('can be checked and unchecked', () => {
     render(<Checkbox label="Toggle me" />);
-    const checkbox = screen.getByRole('checkbox') as HTMLInputElement;
+    const checkbox = screen.getByRole<HTMLInputElement>('checkbox');
 
     expect(checkbox.checked).toBe(false);
 
@@ -367,7 +367,7 @@ describe('Radio Component', () => {
 
   it('can be selected', () => {
     render(<Radio label="Select me" name="test" value="select" />);
-    const radio = screen.getByRole('radio') as HTMLInputElement;
+    const radio = screen.getByRole<HTMLInputElement>('radio');
 
     expect(radio.checked).toBe(false);
 
@@ -389,8 +389,8 @@ describe('Radio Component', () => {
       </div>
     );
 
-    const radio1 = screen.getByLabelText('Option 1') as HTMLInputElement;
-    const radio2 = screen.getByLabelText('Option 2') as HTMLInputElement;
+    const radio1 = screen.getByLabelText<HTMLInputElement>('Option 1');
+    const radio2 = screen.getByLabelText<HTMLInputElement>('Option 2');
 
     fireEvent.click(radio1);
     expect(radio1.checked).toBe(true);
