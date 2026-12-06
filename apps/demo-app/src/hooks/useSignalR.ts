@@ -25,6 +25,9 @@ interface UseSignalRReturn {
   clearMessages: () => void;
 }
 
+const getUserName = (): string =>
+  localStorage.getItem(SIGNALR_CONFIG.USER_NAME_KEY) ?? SIGNALR_CONFIG.DEFAULT_USER_NAME;
+
 /**
  * Manages the SignalR chat connection state for a selected AI variant.
  *
@@ -38,14 +41,10 @@ export function useSignalR(variant: AIVariant | null): UseSignalRReturn {
   const [connectionError, setConnectionError] = useState<string | null>(null);
   const connectionRef = useRef<HubConnection | null>(null);
 
-  const getUserName = (): string => {
-    return localStorage.getItem(SIGNALR_CONFIG.USER_NAME_KEY) ?? SIGNALR_CONFIG.DEFAULT_USER_NAME;
-  };
-
   // Connect to SignalR hub
   useEffect(() => {
     if (!variant) {
-      return;
+      return undefined;
     }
 
     let cancelled = false;

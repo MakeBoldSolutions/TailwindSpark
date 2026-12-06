@@ -1,8 +1,8 @@
 const APP_VERSION = typeof __BUILD_VERSION__ !== 'undefined' ? __BUILD_VERSION__ : '1.0.0';
 const IS_PROD = typeof import.meta !== 'undefined' && import.meta.env?.PROD;
 
-interface CacheEntry<T> {
-  data: T;
+interface CacheEntry {
+  data: unknown;
   timestamp: number;
   version: string;
 }
@@ -23,12 +23,12 @@ function getCacheKey(key: string): string {
  * @param prodTTL - Production cache lifetime in milliseconds
  * @returns Cached value when present and valid
  */
-export function getFromCache<T>(key: string, devTTL: number, prodTTL: number): T | null {
+export function getFromCache(key: string, devTTL: number, prodTTL: number): unknown {
   try {
     const raw = localStorage.getItem(getCacheKey(key));
     if (!raw) return null;
 
-    const entry: CacheEntry<T> = JSON.parse(raw);
+    const entry: CacheEntry = JSON.parse(raw);
     if (entry.version !== APP_VERSION) {
       localStorage.removeItem(getCacheKey(key));
       return null;
@@ -53,9 +53,9 @@ export function getFromCache<T>(key: string, devTTL: number, prodTTL: number): T
  * @param data - Serializable data to cache
  * @returns Nothing
  */
-export function setInCache<T>(key: string, data: T): void {
+export function setInCache(key: string, data: unknown): void {
   try {
-    const entry: CacheEntry<T> = {
+    const entry: CacheEntry = {
       data,
       timestamp: Date.now(),
       version: APP_VERSION,

@@ -50,7 +50,7 @@ export const PerformanceMonitor: React.FC = () => {
   useEffect(() => {
     // Only show in development
     if (process.env.NODE_ENV !== 'development') {
-      return;
+      return undefined;
     }
 
     // Set up Web Vitals monitoring

@@ -23,7 +23,7 @@ export const WeatherMap: React.FC<WeatherMapProps> = props => {
   const mapInstanceRef = useRef<L.Map | null>(null);
 
   useEffect(() => {
-    if (!mapRef.current) return;
+    if (!mapRef.current) return undefined;
 
     // If map already created, update view
     if (mapInstanceRef.current) {
@@ -35,7 +35,7 @@ export const WeatherMap: React.FC<WeatherMapProps> = props => {
         }
       });
       L.marker([lat, lon]).addTo(mapInstanceRef.current).bindPopup(cityName).openPopup();
-      return;
+      return undefined;
     }
 
     // Create new map

@@ -56,8 +56,8 @@ function isReposProfile(value: unknown): value is ReposProfile {
 }
 
 function getCachedReposData(): ReposData | null {
-  const cachedRepos = getFromCache<unknown>(CACHE_KEY, CACHE_TTL.DEV, CACHE_TTL.PROD);
-  const cachedProfile = getFromCache<unknown>(PROFILE_CACHE_KEY, CACHE_TTL.DEV, CACHE_TTL.PROD);
+  const cachedRepos = getFromCache(CACHE_KEY, CACHE_TTL.DEV, CACHE_TTL.PROD);
+  const cachedProfile = getFromCache(PROFILE_CACHE_KEY, CACHE_TTL.DEV, CACHE_TTL.PROD);
   if (!cachedRepos || !cachedProfile) {
     return null;
   }

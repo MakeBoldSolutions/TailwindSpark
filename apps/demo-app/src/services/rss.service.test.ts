@@ -30,12 +30,32 @@ describe('rss.service', () => {
   });
 
   it('returns cached data when available', async () => {
-    const cached = [{ id: '1', title: 'Cached' }];
+    const cached = [
+      {
+        id: '1',
+        title: 'Cached',
+        description: 'Cached article',
+        link: 'https://example.com/cached',
+        category: 'General',
+        pub_date: '2026-01-01T00:00:00.000Z',
+      },
+    ];
     vi.mocked(getFromCache).mockReturnValue(cached);
 
     const result = await getArticles();
     expect(result).toBe(cached);
     expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('ignores cached data that is not a list of articles', async () => {
+    vi.mocked(getFromCache).mockReturnValue([{ id: '1', title: 'Incomplete' }]);
+    vi.mocked(global.fetch).mockResolvedValue({
+      ok: true,
+      json: () => Promise.resolve([]),
+    } as Response);
+
+    await getArticles();
+    expect(fetch).toHaveBeenCalled();
   });
 
   it('fetches and maps articles from API', async () => {

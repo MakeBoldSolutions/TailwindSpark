@@ -19,7 +19,7 @@ vi.mock('leaflet', () => {
       map: vi.fn(() => mockMap),
       tileLayer: vi.fn(() => mockTileLayer),
       marker: vi.fn(() => mockMarker),
-      Marker: class {},
+      Marker: vi.fn(),
     },
   };
 });

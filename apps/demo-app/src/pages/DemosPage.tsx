@@ -171,7 +171,7 @@ export const DemosPage: React.FC = () => {
               className={`grid items-center gap-12 lg:grid-cols-2 ${index % 2 === 1 ? 'lg:grid-flow-col-dense' : ''}`}
             >
               {/* Image */}
-              <div className={`${index % 2 === 1 ? 'lg:col-start-2' : ''}`}>
+              <div className={index % 2 === 1 ? 'lg:col-start-2' : ''}>
                 <div className="group relative">
                   <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-brand to-brand-hover opacity-20 transition-opacity group-hover:opacity-30"></div>
                   <img
@@ -191,7 +191,7 @@ export const DemosPage: React.FC = () => {
               </div>
 
               {/* Content */}
-              <div className={`${index % 2 === 1 ? 'lg:col-start-1' : ''}`}>
+              <div className={index % 2 === 1 ? 'lg:col-start-1' : ''}>
                 <div className="space-y-6">
                   <div>
                     <h2 className="mb-3 text-3xl font-bold text-text">{demo.title}</h2>

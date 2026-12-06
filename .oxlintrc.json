@@ -26,6 +26,7 @@
     "@typescript-eslint/no-explicit-any": "warn",
     "@typescript-eslint/no-non-null-assertion": "warn",
     "eslint/no-console": ["warn", { "allow": ["warn", "error"] }],
+    "eslint/no-underscore-dangle": ["warn", { "allow": ["__BUILD_DATE__", "__BUILD_VERSION__"] }],
     "eslint/no-var": "error",
     "eslint/prefer-const": "error",
     "import/no-unassigned-import": "off",

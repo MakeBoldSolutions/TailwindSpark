@@ -23,7 +23,7 @@ export async function getRandomJoke(): Promise<Joke> {
     if (json.error) throw new Error(json.message || 'API error');
     return JokeSchema.parse(json);
   } catch {
-    return JOKE_API_CONFIG.FALLBACK_JOKE as Joke;
+    return JOKE_API_CONFIG.FALLBACK_JOKE;
   }
 }
 

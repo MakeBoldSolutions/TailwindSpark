@@ -48,7 +48,7 @@ describe('useAnalytics', () => {
     });
 
     it('does not track when gtag is not available', () => {
-      delete (window as typeof window & { gtag?: unknown }).gtag;
+      delete window.gtag;
 
       renderUseAnalytics(['/']);
 
@@ -117,7 +117,7 @@ describe('useAnalytics', () => {
     });
 
     it('does not track events when gtag is not available', () => {
-      delete (window as typeof window & { gtag?: unknown }).gtag;
+      delete window.gtag;
       const { result } = renderUseAnalytics();
 
       result.current.trackEvent('click', 'button');

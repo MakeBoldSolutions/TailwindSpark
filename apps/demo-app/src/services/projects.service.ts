@@ -29,7 +29,7 @@ function isProject(value: unknown): value is Project {
 }
 
 function getCachedProjects(): Project[] | null {
-  const cached = getFromCache<unknown>(CACHE_KEY, CACHE_TTL.DEV, CACHE_TTL.PROD);
+  const cached = getFromCache(CACHE_KEY, CACHE_TTL.DEV, CACHE_TTL.PROD);
   if (!cached) {
     return null;
   }

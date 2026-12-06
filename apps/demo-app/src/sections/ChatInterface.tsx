@@ -42,8 +42,11 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({ variant, onBack }): React
   const endRef = useRef<HTMLDivElement>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
 
+  // Keep the newest message (or the typing indicator) in view.
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (messages.length > 0 || isAssistantTyping) {
+      endRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }
   }, [messages, isAssistantTyping]);
 
   useEffect(() => {

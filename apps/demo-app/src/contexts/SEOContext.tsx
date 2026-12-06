@@ -86,7 +86,7 @@ export const SEOProvider: React.FC<SEOProviderProps> = props => {
 
     // Canonical URL
     if (seo.canonicalUrl) {
-      let link = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+      let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
       if (!link) {
         link = document.createElement('link');
         link.setAttribute('rel', 'canonical');

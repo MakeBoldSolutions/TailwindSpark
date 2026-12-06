@@ -191,11 +191,9 @@ export const MemoryMonitorDisplay: React.FC = () => {
                     : 'bg-data-viz-2'
               }`}
               data-width={Math.min(usagePercent, 100)}
-              style={
-                {
-                  width: `${Math.min(usagePercent, 100)}%`,
-                } as React.CSSProperties
-              }
+              style={{
+                width: `${Math.min(usagePercent, 100)}%`,
+              }}
             />
           </div>
         </div>

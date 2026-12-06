@@ -182,8 +182,8 @@ describe('ErrorBoundary', () => {
 
     it('should handle missing gtag gracefully', () => {
       // Store original gtag and temporarily set to undefined
-      const originalGtag = (window as typeof window & { gtag?: unknown }).gtag;
-      (window as typeof window & { gtag?: unknown }).gtag = undefined;
+      const originalGtag = window.gtag;
+      window.gtag = undefined;
 
       expect(() => {
         render(
@@ -196,7 +196,7 @@ describe('ErrorBoundary', () => {
       expect(screen.getByText('Something went wrong')).toBeInTheDocument();
 
       // Restore original gtag
-      (window as typeof window & { gtag?: unknown }).gtag = originalGtag;
+      window.gtag = originalGtag;
     });
   });
 
@@ -407,8 +407,8 @@ describe('ErrorBoundary', () => {
 
     it('should handle non-browser environments gracefully', () => {
       // Test that the component works when window.gtag doesn't exist
-      const originalGtag = (window as typeof window & { gtag?: unknown }).gtag;
-      (window as typeof window & { gtag?: unknown }).gtag = undefined;
+      const originalGtag = window.gtag;
+      window.gtag = undefined;
 
       expect(() => {
         render(
@@ -421,7 +421,7 @@ describe('ErrorBoundary', () => {
       expect(screen.getByText('Something went wrong')).toBeInTheDocument();
 
       // Restore
-      (window as typeof window & { gtag?: unknown }).gtag = originalGtag;
+      window.gtag = originalGtag;
     });
 
     it('should handle custom fallback with props', () => {

@@ -32,6 +32,27 @@ interface ProductGridProps {
 }
 
 /**
+ * Placeholder card shown while products load.
+ *
+ * @returns Skeleton product card
+ */
+const ProductSkeleton = (): React.JSX.Element => (
+  <div className="group animate-pulse overflow-hidden rounded-lg border bg-white shadow-sm">
+    <div className="aspect-[4/3] bg-surface-alt">
+      <div className="h-48 w-full bg-surface-alt"></div>
+    </div>
+    <div className="p-4">
+      <div className="mb-2 h-4 rounded bg-surface-alt"></div>
+      <div className="mb-2 h-3 w-2/3 rounded bg-surface-alt"></div>
+      <div className="flex items-center justify-between">
+        <div className="h-6 w-1/3 rounded bg-surface-alt"></div>
+        <div className="h-8 w-1/4 rounded bg-surface-alt"></div>
+      </div>
+    </div>
+  </div>
+);
+
+/**
  * Responsive product grid with cards, images, and interactive actions.
  *
  * Displays products in a responsive grid with hover effects, wishlist toggle,
@@ -72,22 +93,6 @@ const ProductGrid: React.FC<ProductGridProps> = ({
   const handleImageLoad = (productId: number) => {
     setImageLoadStates(prev => ({ ...prev, [productId]: true }));
   };
-
-  const ProductSkeleton = () => (
-    <div className="group animate-pulse overflow-hidden rounded-lg border bg-white shadow-sm">
-      <div className="aspect-[4/3] bg-surface-alt">
-        <div className="h-48 w-full bg-surface-alt"></div>
-      </div>
-      <div className="p-4">
-        <div className="mb-2 h-4 rounded bg-surface-alt"></div>
-        <div className="mb-2 h-3 w-2/3 rounded bg-surface-alt"></div>
-        <div className="flex items-center justify-between">
-          <div className="h-6 w-1/3 rounded bg-surface-alt"></div>
-          <div className="h-8 w-1/4 rounded bg-surface-alt"></div>
-        </div>
-      </div>
-    </div>
-  );
 
   if (isLoading) {
     return (

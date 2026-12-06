@@ -5,6 +5,22 @@ import { getPublicJsonFetchOptions } from './fetchOptions';
 
 const { CACHE_KEY, CACHE_TTL, PROD_URL, FALLBACK_URL } = ARTICLES_API_CONFIG;
 
+function isArticle(value: unknown): value is Article {
+  if (!value || typeof value !== 'object') {
+    return false;
+  }
+
+  const article = value as Partial<Article>;
+  return (
+    typeof article.id === 'string' &&
+    typeof article.title === 'string' &&
+    typeof article.description === 'string' &&
+    typeof article.link === 'string' &&
+    typeof article.category === 'string' &&
+    typeof article.pub_date === 'string'
+  );
+}
+
 function parseAndMapArticles(json: unknown): Article[] {
   const raw = RawArticlesResponseSchema.parse(json);
   return raw.map(mapRawArticle);
@@ -31,8 +47,8 @@ async function fetchFallbackArticles(): Promise<Article[]> {
  * @returns Normalized article list
  */
 export async function getArticles(): Promise<Article[]> {
-  const cached = getFromCache<Article[]>(CACHE_KEY, CACHE_TTL.DEV, CACHE_TTL.PROD);
-  if (cached) return cached;
+  const cached = getFromCache(CACHE_KEY, CACHE_TTL.DEV, CACHE_TTL.PROD);
+  if (Array.isArray(cached) && cached.every(isArticle)) return cached;
 
   try {
     const data = await fetchArticles();

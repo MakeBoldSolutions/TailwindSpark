@@ -143,6 +143,24 @@ export function useRepos(): UseReposReturn {
     return result;
   }, [repositories, searchQuery, languageFilter, statusFilter, sortBy, sortDirection]);
 
+  // Changing a filter or the sort order collapses any expanded card.
+  const updateSearchQuery = useCallback((query: string) => {
+    setSearchQuery(query);
+    setExpandedRepo(null);
+  }, []);
+  const updateLanguageFilter = useCallback((language: string | null) => {
+    setLanguageFilter(language);
+    setExpandedRepo(null);
+  }, []);
+  const updateStatusFilter = useCallback((status: RepoStatusFilter) => {
+    setStatusFilter(status);
+    setExpandedRepo(null);
+  }, []);
+  const updateSortBy = useCallback((field: RepoSortField) => {
+    setSortBy(field);
+    setExpandedRepo(null);
+  }, []);
+
   return {
     repositories,
     filteredRepositories,
@@ -151,13 +169,13 @@ export function useRepos(): UseReposReturn {
     error,
     refreshCache,
     searchQuery,
-    setSearchQuery,
+    setSearchQuery: updateSearchQuery,
     languageFilter,
-    setLanguageFilter,
+    setLanguageFilter: updateLanguageFilter,
     statusFilter,
-    setStatusFilter,
+    setStatusFilter: updateStatusFilter,
     sortBy,
-    setSortBy,
+    setSortBy: updateSortBy,
     sortDirection,
     setSortDirection,
     availableLanguages,

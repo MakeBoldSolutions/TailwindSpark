@@ -78,7 +78,7 @@ describe('RepoFilters', () => {
     it('displays selected language', () => {
       render(<RepoFilters {...defaultProps} languageFilter="TypeScript" />);
 
-      const languageSelect = screen.getByLabelText('Filter by language') as HTMLSelectElement;
+      const languageSelect = screen.getByLabelText<HTMLSelectElement>('Filter by language');
       expect(languageSelect.value).toBe('TypeScript');
     });
 
@@ -119,7 +119,7 @@ describe('RepoFilters', () => {
     it('displays selected status', () => {
       render(<RepoFilters {...defaultProps} statusFilter="active" />);
 
-      const statusSelect = screen.getByLabelText('Filter by status') as HTMLSelectElement;
+      const statusSelect = screen.getByLabelText<HTMLSelectElement>('Filter by status');
       expect(statusSelect.value).toBe('active');
     });
 
@@ -153,7 +153,7 @@ describe('RepoFilters', () => {
     it('displays selected sort field', () => {
       render(<RepoFilters {...defaultProps} sortBy="stars" />);
 
-      const sortSelect = screen.getByLabelText('Sort repositories') as HTMLSelectElement;
+      const sortSelect = screen.getByLabelText<HTMLSelectElement>('Sort repositories');
       expect(sortSelect.value).toBe('stars');
     });
 

@@ -20,7 +20,7 @@ export default defineConfig(({ command, mode }) => {
         gzipSize: true,
         brotliSize: true,
         template: 'treemap', // Options: treemap, sunburst, network
-      }) as unknown as PluginOption
+      })
     );
   }
 
@@ -109,6 +109,9 @@ export default defineConfig(({ command, mode }) => {
             if (id.includes('/utils/')) {
               return 'utils';
             }
+
+            // Everything else uses the default chunking.
+            return undefined;
           },
         },
         // Performance budget warnings

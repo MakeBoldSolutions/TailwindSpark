@@ -62,10 +62,7 @@ const markdownComponents: Components = {
  */
 export const SafeMarkdown = ({ children }: SafeMarkdownProps): React.JSX.Element => {
   return (
-    <ReactMarkdown
-      allowedElements={MARKDOWN_ALLOWED_ELEMENTS as unknown as string[]}
-      components={markdownComponents}
-    >
+    <ReactMarkdown allowedElements={MARKDOWN_ALLOWED_ELEMENTS} components={markdownComponents}>
       {children}
     </ReactMarkdown>
   );

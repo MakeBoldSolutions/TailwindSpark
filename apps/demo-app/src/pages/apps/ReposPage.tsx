@@ -41,11 +41,6 @@ const ReposPage: FC = (): React.JSX.Element => {
     });
   }, [setSEO]);
 
-  // Reset expanded card when filters change
-  useEffect(() => {
-    setExpandedRepo(null);
-  }, [searchQuery, languageFilter, statusFilter, sortBy, setExpandedRepo]);
-
   if (loading) {
     return (
       <div className="flex min-h-[400px] items-center justify-center">

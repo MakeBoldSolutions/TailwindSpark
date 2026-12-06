@@ -59,7 +59,7 @@ export const BundleAnalyzer: React.FC = () => {
   useEffect(() => {
     // Only show in development
     if (process.env.NODE_ENV !== 'development') {
-      return;
+      return undefined;
     }
 
     const analyzeBundleInfo = () => {

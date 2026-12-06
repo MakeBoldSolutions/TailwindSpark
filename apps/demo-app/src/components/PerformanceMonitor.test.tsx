@@ -60,9 +60,7 @@ describe('PerformanceMonitor', () => {
     vi.clearAllMocks();
 
     // Mock performance.getEntriesByType
-    global.performance.getEntriesByType = vi.fn(
-      () => []
-    ) as unknown as Performance['getEntriesByType'];
+    global.performance.getEntriesByType = vi.fn(() => []);
 
     // Mock performance.memory
     Object.defineProperty(global.performance, 'memory', {

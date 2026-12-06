@@ -59,7 +59,7 @@ const FilterPanel: React.FC<FilterPanelProps> = ({ products, filters, setFilters
         return { ...prev, [filterType]: value as boolean };
       }
 
-      const currentValues = prev[filterType] as string[];
+      const currentValues = prev[filterType];
       const stringValue = value as string;
 
       const newValues = currentValues.includes(stringValue)
