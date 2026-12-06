@@ -28,7 +28,7 @@ Each section corresponds to a principle in `.knowledge/governance/constitution.m
 - Coverage reports must be generated in CI/CD (HIGH)
 - Tests must use `@testing-library/react` for component testing (HIGH)
 
-**Evidence**: All 13 test files use the `.test.tsx` suffix; `vitest.config.ts` workspace configuration.
+**Evidence**: Test files are co-located with their sources as `*.test.ts` / `*.test.tsx`; `vitest.config.ts` workspace configuration.
 
 **Rationale**: A 40% enforced baseline preserves a mandatory quality gate during the current migration phase while remaining achievable across legacy and newly migrated surfaces. The threshold may be raised in a future amendment once broader coverage improvements are completed.
 
@@ -106,7 +106,7 @@ Each section corresponds to a principle in `.knowledge/governance/constitution.m
 - Build outputs go only to ignored artifact directories (`dist/`, `coverage/`, tool caches) (CRITICAL)
 - Deployment metadata generated at build/release time goes into artifact directories, never tracked source (CRITICAL)
 - Data refresh/snapshot ingestion are explicit commands, separate from normal build (HIGH)
-- `npm audit` runs in CI/CD (HIGH); Lighthouse CI should run for performance (RECOMMENDED)
+- `npm audit` runs in CI/CD (HIGH); Lighthouse CI should run for performance (RECOMMENDED; not yet configured)
 - Automated deploys to GitHub Pages on main-branch updates (HIGH)
 
 **Evidence**: `.github/workflows/deploy.yml`, `.github/workflows/security.yml`.

@@ -63,7 +63,10 @@ TailwindSpark/
 
 - **Purpose**: Showcase and testing application
 - **Architecture**: Feature-based organization
-- **Routes**: Home, Demos, Dashboard, E-commerce, Marketing
+- **Routes** (source of truth: `apps/demo-app/src/App.tsx`):
+  - Inside the main layout: Home, Why Tailwind CSS, Tailwind CSS history, Demos, Design System, Animations, About, and the Apps hub with six mini-apps (Projects, Articles, Joke, Weather, AI Chat, Repositories)
+  - Full-screen layouts: Dashboard, Analytics, Users, Settings, E-commerce, Marketing
+  - Any other path renders the Not Found page
 - **Features**: Theme switching, responsive design
 
 ## Build System

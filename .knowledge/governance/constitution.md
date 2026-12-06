@@ -2,9 +2,9 @@
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │ CONSTITUTION SYNC IMPACT REPORT                                             │
 ├─────────────────────────────────────────────────────────────────────────────┤
-│ Version Change: 2.2.0 → 2.2.1 (PATCH: Oxlint tooling, stale gaps removed)  │
+│ Version Change: 2.2.1 → 2.2.2 (PATCH: evidence corrected to match repo)    │
 │ Ratified: 2026-03-01                                                        │
-│ Last Amended: 2026-12-05                                                    │
+│ Last Amended: 2026-12-06                                                    │
 │                                                                             │
 │ PRINCIPLES FORMALIZED:                                                      │
 │   ✓ I. Type Safety (MANDATORY)                                             │
@@ -72,7 +72,7 @@ All code must have comprehensive test coverage using Vitest with co-located test
 - Coverage reports **MUST** be generated in CI/CD pipelines (HIGH)
 - Tests **MUST** use `@testing-library/react` for component testing (HIGH)
 
-**Evidence**: All 13 test files use `.test.tsx` suffix; `vitest.config.ts` workspace configuration; comprehensive test examples in `apps/demo-app/src/components/ErrorBoundary.test.tsx`
+**Evidence**: Test files are co-located with their sources as `*.test.ts` / `*.test.tsx`; `vitest.config.ts` workspace configuration enforces the coverage thresholds; comprehensive test examples in `apps/demo-app/src/components/ErrorBoundary.test.tsx`
 
 **Rationale**: A 40% enforced baseline preserves a mandatory quality gate during the current migration phase while remaining achievable across legacy and newly migrated surfaces. The threshold may be raised in a future amendment once broader coverage improvements are completed.
 
@@ -170,7 +170,7 @@ All changes must pass automated CI/CD checks before deployment.
 - Lighthouse CI **SHOULD** run for performance validation (RECOMMENDED)
 - Automated deployments to GitHub Pages **MUST** occur on main branch updates (HIGH)
 
-**Evidence**: `.github/workflows/deploy.yml` automates build and deployment; `.github/workflows/security.yml` runs security audits; `.github/workflows/lighthouse-ci.yml` monitors performance
+**Evidence**: `.github/workflows/deploy.yml` gates every deployment on lint, format, type-check, `npm audit`, tests, coverage, build and end-to-end tests; `.github/workflows/security.yml` runs security audits and CodeQL. Lighthouse CI is not yet configured
 
 **Rationale**: Automated quality gates ensure reliability and demonstrate modern DevOps practices for this showcase project.
 
@@ -292,4 +292,4 @@ Minor clarifications may be made by project maintainers; major principle changes
 - Violations discovered in audits **MUST** be tracked as technical debt
 - All pull requests **MUST** verify compliance with constitution principles
 
-**Version**: 2.2.1 | **Ratified**: 2026-03-01 | **Last Amended**: 2026-12-05
+**Version**: 2.2.2 | **Ratified**: 2026-03-01 | **Last Amended**: 2026-12-06
