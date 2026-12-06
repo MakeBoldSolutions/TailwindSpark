@@ -175,6 +175,11 @@ export const HomePage: React.FC = () => {
                 Explore Apps
               </Button>
             </Link>
+            <Link to="/why-tailwind">
+              <Button variant="secondary" size="lg">
+                Why Tailwind CSS
+              </Button>
+            </Link>
             <Link to="/tailwind-history">
               <Button variant="secondary" size="lg">
                 Tailwind CSS History

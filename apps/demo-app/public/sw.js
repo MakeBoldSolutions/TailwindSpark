@@ -27,6 +27,7 @@ const coreFiles = [
 const appRoutes = [
   'about',
   'tailwind-history',
+  'why-tailwind',
   'apps',
   'apps/projects',
   'apps/articles',

@@ -90,6 +90,11 @@ export const Layout: React.FC<LayoutProps> = ({
   const homeItems = [
     { path: '/', label: 'Home', description: 'Overview and featured demos' },
     {
+      path: '/why-tailwind',
+      label: 'Why Tailwind CSS',
+      description: 'Pros, cons and alternatives',
+    },
+    {
       path: '/tailwind-history',
       label: 'Tailwind CSS History',
       description: 'Milestones, creators and outlook',

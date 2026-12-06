@@ -35,6 +35,9 @@ const SettingsPage = lazy(() =>
 );
 const UsersPage = lazy(() => import('./pages/UsersPage').then(m => ({ default: m.UsersPage })));
 const AboutPage = lazy(() => import('./pages/AboutPage').then(m => ({ default: m.AboutPage })));
+const WhyTailwindPage = lazy(() =>
+  import('./pages/WhyTailwindPage').then(m => ({ default: m.WhyTailwindPage }))
+);
 const TailwindHistoryPage = lazy(() =>
   import('./pages/TailwindHistoryPage').then(m => ({ default: m.TailwindHistoryPage }))
 );
@@ -137,6 +140,14 @@ function AppContent() {
                     element={
                       <Suspense fallback={<PageLoadingSpinner message="Loading Home..." />}>
                         <HomePage />
+                      </Suspense>
+                    }
+                  />
+                  <Route
+                    path="/why-tailwind"
+                    element={
+                      <Suspense fallback={<PageLoadingSpinner message="Loading Why Tailwind..." />}>
+                        <WhyTailwindPage />
                       </Suspense>
                     }
                   />

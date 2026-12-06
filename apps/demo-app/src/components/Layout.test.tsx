@@ -210,6 +210,10 @@ describe('Layout', () => {
       'href',
       '/'
     );
+    expect(screen.getByRole('menuitem', { name: /Why Tailwind CSS/i })).toHaveAttribute(
+      'href',
+      '/why-tailwind'
+    );
     const historyLink = screen.getByRole('menuitem', { name: /Tailwind CSS History/i });
     expect(historyLink).toHaveAttribute('href', '/tailwind-history');
     expect(historyLink.className).toContain('bg-brand/10');

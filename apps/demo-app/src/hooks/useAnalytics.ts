@@ -113,6 +113,7 @@ const getPageTitle = (path: string): string => {
   const titles: Record<string, string> = {
     '/': 'TailwindSpark - Home',
     '/#/': 'TailwindSpark - Home',
+    '/why-tailwind': 'TailwindSpark - Why Tailwind CSS',
     '/tailwind-history': 'TailwindSpark - Tailwind CSS History',
     '/#/design-system': 'TailwindSpark - Design System',
     '/#/animations': 'TailwindSpark - Animation Showcase',
