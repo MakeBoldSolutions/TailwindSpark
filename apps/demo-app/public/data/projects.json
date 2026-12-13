@@ -72,7 +72,7 @@
     "id": 30,
     "p": "Chat",
     "d": "Real-time chat and AI-powered conversation interfaces built on SignalR.",
-    "h": "https://chat.makeboldspark.com",
+    "h": "https://demo.makeboldspark.com/chat",
     "image": "",
     "slug": "chat",
     "promotion": {
@@ -465,7 +465,7 @@
     "id": 260,
     "p": "Prism",
     "d": "Code syntax highlighting and documentation tools powered by the Prism.js library.",
-    "h": "https://prism.makeboldspark.com",
+    "h": "https://demo.makeboldspark.com/prism",
     "image": "",
     "slug": "prism",
     "promotion": {
