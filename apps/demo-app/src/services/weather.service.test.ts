@@ -52,6 +52,10 @@ describe('weather.service', () => {
       expect(result.temperature).toBe(15);
       expect(result.humidity).toBe(72);
       expect(result.coordinates.lat).toBe(51.5);
+      expect(global.fetch).toHaveBeenCalledWith(
+        'https://makeboldspark.com/api/async-demo/weather/with-timeout?location=London',
+        expect.objectContaining({ credentials: 'omit' })
+      );
     });
 
     it('throws on rate limit', async () => {

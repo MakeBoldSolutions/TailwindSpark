@@ -128,7 +128,7 @@ export const TailwindSparkBrand: React.FC<TailwindSparkBrandProps> = ({
               A comprehensive React TypeScript showcase of Tailwind CSS components, animations, and
               design systems. Part of the{' '}
               <a
-                href="https://web.makeboldspark.com"
+                href="https://makeboldspark.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-semibold text-brand hover:text-brand-hover"

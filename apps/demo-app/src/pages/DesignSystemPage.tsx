@@ -33,7 +33,7 @@ export const DesignSystemShowcase: React.FC = () => {
               ✨ TailwindSpark
             </span>
             <a
-              href="https://web.makeboldspark.com"
+              href="https://makeboldspark.com"
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-control inline-flex items-center border border-border bg-surface-alt px-3 py-1 font-medium text-text transition-colors hover:bg-surface-hover"

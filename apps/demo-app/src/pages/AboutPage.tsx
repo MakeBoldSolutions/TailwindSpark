@@ -122,7 +122,7 @@ export const AboutPage: FC = (): React.JSX.Element => {
             practical implementations of modern web technologies.
           </p>
           <a
-            href="https://web.makeboldspark.com"
+            href="https://makeboldspark.com"
             target="_blank"
             rel="noopener noreferrer"
             className="font-medium text-brand hover:text-brand-hover"
