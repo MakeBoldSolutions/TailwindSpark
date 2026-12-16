@@ -185,9 +185,9 @@ bld/
 [Ll]og/
 [Ll]ogs/
 
-# Track versioned project release artifacts under documentation.
-!.documentation/releases/
-!.documentation/releases/**
+# Track versioned project release notes.
+!.knowledge/releases/
+!.knowledge/releases/**
 
 # Build results on 'Bin' directories
 **/[Bb]in/*
@@ -492,4 +492,4 @@ FakesAssemblies/
 *.msp
 
 # DevSpark — personal overrides (never commit)
-.documentation/*/commands/
+.devspark.work/*/commands/

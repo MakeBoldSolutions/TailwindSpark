@@ -49,8 +49,8 @@ jobs:
             version="${tag#v}"
           fi
 
-          notes_path=".documentation/releases/${tag}/release-notes.md"
-          metrics_path=".documentation/releases/${tag}/metrics.json"
+          notes_path=".knowledge/releases/${tag}/release-notes.md"
+          metrics_path=".knowledge/releases/${tag}/metrics.json"
 
           if [[ ! -f "$notes_path" ]]; then
             echo "Release notes not found at $notes_path" >&2
