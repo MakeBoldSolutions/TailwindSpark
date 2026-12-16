@@ -1,8 +1,8 @@
 /**
  * Weather API Contract
  *
- * TypeScript types and Zod schemas for WebSpark Weather API
- * Source: web.makeboldspark.com OpenWeatherApi endpoint
+ * TypeScript types and Zod schemas for ApiSpark Weather API
+ * Source: makeboldspark.com /api/async-demo/weather/with-timeout
  */
 
 import { z } from 'zod';
@@ -112,10 +112,10 @@ export const WeatherDataSchema = z.object({
 export type WeatherDataSchemaType = z.infer<typeof WeatherDataSchema>;
 
 /**
- * WebSpark Weather API Raw Response
- * Structure returned by web.makeboldspark.com OpenWeatherApi endpoint
+ * ApiSpark Weather API Raw Response
+ * Structure returned by makeboldspark.com /api/async-demo/weather/with-timeout
  */
-export interface WebSparkWeatherResponse {
+export interface ApiSparkWeatherResponse {
   observationAge: string;
   currentConditions: {
     cloudCover: number;
@@ -162,11 +162,11 @@ export interface WeatherAPIResponse {
  * Weather API Configuration
  */
 export const WEATHER_API_CONFIG = {
-  /** WebSpark Weather API base URL */
-  BASE_URL: 'https://web.makeboldspark.com/api/AsyncSpark/OpenWeatherApi',
+  /** ApiSpark Weather API base URL */
+  BASE_URL: 'https://makeboldspark.com/api/async-demo/weather',
 
   /** Current weather endpoint */
-  CURRENT_ENDPOINT: '/weather',
+  CURRENT_ENDPOINT: '/with-timeout',
 
   /** Cache key prefix for localStorage */
   CACHE_KEY_PREFIX: 'weather_',

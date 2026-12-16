@@ -1,4 +1,4 @@
-import type { RecentSearch, WeatherData, WebSparkWeatherResponse } from '../types/weather-api';
+import type { ApiSparkWeatherResponse, RecentSearch, WeatherData } from '../types/weather-api';
 import { WEATHER_API_CONFIG, WeatherDataSchema } from '../types/weather-api';
 import { getPublicJsonFetchOptions } from './fetchOptions';
 
@@ -27,7 +27,7 @@ function conditionsToIconCode(conditions: string): string {
   return `01${suffix}`;
 }
 
-function transformResponse(raw: WebSparkWeatherResponse): WeatherData {
+function transformResponse(raw: ApiSparkWeatherResponse): WeatherData {
   const c = raw.currentConditions;
   return {
     city_name: raw.location.name,
@@ -98,7 +98,7 @@ export async function getWeatherByCity(city: string): Promise<WeatherData> {
     throw new Error('API rate limit exceeded. Please try again in a few minutes.');
   if (!res.ok) throw new Error(`Weather API error: ${res.status}`);
 
-  const json: WebSparkWeatherResponse = await res.json();
+  const json: ApiSparkWeatherResponse = await res.json();
   if (!json.success) {
     throw new Error(
       json.errorMessage || 'City not found. Please check the spelling and try again.'

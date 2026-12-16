@@ -543,7 +543,7 @@ export const Layout: React.FC<LayoutProps> = ({
               GitHub
             </a>
             <a
-              href="https://web.makeboldspark.com"
+              href="https://makeboldspark.com"
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm text-muted transition-colors hover:text-brand dark:hover:text-brand"

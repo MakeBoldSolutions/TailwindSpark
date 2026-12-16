@@ -128,7 +128,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
           </div>
           <div className="mt-2 border border-t pt-2">
             <a
-              href="https://web.makeboldspark.com"
+              href="https://makeboldspark.com"
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs text-brand hover:text-brand-hover"
