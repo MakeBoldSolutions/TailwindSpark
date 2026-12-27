@@ -35,7 +35,7 @@ export const RepoCard: React.FC<RepoCardProps> = ({ repository, isExpanded, onTo
 
   return (
     <div
-      className={`rounded-panel shadow-card border border-border bg-[var(--card-bg)] transition-shadow hover:shadow-lg ${repository.isArchived ? 'opacity-70' : ''}`}
+      className={`rounded-panel border border-border bg-[var(--card-bg)] shadow-card transition-shadow hover:shadow-lg ${repository.isArchived ? 'opacity-70' : ''}`}
     >
       <div
         role="button"

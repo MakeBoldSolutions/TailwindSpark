@@ -110,8 +110,8 @@ export const CardShowcase: React.FC = () => {
           <Card variant="default">
             <CardContent>
               <div className="text-center">
-                <div className="border-success/30 bg-success/10 mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border">
-                  <User className="text-success h-8 w-8" />
+                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-success/30 bg-success/10">
+                  <User className="h-8 w-8 text-success" />
                 </div>
                 <h4 className="mb-2 font-semibold text-text">Emma Wilson</h4>
                 <p className="mb-4 text-sm text-text-muted">Full Stack Developer</p>
@@ -134,7 +134,7 @@ export const CardShowcase: React.FC = () => {
           <Card variant="elevated" padding="lg">
             <CardHeader>
               <div className="flex items-center gap-3">
-                <div className="rounded-panel flex h-10 w-10 items-center justify-center border border-border bg-surface-alt">
+                <div className="flex h-10 w-10 items-center justify-center rounded-panel border border-border bg-surface-alt">
                   <Star className="h-5 w-5 text-brand" />
                 </div>
                 <div>

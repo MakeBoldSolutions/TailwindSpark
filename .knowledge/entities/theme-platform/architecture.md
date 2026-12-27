@@ -14,7 +14,7 @@ last_verified: 2026-12-05
 
 > **TL;DR for the Product Owner**
 > _What_: TailwindSpark supports multiple interchangeable named design systems (themes), each with light/dark variants, switchable without changing app structure or logic.
-> _Why_: Lets the showcase demonstrate several design languages (material, minimal, brutalist, ...) against the same components and app surfaces.
+> _Why_: Lets the showcase demonstrate several design languages (makebold, material, minimal, brutalist, ...) against the same components and app surfaces.
 > _Status_: Shipped and in active use — this describes the system as it stands, not the change that built it.
 > _Decision needed_: none.
 
@@ -22,7 +22,7 @@ Harvested from the completed `001-multi-theme-platform` feature (shipped 2026-04
 
 ## Data model
 
-**ThemeProfile** — a selectable named design system (e.g. material, minimal, brutalist): `id`, `label`, `description`, `defaultMode`, `supportedModes`, `tokenSet`, `componentRecipes`, optional `metadata`. `id` must be unique and safe for `data-theme`; every theme must satisfy the full token contract (below); every shipped theme defines values or fallbacks for color, typography, spacing, radius, elevation, motion, and layout density. Owns one or more `ThemeModeProfile`s; referenced by many `ThemePreference` records over time.
+**ThemeProfile** — a selectable named design system (e.g. makebold, the default; material, minimal, brutalist): `id`, `label`, `description`, `defaultMode`, `supportedModes`, `tokenSet`, `componentRecipes`, optional `metadata`. `id` must be unique and safe for `data-theme`; every theme must satisfy the full token contract (below); every shipped theme defines values or fallbacks for color, typography, spacing, radius, elevation, motion, and layout density. Owns one or more `ThemeModeProfile`s; referenced by many `ThemePreference` records over time.
 
 **ThemeModeProfile** — a luminance/appearance variant (light/dark) within a theme: `mode`, `isDarkCompatible`, `colorScheme`, `tokenOverrides`. Every theme needs at least one mode; any dark-compatible mode must keep readable text, visible focus states, and accessible contrast.
 

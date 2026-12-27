@@ -89,6 +89,9 @@
   --color-text-muted: var(--color-secondary-600);
   --color-muted: var(--color-text-muted);
   --color-destructive: var(--color-error-600);
+  --color-success: light-dark(var(--color-success-700), var(--color-success-400));
+  --color-warning: light-dark(var(--color-warning-700), var(--color-warning-400));
+  --color-error: light-dark(var(--color-error-600), var(--color-error-400));
   --color-border: var(--color-secondary-200);
   --color-border-strong: var(--color-secondary-400);
   --color-focus-ring: var(--color-primary-500);
@@ -111,6 +114,12 @@
   --radius-xl: 0.75rem;
   --radius-2xl: 1rem;
   --radius-3xl: 1.5rem;
+
+  /* Shape and elevation from the active theme: rounded-control, rounded-panel, shadow-card, shadow-modal */
+  --radius-control: var(--theme-radius-control);
+  --radius-panel: var(--theme-radius-panel);
+  --shadow-card: var(--theme-shadow-card);
+  --shadow-modal: var(--theme-shadow-modal);
 
   /* Typography */
   --font-sans:
@@ -135,7 +144,195 @@
  * 2. Provide semantic colors, typography, shape, motion, and component recipe variables.
  * 3. Keep baseline fallbacks intact so incomplete experimental themes fail safely.
  */
+/*
+ * Make Bold: the look of makeboldspark.com. Deep red on warm paper, bold Inter Tight
+ * headings, white cards with 8px corners and a black footer.
+ */
+html[data-theme='makebold'] {
+  /* The palettes behind utilities such as bg-primary-600 and to-accent-700. */
+  --color-primary-50: #fdf4f1;
+  --color-primary-100: #fae4dd;
+  --color-primary-200: #f5c9bc;
+  --color-primary-300: #f3a58d;
+  --color-primary-400: #f0825f;
+  --color-primary-500: #d9502b;
+  --color-primary-600: #982407;
+  --color-primary-700: #7f1d05;
+  --color-primary-800: #651704;
+  --color-primary-900: #4a1103;
+  --color-primary-950: #2b0902;
+  --color-accent-50: #f7f4ef;
+  --color-accent-100: #eee8df;
+  --color-accent-200: #ddd4c7;
+  --color-accent-300: #f3a58d;
+  --color-accent-400: #f0825f;
+  --color-accent-500: #d9502b;
+  --color-accent-600: #bd3410;
+  --color-accent-700: #bd3410;
+  --color-accent-800: #982407;
+  --color-accent-900: #651704;
+  --color-accent-950: #2b0902;
+  --color-success-600: #1f7a5c;
+  --color-success-700: #17604a;
+  --color-warning-600: #a35200;
+  --color-warning-700: #854200;
+  --color-error-600: #b42318;
+  --color-destructive: light-dark(#b42318, #f2836f);
+  --color-data-viz-1: light-dark(#982407, #f0825f);
+  --color-data-viz-2: light-dark(#17604a, #5fc4a2);
+  --color-data-viz-3: light-dark(#4a1103, #c9a27e);
+}
+
 :root,
+html[data-theme='makebold'][data-theme-mode='light'] {
+  --font-body: 'Inter Tight', var(--font-sans);
+  --font-display: 'Inter Tight', var(--font-sans);
+  --theme-density-scale: 1;
+  --theme-radius-control: 8px;
+  --theme-radius-panel: 8px;
+  --theme-shadow-card: 0 10px 30px rgb(4 6 5 / 0.06);
+  --theme-shadow-modal: 0 20px 60px rgb(4 6 5 / 0.16);
+  --theme-shadow-button: none;
+  --theme-motion-duration: 200ms;
+  --theme-motion-duration-fast: var(--duration-fast);
+  --theme-ease: var(--ease-standard);
+  --theme-gradient-from: #982407;
+  --theme-gradient-to: #bd3410;
+
+  --color-brand: #982407;
+  --color-brand-hover: #bd3410;
+  --color-brand-fg: #ffffff;
+  --color-surface: #f7f4ef;
+  --color-surface-alt: #ffffff;
+  --color-surface-hover: #eee8df;
+  --color-surface-inverse: #040605;
+  --color-text: #161615;
+  --color-text-inverse: #f7f4ef;
+  --color-text-muted: #5f5c58;
+  --color-border: #d9d6d1;
+  --color-border-strong: #8f8b85;
+  --color-focus-ring: #982407;
+
+  --button-primary-bg: #982407;
+  --button-primary-bg-hover: #bd3410;
+  --button-primary-fg: #ffffff;
+  --button-secondary-bg: #eee8df;
+  --button-secondary-bg-hover: #ddd4c7;
+  --button-secondary-fg: var(--color-text);
+  --button-ghost-bg: transparent;
+  --button-ghost-bg-hover: var(--color-surface-hover);
+  --button-ghost-fg: var(--color-text);
+  --card-bg: #ffffff;
+  --card-border: var(--color-border);
+  --card-shadow: var(--theme-shadow-card);
+  --field-bg: #ffffff;
+  --field-border: var(--color-border);
+  --field-border-strong: var(--color-border-strong);
+  --modal-overlay: rgba(4 6 5 / 0.6);
+}
+
+html[data-theme='makebold'][data-theme-mode='dark'] {
+  --font-body: 'Inter Tight', var(--font-sans);
+  --font-display: 'Inter Tight', var(--font-sans);
+  --theme-density-scale: 1;
+  --theme-radius-control: 8px;
+  --theme-radius-panel: 8px;
+  --theme-shadow-card: 0 10px 30px rgb(0 0 0 / 0.4);
+  --theme-shadow-modal: 0 20px 60px rgb(0 0 0 / 0.6);
+  --theme-shadow-button: none;
+  --theme-motion-duration: 200ms;
+  --theme-motion-duration-fast: var(--duration-fast);
+  --theme-ease: var(--ease-standard);
+  --theme-gradient-from: #f0825f;
+  --theme-gradient-to: #f3a58d;
+
+  --color-brand: #f0825f;
+  --color-brand-hover: #f3a58d;
+  --color-brand-fg: #040605;
+  --color-surface: #0c0e0d;
+  --color-surface-alt: #181a19;
+  --color-surface-hover: #262826;
+  --color-surface-inverse: #f7f4ef;
+  --color-text: #f7f4ef;
+  --color-text-inverse: #040605;
+  --color-text-muted: #b5b0a8;
+  --color-border: #343634;
+  --color-border-strong: #6d6a65;
+  --color-focus-ring: #f0825f;
+
+  --button-primary-bg: #982407;
+  --button-primary-bg-hover: #bd3410;
+  --button-primary-fg: #ffffff;
+  --button-secondary-bg: #262826;
+  --button-secondary-bg-hover: #343634;
+  --button-secondary-fg: var(--color-text);
+  --button-ghost-bg: transparent;
+  --button-ghost-bg-hover: var(--color-surface-hover);
+  --button-ghost-fg: var(--color-text);
+  --card-bg: #181a19;
+  --card-border: var(--color-border);
+  --card-shadow: var(--theme-shadow-card);
+  --field-bg: #181a19;
+  --field-border: var(--color-border);
+  --field-border-strong: var(--color-border-strong);
+  --modal-overlay: rgba(4 6 5 / 0.8);
+}
+
+html[data-theme='makebold'] :is(h1, h2, h3) {
+  font-weight: 900;
+}
+
+/* The dark mode brand color is pale, for text. White text needs the deep red behind it. */
+html[data-theme='makebold'][data-theme-mode='dark'] .bg-brand.text-white {
+  background-color: #982407;
+}
+
+/* Cards are white on the paper page. */
+html[data-theme='makebold'][data-theme-mode='light']
+  main
+  .bg-surface:is(.border, .shadow-lg, .shadow-xl) {
+  background-color: #ffffff;
+}
+
+@layer base {
+  /* Without a color class, Tailwind draws borders in the text color. */
+  html[data-theme='makebold'] *,
+  html[data-theme='makebold'] ::before,
+  html[data-theme='makebold'] ::after {
+    border-color: var(--color-border);
+  }
+}
+
+/* The footer is black in both modes, so its text and lines use the pale colors. */
+html[data-theme='makebold'] footer {
+  --color-brand: #f0825f;
+  --color-brand-hover: #f3a58d;
+  --color-accent-700: #f3a58d;
+  --color-surface: #181a19;
+  --color-surface-alt: #040605;
+  --color-surface-inverse: #040605;
+  --color-text: #f7f4ef;
+  --color-text-inverse: #f7f4ef;
+  --color-text-muted: #b5b0a8;
+  --color-muted: #b5b0a8;
+  --color-border: #343634;
+}
+
+/* The logo has black parts, so it needs a pale background on dark areas. */
+.dark .brand-logo,
+.on-dark .brand-logo,
+html[data-theme='makebold'] footer .brand-logo {
+  background: #f7f4ef;
+  border-radius: 6px;
+  padding: 3px;
+}
+
+/* The logo name in white, for use over a dark or colored background. */
+.on-dark {
+  --theme-gradient-from: #ffffff;
+  --theme-gradient-to: #ffffff;
+}
+
 html[data-theme='material'][data-theme-mode='light'] {
   --font-body: var(--font-sans);
   --font-display: 'Segoe UI', var(--font-sans);
@@ -463,7 +660,7 @@ html[data-theme='brutalist'][data-theme-mode='dark'] {
   /* Skip link for keyboard users */
   .skip-link {
     position: absolute;
-    top: -40px;
+    top: -60px;
     left: 6px;
     background: var(--color-surface);
     color: var(--color-text);

@@ -20,7 +20,7 @@ export const ArticleCard: React.FC<ArticleCardProps> = props => {
   });
 
   return (
-    <div className="rounded-panel shadow-card flex flex-col overflow-hidden border border-border bg-[var(--card-bg)] transition-shadow hover:shadow-lg">
+    <div className="flex flex-col overflow-hidden rounded-panel border border-border bg-[var(--card-bg)] shadow-card transition-shadow hover:shadow-lg">
       {article.image_url && (
         <img
           src={article.image_url}

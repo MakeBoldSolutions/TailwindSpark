@@ -29,14 +29,14 @@ export const DesignSystemShowcase: React.FC = () => {
             modals with all variants and interactive states.
           </p>
           <div className="flex justify-center gap-3 text-sm">
-            <span className="rounded-control inline-flex items-center border border-border bg-surface-alt px-3 py-1 font-medium text-text">
+            <span className="inline-flex items-center rounded-control border border-border bg-surface-alt px-3 py-1 font-medium text-text">
               ✨ TailwindSpark
             </span>
             <a
               href="https://makeboldspark.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-control inline-flex items-center border border-border bg-surface-alt px-3 py-1 font-medium text-text transition-colors hover:bg-surface-hover"
+              className="inline-flex items-center rounded-control border border-border bg-surface-alt px-3 py-1 font-medium text-text transition-colors hover:bg-surface-hover"
             >
               🌐 Make Bold Spark
             </a>

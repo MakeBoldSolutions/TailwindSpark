@@ -192,7 +192,7 @@ export const SearchComponent: React.FC<SearchComponentProps> = ({ isOpen, onClos
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center bg-[color:var(--modal-overlay)] pt-20 backdrop-blur-sm">
-      <div className="rounded-panel shadow-modal mx-4 w-full max-w-2xl border border-border bg-[var(--card-bg)]">
+      <div className="mx-4 w-full max-w-2xl rounded-panel border border-border bg-[var(--card-bg)] shadow-modal">
         {/* Search Header */}
         <div className="flex items-center gap-3 border-b border-border p-4">
           <Search className="h-5 w-5 text-muted" />

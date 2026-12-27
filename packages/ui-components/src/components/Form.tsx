@@ -73,7 +73,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             aria-invalid={!!error}
             aria-describedby={hasDescription ? descriptionId : undefined}
             className={clsx(
-              'rounded-control block w-full border bg-[var(--field-bg)] px-3 py-2 text-text placeholder-text-muted',
+              'block w-full rounded-control border bg-[var(--field-bg)] px-3 py-2 text-text placeholder-text-muted',
               'transition-colors focus:ring-2 focus:ring-offset-0 focus:outline-none',
               'disabled:cursor-not-allowed disabled:bg-surface-alt disabled:text-text-muted',
               inputVariants[actualVariant],
@@ -161,7 +161,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           aria-invalid={!!error}
           aria-describedby={hasDescription ? descriptionId : undefined}
           className={clsx(
-            'rounded-control block w-full border bg-[var(--field-bg)] px-3 py-2 text-text placeholder-text-muted',
+            'block w-full rounded-control border bg-[var(--field-bg)] px-3 py-2 text-text placeholder-text-muted',
             'resize-vertical transition-colors focus:ring-2 focus:ring-offset-0 focus:outline-none',
             'disabled:cursor-not-allowed disabled:bg-surface-alt disabled:text-text-muted',
             inputVariants[actualVariant],
@@ -245,7 +245,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
           aria-invalid={!!error}
           aria-describedby={hasDescription ? descriptionId : undefined}
           className={clsx(
-            'rounded-control block w-full border bg-[var(--field-bg)] px-3 py-2 text-text',
+            'block w-full rounded-control border bg-[var(--field-bg)] px-3 py-2 text-text',
             'transition-colors focus:ring-2 focus:ring-offset-0 focus:outline-none',
             'disabled:cursor-not-allowed disabled:bg-surface-alt disabled:text-text-muted',
             inputVariants[actualVariant],

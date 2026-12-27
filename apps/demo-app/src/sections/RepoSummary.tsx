@@ -96,10 +96,10 @@ export const RepoSummary: React.FC<RepoSummaryProps> = ({ repositories, profile 
         </div>
         <div className="flex gap-3 text-xs text-text-muted">
           <span className="flex items-center gap-1">
-            <span className="bg-success h-2 w-2 rounded-full" /> {stats.activeCount} active
+            <span className="h-2 w-2 rounded-full bg-success" /> {stats.activeCount} active
           </span>
           <span className="flex items-center gap-1">
-            <span className="bg-warning h-2 w-2 rounded-full" /> {stats.staleCount} stale
+            <span className="h-2 w-2 rounded-full bg-warning" /> {stats.staleCount} stale
           </span>
           <span className="flex items-center gap-1">
             <span className="h-2 w-2 rounded-full bg-secondary-400" /> {stats.archivedCount}{' '}

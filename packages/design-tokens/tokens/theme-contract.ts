@@ -15,7 +15,7 @@ export const requiredTokenGroups = [
 /**
  * Required named themes supported by the platform.
  */
-export const requiredThemeIds = ['material', 'minimal', 'brutalist'] as const;
+export const requiredThemeIds = ['makebold', 'material', 'minimal', 'brutalist'] as const;
 
 /**
  * Required theme modes supported by the platform.

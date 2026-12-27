@@ -150,7 +150,7 @@ const ProductGrid: React.FC<ProductGridProps> = ({
 
             {/* Sale Badge */}
             {product.salePrice && (
-              <div className="bg-error absolute top-2 left-2 rounded px-2 py-1 text-xs font-semibold text-white">
+              <div className="absolute top-2 left-2 rounded bg-error px-2 py-1 text-xs font-semibold text-white">
                 SALE
               </div>
             )}
@@ -173,7 +173,7 @@ const ProductGrid: React.FC<ProductGridProps> = ({
             >
               <svg
                 className={`h-5 w-5 ${
-                  wishlist.includes(product.id) ? 'text-error fill-current' : 'text-muted'
+                  wishlist.includes(product.id) ? 'fill-current text-error' : 'text-muted'
                 }`}
                 fill={wishlist.includes(product.id) ? 'currentColor' : 'none'}
                 viewBox="0 0 24 24"
@@ -275,7 +275,7 @@ const ProductGrid: React.FC<ProductGridProps> = ({
               <div className="flex items-center space-x-2">
                 {product.salePrice ? (
                   <>
-                    <span className="text-error text-lg font-bold">${product.salePrice}</span>
+                    <span className="text-lg font-bold text-error">${product.salePrice}</span>
                     <span className="text-sm text-muted line-through">${product.price}</span>
                   </>
                 ) : (
@@ -299,7 +299,7 @@ const ProductGrid: React.FC<ProductGridProps> = ({
 
             {/* Stock Count */}
             {product.inStock && product.stockCount <= 10 && (
-              <p className="text-warning mt-2 text-xs">Only {product.stockCount} left in stock!</p>
+              <p className="mt-2 text-xs text-warning">Only {product.stockCount} left in stock!</p>
             )}
           </div>
         </div>

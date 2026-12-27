@@ -32,7 +32,7 @@ interface MetricCardProps {
 }
 
 const MetricCard: React.FC<MetricCardProps> = ({ title, value, change, trend, icon, color }) => (
-  <div className="rounded-panel shadow-card border border-border bg-[var(--card-bg)] p-6 transition-all duration-200 hover:shadow-lg">
+  <div className="rounded-panel border border-border bg-[var(--card-bg)] p-6 shadow-card transition-all duration-200 hover:shadow-lg">
     <div className="mb-4 flex items-center justify-between">
       <div
         className={`h-12 w-12 ${color} flex items-center justify-center rounded-lg text-xl text-white`}
@@ -54,7 +54,7 @@ const TrafficSourceItem: React.FC<{
   percentage: number;
   color: string;
 }> = ({ source, visitors, percentage, color }) => (
-  <div className="rounded-panel flex items-center justify-between p-4 transition-colors hover:bg-surface-alt">
+  <div className="flex items-center justify-between rounded-panel p-4 transition-colors hover:bg-surface-alt">
     <div className="flex items-center gap-3">
       <div className={`h-3 w-3 rounded-full ${color}`}></div>
       <div>
@@ -178,7 +178,7 @@ export const AnalyticsPage: React.FC = () => {
       {/* Charts and Data */}
       <div className="mb-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Traffic Trend Chart */}
-        <div className="rounded-panel shadow-card border border-border bg-[var(--card-bg)] p-6 lg:col-span-2">
+        <div className="rounded-panel border border-border bg-[var(--card-bg)] p-6 shadow-card lg:col-span-2">
           <div className="mb-6 flex items-center justify-between">
             <h3 className="text-lg font-semibold text-text">Traffic Trend</h3>
             <div className="flex items-center gap-4 text-sm">
@@ -230,11 +230,11 @@ export const AnalyticsPage: React.FC = () => {
         </div>
 
         {/* Real-time Stats */}
-        <div className="rounded-panel shadow-card border border-border bg-[var(--card-bg)] p-6">
+        <div className="rounded-panel border border-border bg-[var(--card-bg)] p-6 shadow-card">
           <h3 className="mb-4 text-lg font-semibold text-text">Real-time</h3>
           <div className="space-y-4">
             <div className="text-center">
-              <div className="text-success mb-1 text-3xl font-bold">847</div>
+              <div className="mb-1 text-3xl font-bold text-success">847</div>
               <div className="text-sm text-muted">Active Users</div>
             </div>
             <div className="border-t border-border pt-4">
@@ -260,7 +260,7 @@ export const AnalyticsPage: React.FC = () => {
       {/* Traffic Sources and Top Pages */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Traffic Sources */}
-        <div className="rounded-panel shadow-card border border-border bg-[var(--card-bg)] p-6">
+        <div className="rounded-panel border border-border bg-[var(--card-bg)] p-6 shadow-card">
           <h3 className="mb-4 text-lg font-semibold text-text">Traffic Sources</h3>
           <div className="space-y-2">
             {trafficSources.map((source, index) => (
@@ -276,7 +276,7 @@ export const AnalyticsPage: React.FC = () => {
         </div>
 
         {/* Top Pages */}
-        <div className="rounded-panel shadow-card overflow-hidden border border-border bg-[var(--card-bg)]">
+        <div className="overflow-hidden rounded-panel border border-border bg-[var(--card-bg)] shadow-card">
           <div className="border-b border-border px-6 py-4">
             <h3 className="text-lg font-semibold text-text">Top Pages</h3>
           </div>

@@ -103,7 +103,7 @@ const JokeCard: React.FC<JokeCardProps> = ({
           <button
             onClick={() => onDelete(joke.id)}
             aria-label="Remove saved joke"
-            className="bg-error/10 text-error hover:bg-error/20 rounded-md px-3 py-1.5 text-sm font-medium transition"
+            className="rounded-md bg-error/10 px-3 py-1.5 text-sm font-medium text-error transition hover:bg-error/20"
           >
             🗑️ Remove
           </button>

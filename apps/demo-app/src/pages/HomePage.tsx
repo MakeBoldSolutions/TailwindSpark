@@ -227,7 +227,7 @@ export const HomePage: React.FC = () => {
 
             <div className="flex gap-4">
               <div className="flex-shrink-0">
-                <div className="bg-success flex h-8 w-8 items-center justify-center rounded-lg">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-success">
                   <span className="font-semibold text-white">⚡</span>
                 </div>
               </div>
@@ -257,7 +257,7 @@ export const HomePage: React.FC = () => {
 
             <div className="flex gap-4">
               <div className="flex-shrink-0">
-                <div className="bg-warning flex h-8 w-8 items-center justify-center rounded-lg">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-warning">
                   <span className="font-semibold text-white">📦</span>
                 </div>
               </div>

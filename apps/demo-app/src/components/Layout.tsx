@@ -167,7 +167,8 @@ export const Layout: React.FC<LayoutProps> = ({
           <div className="flex h-16 items-center justify-between">
             <div className="flex items-center gap-8">
               <Link to="/" className="flex items-center gap-3 transition-opacity hover:opacity-80">
-                <Logo size="md" />
+                <Logo size="md" showText={false} />
+                <Logo textOnly className="hidden sm:inline" />
               </Link>
 
               {/* Navigation */}
@@ -359,7 +360,7 @@ export const Layout: React.FC<LayoutProps> = ({
               </nav>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3">
               {/* Mobile menu button - only visible on small screens */}
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}

@@ -19,7 +19,7 @@ const WeatherCard: React.FC<WeatherCardProps> = (props): React.JSX.Element => {
   const emoji = iconInfo?.emoji ?? '🌡️';
 
   return (
-    <div className="rounded-panel shadow-card border border-border bg-[var(--card-bg)] p-6 transition hover:shadow-lg">
+    <div className="rounded-panel border border-border bg-[var(--card-bg)] p-6 shadow-card transition hover:shadow-lg">
       <div className="mb-4 flex items-start justify-between">
         <div>
           <h2 className="text-xl font-bold text-text" style={{ fontFamily: 'var(--font-display)' }}>

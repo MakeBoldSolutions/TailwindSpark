@@ -64,7 +64,7 @@ export const Logo: React.FC<LogoProps> = ({
   };
 
   // Use BASE_URL for proper public asset path resolution
-  const logoSrc = `${import.meta.env.BASE_URL}TailwindSpark.png`;
+  const logoSrc = `${import.meta.env.BASE_URL}make-bold-logo.svg`;
 
   if (textOnly) {
     return (
@@ -83,11 +83,11 @@ export const Logo: React.FC<LogoProps> = ({
 
   return (
     <div className={`flex items-center gap-2 ${className}`}>
-      {/* TailwindSpark Brand Logo */}
+      {/* The Make Bold logo, as on makeboldspark.com */}
       <img
         src={logoSrc}
         alt="TailwindSpark Logo"
-        className={`${sizeClasses[size]} object-contain`}
+        className={`brand-logo ${sizeClasses[size]} object-contain`}
         loading="lazy"
       />
 

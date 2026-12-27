@@ -67,7 +67,7 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
             <div className="flex items-center">
               <div className="flex-shrink-0">
                 <div className="flex items-center">
-                  <Logo size="md" />
+                  <Logo size="md" className={isScrolled ? '' : 'on-dark'} />
                 </div>
               </div>
             </div>

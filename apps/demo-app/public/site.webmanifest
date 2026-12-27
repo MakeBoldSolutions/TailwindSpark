@@ -5,15 +5,9 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "theme_color": "#0ea5e9",
-  "background_color": "#ffffff",
+  "theme_color": "#982407",
+  "background_color": "#f7f4ef",
   "icons": [
-    {
-      "src": "./TailwindSpark.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
     {
       "src": "./android-chrome-192x192.png",
       "sizes": "192x192",

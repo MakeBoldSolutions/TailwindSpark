@@ -88,7 +88,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({ variant, onBack }): React
           />
           <button
             type="submit"
-            className="rounded-control shadow-button bg-[var(--button-primary-bg)] px-5 py-2 text-sm font-medium text-[var(--button-primary-fg)] transition hover:bg-[var(--button-primary-bg-hover)]"
+            className="shadow-button rounded-control bg-[var(--button-primary-bg)] px-5 py-2 text-sm font-medium text-[var(--button-primary-fg)] transition hover:bg-[var(--button-primary-bg-hover)]"
           >
             Continue
           </button>
@@ -149,7 +149,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({ variant, onBack }): React
             <div
               className={`max-w-[80%] rounded-lg px-4 py-2.5 ${
                 msg.role === 'user'
-                  ? 'rounded-control shadow-button bg-[var(--button-primary-bg)] text-[var(--button-primary-fg)]'
+                  ? 'shadow-button rounded-control bg-[var(--button-primary-bg)] text-[var(--button-primary-fg)]'
                   : 'bg-surface-alt text-text'
               }`}
             >
@@ -191,7 +191,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({ variant, onBack }): React
         <button
           type="submit"
           disabled={connectionStatus !== 'connected' || !input.trim()}
-          className="rounded-control shadow-button bg-[var(--button-primary-bg)] px-5 py-2 text-sm font-medium text-[var(--button-primary-fg)] transition hover:bg-[var(--button-primary-bg-hover)] disabled:opacity-50"
+          className="shadow-button rounded-control bg-[var(--button-primary-bg)] px-5 py-2 text-sm font-medium text-[var(--button-primary-fg)] transition hover:bg-[var(--button-primary-bg-hover)] disabled:opacity-50"
         >
           Send
         </button>

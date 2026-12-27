@@ -8,6 +8,19 @@ import { DEFAULT_THEME_ID, THEME_IDS, type ThemeId, type ThemeProfile } from '..
  */
 export const THEME_PROFILES: readonly ThemeProfile[] = [
   {
+    id: 'makebold',
+    label: 'Make Bold',
+    description: 'The look of makeboldspark.com: deep red on warm paper.',
+    defaultMode: 'light',
+    supportedModes: ['light', 'dark'],
+    metadata: {
+      density: 'comfortable',
+      typography: 'display',
+      motion: 'smooth',
+      shape: 'soft',
+    },
+  },
+  {
     id: 'material',
     label: 'Material',
     description: 'Rounded, layered, and motion-forward defaults.',
