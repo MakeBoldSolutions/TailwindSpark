@@ -38,7 +38,7 @@ export const DesignSystemShowcase: React.FC = () => {
               rel="noopener noreferrer"
               className="rounded-control inline-flex items-center border border-border bg-surface-alt px-3 py-1 font-medium text-text transition-colors hover:bg-surface-hover"
             >
-              🌐 WebSpark Portfolio
+              🌐 Make Bold Spark
             </a>
           </div>
         </div>

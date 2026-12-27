@@ -71,10 +71,10 @@ describe('AboutPage', () => {
     expect(screen.getByRole('link', { name: /Explore Apps/i })).toBeInTheDocument();
   });
 
-  it('displays WebSpark Ecosystem section', () => {
+  it('displays Make Bold Spark section', () => {
     renderPage();
-    expect(screen.getByText('WebSpark Ecosystem')).toBeInTheDocument();
-    const link = screen.getByRole('link', { name: /Visit WebSpark Portfolio/i });
+    expect(screen.getByText('Part of Make Bold Spark')).toBeInTheDocument();
+    const link = screen.getByRole('link', { name: /See all the sites/i });
     expect(link).toHaveAttribute('href', 'https://makeboldspark.com');
   });
 

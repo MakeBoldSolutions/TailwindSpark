@@ -1,14 +1,14 @@
 {
   "name": "tailwindspark-monorepo",
   "version": "1.0.82",
-  "description": "TailwindSpark - A comprehensive Tailwind CSS showcase monorepo with React and TypeScript. Part of the WebSpark portfolio by Mark Hazleton.",
+  "description": "TailwindSpark - A comprehensive Tailwind CSS showcase monorepo with React and TypeScript. Part of Make Bold Spark by Mark Hazleton.",
   "keywords": [
     "tailwind",
     "react",
     "typescript",
     "monorepo",
     "design-system",
-    "webspark",
+    "makeboldspark",
     "ui-components",
     "dashboard"
   ],

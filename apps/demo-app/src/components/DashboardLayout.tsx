@@ -123,7 +123,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
             </div>
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium text-text">Mark Hazleton</p>
-              <p className="text-xs text-muted">WebSpark Creator</p>
+              <p className="text-xs text-muted">Make Bold Spark creator</p>
             </div>
           </div>
           <div className="mt-2 border border-t pt-2">
@@ -133,7 +133,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
               rel="noopener noreferrer"
               className="text-xs text-brand hover:text-brand-hover"
             >
-              WebSpark Portfolio →
+              Make Bold Spark →
             </a>
           </div>
         </div>

@@ -234,7 +234,7 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
                 <span className="text-xl font-bold">TailwindSpark</span>
               </div>
               <p className="mb-6 max-w-md text-muted">
-                A WebSpark by Mark Hazleton production. We create extraordinary digital experiences
+                A Make Bold Spark demo by Mark Hazleton. We create extraordinary digital experiences
                 that ignite your brand's potential and drive meaningful results.
               </p>
               <div className="flex space-x-4">
@@ -315,7 +315,7 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
 
           <div className="mt-12 flex flex-col items-center justify-between border-t border-border pt-8 md:flex-row">
             <p className="text-sm text-muted">
-              © 2025 TailwindSpark. A WebSpark by Mark Hazleton production. All rights reserved.
+              © 2025 TailwindSpark. A Make Bold Spark demo by Mark Hazleton. All rights reserved.
             </p>
             <div className="mt-4 flex space-x-6 md:mt-0">
               {/* Demo agency footer: there are no real policy pages to link to. */}

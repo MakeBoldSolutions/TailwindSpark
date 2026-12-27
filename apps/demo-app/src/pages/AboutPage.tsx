@@ -114,12 +114,12 @@ export const AboutPage: FC = (): React.JSX.Element => {
           </Link>
         </section>
 
-        {/* WebSpark Ecosystem */}
+        {/* Make Bold Spark */}
         <section>
-          <h2 className="mb-4 text-2xl font-semibold text-text">WebSpark Ecosystem</h2>
+          <h2 className="mb-4 text-2xl font-semibold text-text">Part of Make Bold Spark</h2>
           <p className="mb-4 text-text-muted">
-            TailwindSpark is part of the WebSpark portfolio — a suite of applications showcasing
-            practical implementations of modern web technologies.
+            TailwindSpark is one of the Make Bold Spark sites, which follow software from planning
+            and building to design, measuring and everyday use. This is one of the design sites.
           </p>
           <a
             href="https://makeboldspark.com"
@@ -127,7 +127,7 @@ export const AboutPage: FC = (): React.JSX.Element => {
             rel="noopener noreferrer"
             className="font-medium text-brand hover:text-brand-hover"
           >
-            Visit WebSpark Portfolio →
+            See all the sites →
           </a>
         </section>
       </div>

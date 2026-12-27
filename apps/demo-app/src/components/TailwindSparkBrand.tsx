@@ -126,14 +126,14 @@ export const TailwindSparkBrand: React.FC<TailwindSparkBrandProps> = ({
           {variant === 'hero' ? (
             <p>
               A comprehensive React TypeScript showcase of Tailwind CSS components, animations, and
-              design systems. Part of the{' '}
+              design systems. Part of{' '}
               <a
                 href="https://makeboldspark.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-semibold text-brand hover:text-brand-hover"
               >
-                WebSpark Portfolio
+                Make Bold Spark
               </a>{' '}
               by{' '}
               <a

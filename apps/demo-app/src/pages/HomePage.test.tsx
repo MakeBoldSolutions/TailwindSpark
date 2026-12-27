@@ -21,7 +21,7 @@ const renderWithRouter = (component: React.ReactElement) => {
 describe('HomePage', () => {
   it('renders without crashing', () => {
     renderWithRouter(<HomePage />);
-    const ecosystemText = screen.queryAllByText(/Part of the WebSpark Ecosystem/i);
+    const ecosystemText = screen.queryAllByText(/Part of Make Bold Spark/i);
     expect(ecosystemText.length).toBeGreaterThan(0);
   });
 
@@ -32,16 +32,16 @@ describe('HomePage', () => {
     expect(brandText.length).toBeGreaterThan(0);
   });
 
-  it('displays WebSpark ecosystem integration section', () => {
+  it('displays Make Bold Spark family section', () => {
     renderWithRouter(<HomePage />);
-    const ecosystemText = screen.queryAllByText(/Part of the WebSpark Ecosystem/i);
+    const ecosystemText = screen.queryAllByText(/Part of Make Bold Spark/i);
     const demoText = screen.queryAllByText(/TailwindSpark demonstrates practical application/i);
     expect(ecosystemText.length + demoText.length).toBeGreaterThan(0);
   });
 
-  it('displays WebSpark portfolio link', () => {
+  it('links to makeboldspark.com', () => {
     renderWithRouter(<HomePage />);
-    const portfolioLinks = screen.queryAllByRole('link', { name: /WebSpark Portfolio/i });
+    const portfolioLinks = screen.queryAllByRole('link', { name: /Make Bold Spark/i });
     expect(portfolioLinks.length).toBeGreaterThan(0);
     // Check attributes on first link
     expect(portfolioLinks[0]).toHaveAttribute('href', 'https://makeboldspark.com');
@@ -54,18 +54,23 @@ describe('HomePage', () => {
     expect(screen.getByRole('link', { name: /View Dashboard →/i })).toBeInTheDocument();
   });
 
-  it('shows TailwindSpark ecosystem badges', () => {
+  it('links to the sister sites', () => {
     renderWithRouter(<HomePage />);
-    expect(screen.getByText(/PromptSpark - AI Prompts/i)).toBeInTheDocument();
-    expect(screen.getByText(/RecipeSpark - Recipe Management/i)).toBeInTheDocument();
-    expect(screen.getByText(/TriviaSpark - Interactive Quizzes/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Bootstrap Showcase' })).toHaveAttribute(
+      'href',
+      'https://bootstrap.makeboldspark.com'
+    );
+    expect(screen.getByRole('link', { name: 'UI Sample' })).toHaveAttribute(
+      'href',
+      'https://ui.makeboldspark.com'
+    );
   });
 
   it('has proper heading hierarchy', () => {
     renderWithRouter(<HomePage />);
     const heading = screen.getByRole('heading', {
       level: 3,
-      name: /Part of the WebSpark Ecosystem/i,
+      name: /Part of Make Bold Spark/i,
     });
     expect(heading).toBeInTheDocument();
   });

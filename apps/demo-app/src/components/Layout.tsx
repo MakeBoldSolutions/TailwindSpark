@@ -548,7 +548,7 @@ export const Layout: React.FC<LayoutProps> = ({
               rel="noopener noreferrer"
               className="text-sm text-muted transition-colors hover:text-brand dark:hover:text-brand"
             >
-              WebSpark
+              Make Bold Spark
             </a>
             <a
               href="https://markhazleton.com/articles.html"
@@ -587,7 +587,7 @@ export const Layout: React.FC<LayoutProps> = ({
               Mark Hazleton
             </a>{' '}
             ·{' '}
-            <a href="https://markboldsolutions.com" className="transition-colors hover:text-brand">
+            <a href="https://makeboldsolutions.com" className="transition-colors hover:text-brand">
               MakeBoldSolutions
             </a>
           </p>
