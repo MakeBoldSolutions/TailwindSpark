@@ -57,7 +57,7 @@ export const MarketingLayout: React.FC<MarketingLayoutProps> = ({ children }) =>
     <div className="min-h-screen scroll-smooth bg-surface text-text">
       {/* Navigation */}
       <nav
-        className={`fixed top-0 right-0 left-0 z-50 transition-all duration-300 ${
+        className={`sticky top-0 z-50 -mb-16 transition-all duration-300 ${
           isScrolled ? 'bg-surface/80 shadow-lg backdrop-blur-md' : 'bg-transparent'
         }`}
       >
