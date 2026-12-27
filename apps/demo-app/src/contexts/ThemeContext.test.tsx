@@ -65,7 +65,7 @@ describe('ThemeProvider', () => {
       </ThemeProvider>
     );
 
-    expect(screen.getByTestId('theme-id')).toHaveTextContent('material');
+    expect(screen.getByTestId('theme-id')).toHaveTextContent('makebold');
     expect(screen.getByTestId('theme-mode')).toHaveTextContent('light');
     expect(screen.getByTestId('theme-state')).toHaveTextContent('light');
   });
@@ -137,9 +137,29 @@ describe('ThemeProvider', () => {
     await waitFor(() => {
       expect(screen.getByTestId('theme-mode')).toHaveTextContent('dark');
       expect(JSON.parse(localStorage.getItem(THEME_STORAGE_KEY) ?? '{}')).toMatchObject({
-        themeId: 'material',
+        themeId: 'makebold',
         mode: 'dark',
       });
+    });
+  });
+
+  it.each([
+    ['system', 'makebold'],
+    ['stored', 'material'],
+  ])('reads a version 2 Material preference saved as %s as %s', async (source, expected) => {
+    localStorage.setItem(
+      THEME_STORAGE_KEY,
+      JSON.stringify({ themeId: 'material', mode: 'light', source, version: 2 })
+    );
+
+    render(
+      <ThemeProvider>
+        <TestComponent />
+      </ThemeProvider>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByTestId('theme-id')).toHaveTextContent(expected);
     });
   });
 
@@ -161,7 +181,7 @@ describe('ThemeProvider', () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByTestId('theme-id')).toHaveTextContent('material');
+      expect(screen.getByTestId('theme-id')).toHaveTextContent('makebold');
       expect(screen.getByTestId('theme-mode')).toHaveTextContent('dark');
     });
   });
@@ -184,7 +204,7 @@ describe('ThemeProvider', () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByTestId('theme-id')).toHaveTextContent('material');
+      expect(screen.getByTestId('theme-id')).toHaveTextContent('makebold');
       expect(screen.getByTestId('theme-mode')).toHaveTextContent('light');
     });
   });

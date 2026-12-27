@@ -36,7 +36,9 @@ How the theme platform behaves at runtime and what to change, in which places, t
 | `theme`                                            | `light` or `dark`                                    | Legacy key from the original toggle. Read once for migration, still written for compatibility. |
 | `tailwindspark:force-cache-clear` (sessionStorage) | `1`                                                  | Set on a hard refresh (Ctrl/Shift/Cmd+F5) so the next load clears owned caches.                |
 
-Invalid or unknown stored values never block startup: an unknown `themeId` falls back to `material`, and a mode the theme does not support falls back to that theme's `defaultMode`.
+Invalid or unknown stored values never block startup: an unknown `themeId` falls back to the default theme, `makebold`, and a mode the theme does not support falls back to that theme's `defaultMode`.
+
+`makebold` replaced `material` as the default in storage version 3. A saved `material` choice from an older version moves to `makebold` once, unless the record shows the visitor chose it (`source` is `stored`).
 
 ## Service worker and cache rollout
 
@@ -55,7 +57,7 @@ A theme ID appears in five places, and only some are type-checked. `apps/demo-ap
 2. `apps/demo-app/src/utils/themeRegistry.ts`: add a `ThemeProfile` (label, description, `defaultMode`, `supportedModes`, metadata).
 3. `packages/design-tokens/theme.css`: add `html[data-theme='<id>'][data-theme-mode='light']` (and `dark` if supported) blocks that define every token group the contract requires.
 4. `packages/design-tokens/tokens/theme-contract.ts`: add the ID to `requiredThemeIds`.
-5. `apps/demo-app/index.html`: add the ID to the boot script's `themes` array. Not type-checked, but covered by the consistency test. If it were missed, a user who saved the new theme gets a first paint in `material` (or their legacy mode) until the main bundle runs `initializeThemeBoot()` and corrects it: the wrong-theme flash this boot script exists to prevent.
+5. `apps/demo-app/index.html`: add the ID to the boot script's `themes` array. Not type-checked, but covered by the consistency test. If it were missed, a user who saved the new theme gets a first paint in `makebold` (or their legacy mode) until the main bundle runs `initializeThemeBoot()` and corrects it: the wrong-theme flash this boot script exists to prevent.
 
 Then run `npm run test` (the theme matrix tests in page tests cover rendering under each theme) and check the theme in the browser in both modes.
 

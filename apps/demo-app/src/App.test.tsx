@@ -60,7 +60,7 @@ describe('App', () => {
     const themeSelect = await screen.findByRole('combobox', { name: /select theme/i });
 
     await waitFor(() => {
-      expect(document.documentElement.dataset.theme).toBe('material');
+      expect(document.documentElement.dataset.theme).toBe('makebold');
       expect(document.documentElement.dataset.themeMode).toBe('light');
     });
 

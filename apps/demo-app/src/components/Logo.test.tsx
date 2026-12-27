@@ -72,7 +72,7 @@ describe('Logo', () => {
     render(<Logo />);
 
     const image = screen.getByAltText('TailwindSpark Logo');
-    expect(image).toHaveAttribute('src', '/TailwindSpark.png');
+    expect(image).toHaveAttribute('src', '/make-bold-logo.svg');
   });
 
   it('has proper loading attribute for performance', () => {

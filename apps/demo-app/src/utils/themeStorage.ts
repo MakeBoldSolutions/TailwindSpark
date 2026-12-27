@@ -123,8 +123,15 @@ export const readStoredThemePreference = (): ThemePreference | null => {
       return null;
     }
 
+    // Before version 3 the app saved its own default, Material, for every visitor. Only
+    // 'stored' marks a choice, so the others move to the current default.
+    const wasOldDefault =
+      parsedPreference.themeId === 'material' &&
+      (parsedPreference.version ?? 0) < 3 &&
+      parsedPreference.source !== 'stored';
+
     return createThemePreference({
-      themeId: parsedPreference.themeId,
+      themeId: wasOldDefault ? DEFAULT_THEME_ID : parsedPreference.themeId,
       mode: parsedPreference.mode,
       source: parsedPreference.source ?? 'stored',
       updatedAt: parsedPreference.updatedAt,

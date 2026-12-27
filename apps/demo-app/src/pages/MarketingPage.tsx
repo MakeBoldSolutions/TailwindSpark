@@ -99,7 +99,7 @@ export const MarketingPage: React.FC = () => {
           <div className="translate-y-10 animate-[fadeInUp_1s_ease-out_0.2s_both] opacity-0">
             <h1 className="mb-6 text-5xl leading-tight font-bold text-white md:text-7xl">
               Ignite Your Brand's
-              <span className="block bg-gradient-to-r from-data-viz-7 to-data-viz-5 bg-clip-text text-transparent">
+              <span className="block bg-gradient-to-r from-[#facc15] to-[#fdba74] bg-clip-text text-transparent">
                 Digital Spark
               </span>
             </h1>
@@ -113,7 +113,7 @@ export const MarketingPage: React.FC = () => {
           </div>
 
           <div className="flex translate-y-10 animate-[fadeInUp_1s_ease-out_0.6s_both] flex-col justify-center gap-4 opacity-0 sm:flex-row">
-            <button className="shadow-card transform rounded-full border border-border bg-surface px-8 py-4 font-semibold text-text transition-all duration-300 hover:scale-105 hover:bg-surface-alt hover:shadow-lg">
+            <button className="transform rounded-full border border-border bg-surface px-8 py-4 font-semibold text-text shadow-card transition-all duration-300 hover:scale-105 hover:bg-surface-alt hover:shadow-lg">
               Start Your Project
             </button>
             <button className="rounded-full border border-white/40 px-8 py-4 font-semibold text-white transition-all duration-300 hover:bg-white/10">
@@ -156,7 +156,7 @@ export const MarketingPage: React.FC = () => {
                   {service.features.map((feature, idx) => (
                     <li key={idx} className="flex items-center text-text">
                       <svg
-                        className="text-success mr-3 h-5 w-5"
+                        className="mr-3 h-5 w-5 text-success"
                         fill="currentColor"
                         viewBox="0 0 20 20"
                       >
@@ -229,7 +229,7 @@ export const MarketingPage: React.FC = () => {
                 {[...Array(testimonials[activeTestimonial].rating)].map((_, i) => (
                   <svg
                     key={i}
-                    className="text-warning mr-1 h-5 w-5"
+                    className="mr-1 h-5 w-5 text-warning"
                     fill="currentColor"
                     viewBox="0 0 20 20"
                   >
@@ -307,7 +307,7 @@ export const MarketingPage: React.FC = () => {
                     }`}
                     placeholder="Your full name"
                   />
-                  {formErrors.name && <p className="text-error mt-1 text-sm">{formErrors.name}</p>}
+                  {formErrors.name && <p className="mt-1 text-sm text-error">{formErrors.name}</p>}
                 </div>
 
                 <div>
@@ -328,7 +328,7 @@ export const MarketingPage: React.FC = () => {
                     placeholder="your@email.com"
                   />
                   {formErrors.email && (
-                    <p className="text-error mt-1 text-sm">{formErrors.email}</p>
+                    <p className="mt-1 text-sm text-error">{formErrors.email}</p>
                   )}
                 </div>
 
@@ -365,7 +365,7 @@ export const MarketingPage: React.FC = () => {
                     placeholder="Tell us about your project..."
                   />
                   {formErrors.message && (
-                    <p className="text-error mt-1 text-sm">{formErrors.message}</p>
+                    <p className="mt-1 text-sm text-error">{formErrors.message}</p>
                   )}
                 </div>
 
@@ -374,7 +374,7 @@ export const MarketingPage: React.FC = () => {
                   disabled={formStatus === 'submitting'}
                   className={`w-full rounded-lg px-6 py-4 font-semibold transition-all duration-300 ${
                     formStatus === 'success'
-                      ? 'bg-success hover:bg-success/90 text-white'
+                      ? 'bg-success text-white hover:bg-success/90'
                       : formStatus === 'submitting'
                         ? 'cursor-not-allowed bg-muted text-white'
                         : 'transform bg-brand text-white shadow-lg hover:scale-105 hover:bg-brand-hover hover:shadow-xl'

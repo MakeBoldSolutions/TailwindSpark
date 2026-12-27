@@ -1,6 +1,6 @@
 // Bump this version when theme runtime assets or boot behavior change so clients
 // can recover coherently from stale caches without a manual cache clear.
-const THEME_RUNTIME_VERSION = 'theme-platform-v2';
+const THEME_RUNTIME_VERSION = 'theme-platform-v3';
 const CACHE_NAME = `tailwindspark-${THEME_RUNTIME_VERSION}`;
 const STATIC_CACHE = `static-${THEME_RUNTIME_VERSION}`;
 const RUNTIME_CACHE = `runtime-${THEME_RUNTIME_VERSION}`;
@@ -18,6 +18,7 @@ const coreFiles = [
   './',
   './index.html',
   './og-image.svg',
+  './make-bold-logo.svg',
   './TailwindSpark.png',
   './TailwindSpark.svg',
   './site.webmanifest',

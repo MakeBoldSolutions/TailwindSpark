@@ -58,7 +58,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
         id={selectId}
         value={themeId}
         onChange={event => onThemeChange(event.target.value as ThemeId)}
-        className="min-w-32 rounded-lg border border-border bg-surface px-3 py-2 text-sm font-medium text-text transition-colors focus:border-focus-ring focus:ring-2 focus:ring-focus-ring/30 focus:outline-none"
+        className="w-24 rounded-lg border border-border bg-surface px-2 py-2 text-sm font-medium text-text transition-colors focus:border-focus-ring focus:ring-2 focus:ring-focus-ring/30 focus:outline-none sm:w-auto sm:min-w-32 sm:px-3"
         aria-label="Select theme"
       >
         {themes.map(theme => (

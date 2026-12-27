@@ -1,7 +1,7 @@
 /**
  * Canonical shipped theme identifiers.
  */
-export const THEME_IDS = ['material', 'minimal', 'brutalist'] as const;
+export const THEME_IDS = ['makebold', 'material', 'minimal', 'brutalist'] as const;
 
 /**
  * Supported theme mode identifiers.
@@ -74,7 +74,7 @@ export interface ThemePreference {
 /**
  * Default shipped theme identifier.
  */
-export const DEFAULT_THEME_ID: ThemeId = 'material';
+export const DEFAULT_THEME_ID: ThemeId = 'makebold';
 
 /**
  * Default theme mode used when no better signal exists.
@@ -84,4 +84,4 @@ export const DEFAULT_THEME_MODE: ThemeMode = 'light';
 /**
  * Current persisted theme preference schema version.
  */
-export const THEME_STORAGE_VERSION = 2;
+export const THEME_STORAGE_VERSION = 3;
