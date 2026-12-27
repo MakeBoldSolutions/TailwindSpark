@@ -182,7 +182,7 @@ export const DemosPage: React.FC = () => {
                   <div className="absolute inset-0 z-20 flex items-center justify-center rounded-2xl bg-black/0 transition-all duration-300 group-hover:bg-black/20">
                     <Link
                       to={demo.path}
-                      className="shadow-card translate-y-4 transform rounded-full border border-border bg-surface px-6 py-3 font-semibold text-text opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"
+                      className="translate-y-4 transform rounded-full border border-border bg-surface px-6 py-3 font-semibold text-text opacity-0 shadow-card transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"
                     >
                       View {demo.title} →
                     </Link>
@@ -205,7 +205,7 @@ export const DemosPage: React.FC = () => {
                       {demo.features.map((feature, idx) => (
                         <li key={idx} className="flex items-start">
                           <svg
-                            className="text-success mt-0.5 mr-2 h-5 w-5 flex-shrink-0"
+                            className="mt-0.5 mr-2 h-5 w-5 flex-shrink-0 text-success"
                             fill="currentColor"
                             viewBox="0 0 20 20"
                           >
@@ -246,7 +246,7 @@ export const DemosPage: React.FC = () => {
                   <div className="flex gap-4">
                     <Link
                       to={demo.path}
-                      className="rounded-control shadow-button transform bg-[var(--button-primary-bg)] px-6 py-3 font-semibold text-[var(--button-primary-fg)] transition-all duration-300 hover:scale-105 hover:bg-[var(--button-primary-bg-hover)]"
+                      className="shadow-button transform rounded-control bg-[var(--button-primary-bg)] px-6 py-3 font-semibold text-[var(--button-primary-fg)] transition-all duration-300 hover:scale-105 hover:bg-[var(--button-primary-bg-hover)]"
                     >
                       Explore {demo.title}
                     </Link>

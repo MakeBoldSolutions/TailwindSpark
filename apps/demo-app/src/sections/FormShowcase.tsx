@@ -226,7 +226,7 @@ export const FormShowcase: React.FC = () => {
 
         <form
           onSubmit={handleSubmit}
-          className="rounded-panel shadow-card space-y-6 border border-border bg-[var(--card-bg)] p-6"
+          className="space-y-6 rounded-panel border border-border bg-[var(--card-bg)] p-6 shadow-card"
         >
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <Input

@@ -19,12 +19,12 @@ const statusClasses: Record<string, string> = {
  */
 export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
   return (
-    <article className="rounded-panel shadow-card flex flex-col border border-border bg-[var(--card-bg)] transition-shadow hover:shadow-lg">
+    <article className="flex flex-col rounded-panel border border-border bg-[var(--card-bg)] shadow-card transition-shadow hover:shadow-lg">
       {project.image_url && (
         <img
           src={project.image_url}
           alt={project.name}
-          className="rounded-t-panel h-48 w-full object-cover"
+          className="h-48 w-full rounded-t-panel object-cover"
           loading="lazy"
         />
       )}
@@ -32,7 +32,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
         <div className="mb-3 flex items-start gap-3">
           {!project.image_url && project.icon && (
             <div
-              className="rounded-panel flex h-11 w-11 shrink-0 items-center justify-center bg-brand/10 text-2xl"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-panel bg-brand/10 text-2xl"
               aria-hidden="true"
             >
               {project.icon}
@@ -68,7 +68,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
         </div>
         <p className="mb-4 flex-1 text-sm text-text-muted">{project.description}</p>
         {project.delivery_pattern && (
-          <p className="rounded-panel mb-4 bg-surface-alt px-3 py-2 text-xs font-medium text-text">
+          <p className="mb-4 rounded-panel bg-surface-alt px-3 py-2 text-xs font-medium text-text">
             {project.delivery_pattern}
           </p>
         )}
@@ -100,7 +100,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
           href={project.project_url}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-control inline-flex items-center justify-center bg-brand px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-hover"
+          className="inline-flex items-center justify-center rounded-control bg-brand px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-hover"
         >
           Open Site
         </a>

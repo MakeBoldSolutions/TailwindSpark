@@ -107,7 +107,7 @@ const UserRow: React.FC<{
             <IconMore />
           </button>
           {showActions && (
-            <div className="rounded-panel shadow-card absolute right-0 z-10 mt-2 w-48 border border-border bg-[var(--card-bg)]">
+            <div className="absolute right-0 z-10 mt-2 w-48 rounded-panel border border-border bg-[var(--card-bg)] shadow-card">
               <div className="py-1">
                 <button
                   onClick={() => {
@@ -123,7 +123,7 @@ const UserRow: React.FC<{
                     onDelete(user);
                     setShowActions(false);
                   }}
-                  className="text-error hover:bg-error/10 flex w-full items-center gap-2 px-4 py-2 text-left text-sm transition-colors"
+                  className="flex w-full items-center gap-2 px-4 py-2 text-left text-sm text-error transition-colors hover:bg-error/10"
                 >
                   <IconDelete /> Delete User
                 </button>
@@ -249,14 +249,14 @@ export const UsersPage: React.FC = () => {
       headerActions={
         <button
           onClick={handleInviteUser}
-          className="rounded-control shadow-button bg-[var(--button-primary-bg)] px-4 py-2 text-sm font-medium text-[var(--button-primary-fg)] transition-colors hover:bg-[var(--button-primary-bg-hover)]"
+          className="shadow-button rounded-control bg-[var(--button-primary-bg)] px-4 py-2 text-sm font-medium text-[var(--button-primary-fg)] transition-colors hover:bg-[var(--button-primary-bg-hover)]"
         >
           Invite User
         </button>
       }
     >
       {/* Filters */}
-      <div className="rounded-panel shadow-card mb-6 border border-border bg-[var(--card-bg)] p-6">
+      <div className="mb-6 rounded-panel border border-border bg-[var(--card-bg)] p-6 shadow-card">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <div>
             <label htmlFor="search" className="mb-2 block text-sm font-medium text-text">
@@ -268,7 +268,7 @@ export const UsersPage: React.FC = () => {
               placeholder="Search by name or email..."
               value={searchTerm}
               onChange={e => setSearchTerm(e.target.value)}
-              className="rounded-control w-full border border-border bg-surface px-3 py-2 text-text focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none"
+              className="w-full rounded-control border border-border bg-surface px-3 py-2 text-text focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none"
             />
           </div>
 
@@ -280,7 +280,7 @@ export const UsersPage: React.FC = () => {
               id="role-filter"
               value={roleFilter}
               onChange={e => setRoleFilter(e.target.value)}
-              className="rounded-control w-full border border-border bg-surface px-3 py-2 text-text focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none"
+              className="w-full rounded-control border border-border bg-surface px-3 py-2 text-text focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none"
             >
               <option value="all">All Roles</option>
               <option value="Admin">Admin</option>
@@ -298,7 +298,7 @@ export const UsersPage: React.FC = () => {
               id="status-filter"
               value={statusFilter}
               onChange={e => setStatusFilter(e.target.value)}
-              className="rounded-control w-full border border-border bg-surface px-3 py-2 text-text focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none"
+              className="w-full rounded-control border border-border bg-surface px-3 py-2 text-text focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none"
             >
               <option value="all">All Status</option>
               <option value="active">Active</option>
@@ -310,7 +310,7 @@ export const UsersPage: React.FC = () => {
       </div>
 
       {/* Users Table */}
-      <div className="rounded-panel shadow-card overflow-hidden border border-border bg-[var(--card-bg)]">
+      <div className="overflow-hidden rounded-panel border border-border bg-[var(--card-bg)] shadow-card">
         <div className="border-b border-border px-6 py-4">
           <div className="flex items-center justify-between">
             <h3 className="text-lg font-semibold text-text">Team Members</h3>

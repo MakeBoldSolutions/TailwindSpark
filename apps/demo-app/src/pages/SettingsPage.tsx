@@ -37,10 +37,10 @@ const SettingsSection: React.FC<SettingsSectionProps> = ({
   icon,
   children,
 }) => (
-  <div className="rounded-panel shadow-card overflow-hidden border border-border bg-[var(--card-bg)]">
+  <div className="overflow-hidden rounded-panel border border-border bg-[var(--card-bg)] shadow-card">
     <div className="border-b border-border px-6 py-4">
       <div className="flex items-center gap-3">
-        <div className="rounded-control flex h-8 w-8 items-center justify-center border border-border bg-surface-alt text-brand">
+        <div className="flex h-8 w-8 items-center justify-center rounded-control border border-border bg-surface-alt text-brand">
           {icon}
         </div>
         <div>
@@ -72,7 +72,7 @@ const FormField: React.FC<{
       onChange={e => onChange(e.target.value)}
       placeholder={placeholder}
       required={required}
-      className="rounded-control w-full border border-border bg-surface px-3 py-2 text-text focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none"
+      className="w-full rounded-control border border-border bg-surface px-3 py-2 text-text focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none"
     />
     {description && <p className="text-xs text-text-muted">{description}</p>}
   </div>
@@ -171,7 +171,7 @@ export const SettingsPage: React.FC = () => {
         hasUnsavedChanges && (
           <button
             onClick={handleSaveSettings}
-            className="rounded-control shadow-button flex items-center gap-2 bg-[var(--button-primary-bg)] px-4 py-2 text-sm font-medium text-[var(--button-primary-fg)] transition-colors hover:bg-[var(--button-primary-bg-hover)]"
+            className="shadow-button flex items-center gap-2 rounded-control bg-[var(--button-primary-bg)] px-4 py-2 text-sm font-medium text-[var(--button-primary-fg)] transition-colors hover:bg-[var(--button-primary-bg-hover)]"
           >
             <IconSave />
             Save Changes
@@ -231,7 +231,7 @@ export const SettingsPage: React.FC = () => {
                   setHasUnsavedChanges(true);
                 }}
                 title="Select timezone"
-                className="rounded-control w-full border border-border bg-surface px-3 py-2 text-text focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none"
+                className="w-full rounded-control border border-border bg-surface px-3 py-2 text-text focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none"
               >
                 <option value="UTC-12">UTC-12 (Baker Island)</option>
                 <option value="UTC-8">UTC-8 (Pacific)</option>
@@ -289,7 +289,7 @@ export const SettingsPage: React.FC = () => {
                 }}
                 title="Session timeout in minutes"
                 placeholder="Enter timeout in minutes"
-                className="rounded-control w-full border border-border bg-surface px-3 py-2 text-text focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none"
+                className="w-full rounded-control border border-border bg-surface px-3 py-2 text-text focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none"
               />
             </div>
           </div>
@@ -363,7 +363,7 @@ export const SettingsPage: React.FC = () => {
                   readOnly
                   title="API Key (read-only)"
                   placeholder="API Key"
-                  className="rounded-control flex-1 cursor-not-allowed border border-border bg-surface-alt px-3 py-2 text-text"
+                  className="flex-1 cursor-not-allowed rounded-control border border-border bg-surface-alt px-3 py-2 text-text"
                 />
                 <button
                   onClick={handleGenerateApiKey}
@@ -408,7 +408,7 @@ export const SettingsPage: React.FC = () => {
                   <h4 className="font-medium text-text">Pro Plan</h4>
                   <p className="text-sm text-text-muted">$29/month • Next billing: Jan 15, 2024</p>
                 </div>
-                <button className="rounded-control shadow-button bg-[var(--button-primary-bg)] px-4 py-2 text-sm font-medium text-[var(--button-primary-fg)] transition-colors hover:bg-[var(--button-primary-bg-hover)]">
+                <button className="shadow-button rounded-control bg-[var(--button-primary-bg)] px-4 py-2 text-sm font-medium text-[var(--button-primary-fg)] transition-colors hover:bg-[var(--button-primary-bg-hover)]">
                   Manage Subscription
                 </button>
               </div>

@@ -189,7 +189,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
                 title="View notifications"
               >
                 <IconBell />
-                <span className="bg-error absolute top-1 right-1 h-2 w-2 rounded-full"></span>
+                <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-error"></span>
               </button>
 
               {/* Profile */}

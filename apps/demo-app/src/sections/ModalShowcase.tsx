@@ -85,8 +85,8 @@ export const ModalShowcase: React.FC = () => {
       >
         <ModalContent>
           <div className="mb-4 flex items-center gap-3">
-            <div className="border-warning/30 bg-warning/10 flex h-10 w-10 items-center justify-center rounded-full border">
-              <AlertCircle className="text-warning h-5 w-5" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-full border border-warning/30 bg-warning/10">
+              <AlertCircle className="h-5 w-5 text-warning" />
             </div>
             <div>
               <h3 className="font-semibold text-text">Confirm Action</h3>
@@ -111,8 +111,8 @@ export const ModalShowcase: React.FC = () => {
       <Modal isOpen={alertModal} onClose={() => setAlertModal(false)} size="md">
         <ModalContent>
           <div className="text-center">
-            <div className="border-success/30 bg-success/10 mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border">
-              <CheckCircle className="text-success h-8 w-8" />
+            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-success/30 bg-success/10">
+              <CheckCircle className="h-8 w-8 text-success" />
             </div>
             <h3 className="mb-2 text-lg font-semibold text-text">Success!</h3>
             <p className="text-text-muted">
@@ -146,7 +146,7 @@ export const ModalShowcase: React.FC = () => {
               <input
                 id="modal-project-name"
                 type="text"
-                className="rounded-control w-full border border-border bg-surface px-3 py-2 text-text focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none"
+                className="w-full rounded-control border border-border bg-surface px-3 py-2 text-text focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none"
                 placeholder="Enter project name"
               />
             </div>
@@ -160,7 +160,7 @@ export const ModalShowcase: React.FC = () => {
               <textarea
                 id="modal-description"
                 rows={3}
-                className="rounded-control w-full border border-border bg-surface px-3 py-2 text-text focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none"
+                className="w-full rounded-control border border-border bg-surface px-3 py-2 text-text focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none"
                 placeholder="Describe your project"
               />
             </div>
@@ -170,7 +170,7 @@ export const ModalShowcase: React.FC = () => {
               </label>
               <select
                 id="modal-category"
-                className="rounded-control w-full border border-border bg-surface px-3 py-2 text-text focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none"
+                className="w-full rounded-control border border-border bg-surface px-3 py-2 text-text focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none"
               >
                 <option value="">Select a category</option>
                 <option value="web">Web Development</option>
@@ -216,9 +216,9 @@ export const ModalShowcase: React.FC = () => {
                   Modals adapt to different screen sizes while maintaining usability.
                 </p>
               </div>
-              <div className="rounded-panel border-success/30 bg-success/10 border p-4">
-                <h5 className="text-success mb-2 font-semibold">Accessibility</h5>
-                <p className="text-success text-sm">
+              <div className="rounded-panel border border-success/30 bg-success/10 p-4">
+                <h5 className="mb-2 font-semibold text-success">Accessibility</h5>
+                <p className="text-sm text-success">
                   Built with keyboard navigation and screen reader support.
                 </p>
               </div>

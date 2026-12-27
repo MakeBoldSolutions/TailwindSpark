@@ -146,7 +146,7 @@ export const Modal: React.FC<ModalProps> = ({
         <div
           ref={modalRef}
           className={clsx(
-            'rounded-panel shadow-modal relative transform overflow-hidden border border-[color:var(--card-border)] bg-[var(--card-bg)] px-4 pt-5 pb-4 text-left transition-all sm:my-8 sm:w-full sm:p-6',
+            'relative transform overflow-hidden rounded-panel border border-[color:var(--card-border)] bg-[var(--card-bg)] px-4 pt-5 pb-4 text-left shadow-modal transition-all sm:my-8 sm:w-full sm:p-6',
             modalSizes[size],
             'animate-scale-in',
             className

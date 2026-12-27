@@ -23,7 +23,7 @@ interface StatCardProps {
 const StatCard: React.FC<StatCardProps> = ({ title, value, change, trend, isLoading = false }) => {
   if (isLoading) {
     return (
-      <div className="rounded-panel shadow-card border border-border bg-[var(--card-bg)] p-6">
+      <div className="rounded-panel border border-border bg-[var(--card-bg)] p-6 shadow-card">
         <div className="animate-pulse">
           <div className="mb-4 h-4 w-1/2 rounded bg-surface-alt"></div>
           <div className="mb-2 h-8 w-3/4 rounded bg-surface-alt"></div>
@@ -34,7 +34,7 @@ const StatCard: React.FC<StatCardProps> = ({ title, value, change, trend, isLoad
   }
 
   return (
-    <div className="rounded-panel shadow-card border border-border bg-[var(--card-bg)] p-6 transition-all duration-200 hover:shadow-lg">
+    <div className="rounded-panel border border-border bg-[var(--card-bg)] p-6 shadow-card transition-all duration-200 hover:shadow-lg">
       <h3 className="mb-2 text-sm font-medium text-text-muted">{title}</h3>
       <div className="flex items-end justify-between">
         <p className="text-3xl font-bold text-text">{value}</p>
@@ -99,7 +99,7 @@ const TransactionRow: React.FC<{ transaction: Transaction }> = ({ transaction })
 const ActivityItem: React.FC<{ activity: { user: string; action: string; time: string } }> = ({
   activity,
 }) => (
-  <div className="rounded-panel flex items-start gap-3 p-3 transition-colors hover:bg-surface-alt">
+  <div className="flex items-start gap-3 rounded-panel p-3 transition-colors hover:bg-surface-alt">
     <div className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-surface-alt text-sm font-medium text-brand">
       {activity.user.charAt(0).toUpperCase()}
     </div>
@@ -366,7 +366,7 @@ export const DashboardPage: React.FC = () => {
               {users.map((user, index) => (
                 <div
                   key={index}
-                  className="rounded-panel flex items-center justify-between p-3 transition-colors hover:bg-surface-alt"
+                  className="flex items-center justify-between rounded-panel p-3 transition-colors hover:bg-surface-alt"
                 >
                   <div className="flex items-center gap-3">
                     <div className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-surface-alt text-sm font-medium text-brand">

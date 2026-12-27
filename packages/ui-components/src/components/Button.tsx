@@ -89,7 +89,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         className={clsx(
-          'rounded-control inline-flex items-center justify-center gap-2 font-medium transition-all duration-200',
+          'inline-flex items-center justify-center gap-2 rounded-control font-medium transition-all duration-200',
           'focus:ring-2 focus:ring-offset-2 focus:outline-none',
           'disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none',
           'active:translate-y-px',
