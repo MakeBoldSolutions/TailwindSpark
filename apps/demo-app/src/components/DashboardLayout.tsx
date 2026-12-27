@@ -70,12 +70,12 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
   ];
 
   return (
-    <div className="flex h-screen bg-surface">
+    <div className="relative flex h-screen bg-surface">
       {/* Sidebar */}
       <div
-        className={`fixed inset-y-0 left-0 z-50 w-64 transform border border-r bg-surface ${
+        className={`absolute inset-y-0 left-0 z-50 w-64 shrink-0 transform border border-r bg-surface ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
-        } transition-transform duration-300 ease-in-out lg:translate-x-0`}
+        } transition-transform duration-300 ease-in-out lg:relative lg:translate-x-0`}
       >
         <div className="flex items-center gap-3 border border-b p-6">
           <Logo size="sm" showText={false} />
@@ -149,7 +149,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
       )}
 
       {/* Main Content */}
-      <div className="flex flex-1 flex-col overflow-hidden lg:ml-64">
+      <div className="flex flex-1 flex-col overflow-hidden">
         {/* Header */}
         <header className="sticky top-0 z-30 border border-b bg-surface-alt">
           <div className="flex items-center justify-between px-6 py-4">
