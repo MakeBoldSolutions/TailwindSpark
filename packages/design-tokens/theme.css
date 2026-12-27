@@ -615,6 +615,12 @@ html[data-theme='brutalist'][data-theme-mode='dark'] {
   --modal-overlay: rgba(0 0 0 / 0.78);
 }
 
+/* Required: the production build turns light-dark() into variables that are only set where
+   color-scheme is declared. Without this, those colors are empty in light mode. */
+:root {
+  color-scheme: light;
+}
+
 .dark {
   color-scheme: dark;
 }
