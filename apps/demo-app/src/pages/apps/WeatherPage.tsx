@@ -55,7 +55,7 @@ const WeatherPage: FC = (): React.JSX.Element => {
     <div className="mx-auto max-w-6xl px-4 py-12">
       <div className="mb-8 text-center">
         <h1 className="mb-2 text-3xl font-bold text-text">Weather Forecast</h1>
-        <p className="text-text-muted">Search weather by city — powered by WebSpark</p>
+        <p className="text-text-muted">Search weather by city — powered by Make Bold Spark</p>
       </div>
 
       {/* Search */}

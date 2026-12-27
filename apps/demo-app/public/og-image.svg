@@ -36,7 +36,7 @@
     Comprehensive React TypeScript showcase of Tailwind CSS components, 
   </text>
   <text x="150" y="370" font-family="Arial, sans-serif" font-size="18" fill="#374151">
-    animations, and design systems. Part of the WebSpark portfolio.
+    animations, and design systems. Part of Make Bold Spark.
   </text>
   
   <!-- Features -->
@@ -44,8 +44,8 @@
     ✨ Component Library • 🎨 Design System • ⚡ Animations • 📊 SaaS Dashboard
   </text>
   
-  <!-- WebSpark branding -->
+  <!-- Make Bold Spark branding -->
   <text x="1000" y="580" font-family="Arial, sans-serif" font-size="16" fill="#6b7280" text-anchor="end">
-    WebSpark Portfolio • Mark Hazleton
+    Make Bold Spark • Mark Hazleton
   </text>
 </svg> 

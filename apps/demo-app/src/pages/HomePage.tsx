@@ -7,7 +7,7 @@ import { useSEO } from '../contexts/SEOContext';
 /**
  * Home page component showcasing TailwindSpark features and navigation.
  *
- * Displays project overview, feature highlights, demo links, and WebSpark ecosystem
+ * Displays project overview, feature highlights, demo links, and the Make Bold Spark family
  * integration. Serves as the main landing page for the application.
  *
  * @returns Home page component
@@ -67,34 +67,30 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
 
-        {/* WebSpark Portfolio Integration */}
+        {/* Make Bold Spark family */}
         <div className="mb-12 rounded-lg border border-border bg-surface-alt p-6">
-          <h3 className="mb-3 text-lg font-semibold text-text">
-            🌐 Part of the WebSpark Ecosystem
-          </h3>
+          <h3 className="mb-3 text-lg font-semibold text-text">🌐 Part of Make Bold Spark</h3>
           <p className="mb-4 text-text-muted">
-            TailwindSpark demonstrates practical application of modern web technologies as part of
-            the WebSpark suite, showcasing real-world implementations rather than theoretical
-            concepts. Explore other WebSpark applications:
+            TailwindSpark is one of the Make Bold Spark design sites. The others build the same
+            kinds of screens with different tools, so you can compare them.
           </p>
           <div className="flex flex-wrap gap-3">
-            <a
-              href="https://makeboldspark.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center rounded-full bg-brand/10 px-3 py-1 text-sm font-medium text-brand transition-colors hover:bg-brand/20"
-            >
-              🌟 WebSpark Portfolio
-            </a>
-            <span className="inline-flex items-center rounded-full bg-brand/10 px-3 py-1 text-sm font-medium text-brand">
-              🤖 PromptSpark - AI Prompts
-            </span>
-            <span className="bg-success/10 text-success inline-flex items-center rounded-full px-3 py-1 text-sm font-medium">
-              🍳 RecipeSpark - Recipe Management
-            </span>
-            <span className="bg-warning/10 text-warning inline-flex items-center rounded-full px-3 py-1 text-sm font-medium">
-              🧠 TriviaSpark - Interactive Quizzes
-            </span>
+            {[
+              { name: 'All sites', url: 'https://makeboldspark.com' },
+              { name: 'Bootstrap Showcase', url: 'https://bootstrap.makeboldspark.com' },
+              { name: 'UI Sample', url: 'https://ui.makeboldspark.com' },
+              { name: 'Demos', url: 'https://demo.makeboldspark.com' },
+            ].map(site => (
+              <a
+                key={site.url}
+                href={site.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center rounded-full bg-brand/10 px-3 py-1 text-sm font-medium text-brand transition-colors hover:bg-brand/20"
+              >
+                {site.name}
+              </a>
+            ))}
           </div>
         </div>
 
@@ -187,7 +183,7 @@ export const HomePage: React.FC = () => {
             </Link>
             <a href="https://makeboldspark.com" target="_blank" rel="noopener noreferrer">
               <Button variant="ghost" size="lg">
-                WebSpark Portfolio ↗
+                Make Bold Spark ↗
               </Button>
             </a>
           </div>
@@ -198,7 +194,7 @@ export const HomePage: React.FC = () => {
               rel="noopener noreferrer"
               className="font-medium text-brand hover:text-brand-hover"
             >
-              Visit WebSpark Portfolio →
+              See all the sites →
             </a>
           </div>
         </div>
