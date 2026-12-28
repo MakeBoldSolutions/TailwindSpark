@@ -536,7 +536,7 @@ export const Layout: React.FC<LayoutProps> = ({
           <div className="flex flex-wrap justify-center gap-4">
             {/* Links continue below */}
             <a
-              href="https://github.com/MarkHazleton/TailwindSpark"
+              href="https://github.com/MakeBoldSolutions/TailwindSpark"
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm text-muted transition-colors hover:text-brand dark:hover:text-brand"
